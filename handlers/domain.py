@@ -1,5 +1,5 @@
 """
-Domain Reconnaissance Handler
+Анализ доменаnaissance Handler
 DNS record lookup, basic WHOIS, security headers, and VirusTotal domain report.
 """
 
@@ -44,8 +44,8 @@ async def cmd_domain(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None
     args = context.args
     if not args:
         await update.message.reply_text(
-            f"{bold('ℹ️ Usage:')} {code('/domain <name>')}\n\n"
-            f"Example: {code('/domain example.com')}",
+            f"{bold('ℹ️ Использование:')} {code('/domain <name>')}\n\n"
+            f"Пример: {code('/domain example.com')}",
             parse_mode=None,
         )
         return
@@ -56,9 +56,9 @@ async def cmd_domain(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None
 
     if not validate_domain(raw_domain):
         await update.message.reply_text(
-            f"❌ {bold('Invalid domain.')}\n\n"
+            f"❌ {bold('Неверный domain.')}\n\n"
             f"Please provide a valid domain name.\n"
-            f"Example: {code('/domain example.com')}",
+            f"Пример: {code('/domain example.com')}",
             parse_mode=None,
         )
         return
@@ -90,7 +90,7 @@ async def cmd_domain(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None
         keyboard = InlineKeyboardMarkup([
             [
                 InlineKeyboardButton("🔍 OSINT Tools", callback_data="menu:osint"),
-                InlineKeyboardButton("🌐 Main Menu", callback_data="menu:main"),
+                InlineKeyboardButton("🌐 Главное меню", callback_data="menu:main"),
             ],
         ])
 
@@ -107,7 +107,7 @@ async def cmd_domain(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None
         logger.error("Domain lookup failed for %s: %s", domain, exc)
         await processing_msg.edit_text(
             f"❌ Domain lookup failed for {code(domain)}.\n\n"
-            f"Error: {escape_html(str(exc))}",
+            f"Ошибка: {escape_html(str(exc))}",
             parse_mode=None,
         )
         log_query(user_id, "domain", query=domain, result=f"error: {exc}")
@@ -228,7 +228,7 @@ def _format_domain_report(domain: str, dns: dict, vt: dict | None, whois: dict) 
     """Build a comprehensive domain reconnaissance report."""
 
     lines = [
-        f"{bold('🔍 Domain Reconnaissance Report')}",
+        f"{bold('🔍 Анализ доменаnaissance Report')}",
         f"{'━' * 36}",
         "",
         f"📌 {bold('Target:')} {code(domain)}",

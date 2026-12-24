@@ -172,7 +172,7 @@ def run_webhook_server(application) -> None:
             # Keep running forever
             try:
                 await asyncio.Future()  # block indefinitely
-            except asyncio.CancelledError:
+            except asyncio.ОтменаledОшибка:
                 pass
             update_task.cancel()
             await application.stop()
@@ -189,7 +189,7 @@ async def _process_updates(application):
         try:
             update = await application.update_queue.get()
             await application.process_update(update)
-        except asyncio.CancelledError:
+        except asyncio.ОтменаledОшибка:
             break
         except Exception as exc:
             logger.error("Error processing update: %s", exc)

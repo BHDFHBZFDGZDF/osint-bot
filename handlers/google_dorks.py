@@ -212,7 +212,7 @@ def _build_dork_keyboard(
         # Add back button and navigation
         nav_row = [
             InlineKeyboardButton("⬅️ All Categories", callback_data="dork:categories"),
-            InlineKeyboardButton("🌐 Main Menu", callback_data="menu:main"),
+            InlineKeyboardButton("🌐 Главное меню", callback_data="menu:main"),
         ]
         rows.append(nav_row)
 
@@ -240,7 +240,7 @@ def _build_dork_keyboard(
         ])
 
         rows.append([
-            InlineKeyboardButton("🌐 Main Menu", callback_data="menu:main"),
+            InlineKeyboardButton("🌐 Главное меню", callback_data="menu:main"),
         ])
 
     return InlineKeyboardMarkup(rows)
@@ -281,7 +281,7 @@ def _build_special_dork_keyboard(target: str, special_type: str) -> InlineKeyboa
     # Back navigation
     rows.append([
         InlineKeyboardButton("⬅️ All Categories", callback_data="dork:categories"),
-        InlineKeyboardButton("🌐 Main Menu", callback_data="menu:main"),
+        InlineKeyboardButton("🌐 Главное меню", callback_data="menu:main"),
     ])
 
     return InlineKeyboardMarkup(rows)
@@ -306,16 +306,16 @@ async def cmd_dork(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     args = context.args
     if not args:
         await update.message.reply_text(
-            f"{bold('ℹ️ Usage:')} {code('/dork <domain>')}\n\n"
+            f"{bold('ℹ️ Использование:')} {code('/dork <domain>')}\n\n"
             f"Generate Google dork queries for OSINT reconnaissance.\n\n"
-            f"Example: {code('/dork example.com')}\n\n"
+            f"Пример: {code('/dork example.com')}\n\n"
             f"{bold('Dork Categories ({len(DORK_CATEGORIES)}):')}\n"
             + "".join(
                 f"  {cat['name']} ({len(cat['dorks'])})\n"
                 for cat in DORK_CATEGORIES.values()
             )
             + f"\n{bold('Special:')} related:, cache:, link:\n\n"
-            f"💡 {italic('Enter a domain to generate targeted dork queries.')}",
+            f"💡 {italic('Введите a domain to generate targeted dork queries.')}",
             parse_mode=None,
         )
         return
@@ -325,9 +325,9 @@ async def cmd_dork(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
 
     if not target:
         await update.message.reply_text(
-            f"❌ {bold('Invalid target.')}\n\n"
+            f"❌ {bold('Неверный target.')}\n\n"
             f"Please provide a domain or search term.\n"
-            f"Example: {code('/dork example.com')}",
+            f"Пример: {code('/dork example.com')}",
             parse_mode=None,
         )
         return

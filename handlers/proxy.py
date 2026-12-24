@@ -144,7 +144,7 @@ async def _add_proxy_from_text(update: Update, args: list) -> None:
 
     if not raw_url:
         await update.message.reply_text(
-            f"❌ {bold('Invalid proxy URL.')}",
+            f"❌ {bold('Неверный proxy URL.')}",
             parse_mode=None,
         )
         return
@@ -357,7 +357,7 @@ async def handle_proxy_callback(update: Update, context: ContextTypes.DEFAULT_TY
         proxy_id = int(parts[2])
         proxy = proxy_manager.get_proxy(proxy_id)
         if not proxy:
-            await query.answer("Not found!", show_alert=True)
+            await query.answer("Не найдено!", show_alert=True)
             return
 
         await query.edit_message_text(
@@ -392,7 +392,7 @@ async def handle_proxy_callback(update: Update, context: ContextTypes.DEFAULT_TY
         proxy_id = int(parts[2])
         proxy = proxy_manager.get_proxy(proxy_id)
         if not proxy:
-            await query.answer("Not found!", show_alert=True)
+            await query.answer("Не найдено!", show_alert=True)
             return
 
         masked = proxy_manager._mask_credentials(proxy.url)
@@ -405,7 +405,7 @@ async def handle_proxy_callback(update: Update, context: ContextTypes.DEFAULT_TY
             reply_markup=InlineKeyboardMarkup([
                 [
                     InlineKeyboardButton("✅ Remove", callback_data=f"proxy:do_remove:{proxy_id}"),
-                    InlineKeyboardButton("❌ Cancel", callback_data="proxy:list"),
+                    InlineKeyboardButton("❌ Отмена", callback_data="proxy:list"),
                 ],
             ]),
             parse_mode=None,
@@ -441,7 +441,7 @@ async def handle_proxy_callback(update: Update, context: ContextTypes.DEFAULT_TY
             reply_markup=InlineKeyboardMarkup([
                 [
                     InlineKeyboardButton("✅ Clear All", callback_data="proxy:do_clear"),
-                    InlineKeyboardButton("❌ Cancel", callback_data="proxy:menu"),
+                    InlineKeyboardButton("❌ Отмена", callback_data="proxy:menu"),
                 ],
             ]),
             parse_mode=None,

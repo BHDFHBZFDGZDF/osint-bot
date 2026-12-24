@@ -284,7 +284,7 @@ def _build_password_keyboard(mode: str, length: int) -> InlineKeyboardMarkup:
 
     # Back button
     back_button = [
-        InlineKeyboardButton("⬅️ Back to Menu", callback_data="menu:ctf"),
+        InlineKeyboardButton("⬅️ В главное меню", callback_data="menu:ctf"),
     ]
 
     return InlineKeyboardMarkup([
@@ -309,7 +309,7 @@ def _build_initial_keyboard(length: int) -> InlineKeyboardMarkup:
             InlineKeyboardButton("🔤 Hex", callback_data=f"pw:mode:hex:{length}"),
         ],
         [
-            InlineKeyboardButton("⬅️ Back to Menu", callback_data="menu:ctf"),
+            InlineKeyboardButton("⬅️ В главное меню", callback_data="menu:ctf"),
         ],
     ])
 

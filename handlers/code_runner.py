@@ -267,7 +267,7 @@ async def _execute_code(
                 process.communicate(),
                 timeout=config.CODE_RUNNER_TIMEOUT,
             )
-        except asyncio.TimeoutError:
+        except asyncio.TimeoutОшибка:
             process.kill()
             await process.wait()
             elapsed = time.monotonic() - start_time
@@ -293,7 +293,7 @@ async def _execute_code(
 
         return stdout, stderr, elapsed, process.returncode
 
-    except FileNotFoundError:
+    except FileNotFoundОшибка:
         return "", f"Runtime not found for {escape_html(language)}. Is it installed?", 0.0, 1
     except Exception as exc:
         logger.error("Code execution error: %s", exc)
@@ -303,7 +303,7 @@ async def _execute_code(
         if tmp_file and os.path.exists(tmp_file):
             try:
                 os.unlink(tmp_file)
-            except OSError:
+            except OSОшибка:
                 pass
 
 
@@ -500,7 +500,7 @@ def _build_run_keyboard(current_lang: str = DEFAULT_LANGUAGE) -> InlineKeyboardM
         lang_buttons.append(row)
 
     back_button = [
-        InlineKeyboardButton("⬅️ Back to Menu", callback_data="menu:ctf"),
+        InlineKeyboardButton("⬅️ В главное меню", callback_data="menu:ctf"),
     ]
 
     return InlineKeyboardMarkup([

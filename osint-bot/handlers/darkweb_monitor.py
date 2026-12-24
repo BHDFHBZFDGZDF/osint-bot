@@ -360,7 +360,7 @@ async def cmd_darkweb(update: Update, context: ContextTypes.DEFAULT_TYPE) -> Non
     if not user_text:
         await update.message.reply_text(
             f"{bold('🌑 Dark Web Breach Monitor')}\n\n"
-            "Usage:\n"
+            "Использование:\n"
             f"  {code('/darkweb user@example.com')}  — Check email against breaches\n"
             f"  {code('/darkweb breach linkedin')}    — Info about a known breach\n"
             f"  {code('/darkweb breach list')}        — List all tracked breaches\n\n"
@@ -441,9 +441,9 @@ async def cmd_darkweb(update: Update, context: ContextTypes.DEFAULT_TYPE) -> Non
 
     if not validate_email(email):
         await update.message.reply_text(
-            f"{bold('❌ Invalid email address')}\n\n"
+            f"{bold('❌ Неверный email address')}\n\n"
             "Please provide a valid email address.\n"
-            f"Example: {code('/darkweb user@example.com')}",
+            f"Пример: {code('/darkweb user@example.com')}",
             parse_mode=None,
         )
         return
@@ -452,7 +452,7 @@ async def cmd_darkweb(update: Update, context: ContextTypes.DEFAULT_TYPE) -> Non
     increment_usage(user_id)
 
     await update.message.reply_text(
-        f"🌑 Checking breach databases for {code(email)}…\n"
+        f"🌑 Проверка breach databases for {code(email)}…\n"
         f"{italic('This may take a moment.')}",
         parse_mode=None,
     )

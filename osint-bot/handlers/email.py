@@ -1,5 +1,5 @@
 """
-Email OSINT Handler
+Поиск по Email Handler
 Email validation, deliverability check via Hunter.io, disposable domain detection,
 and breach history awareness using HaveIBeenPwned (educational).
 """
@@ -166,9 +166,9 @@ async def cmd_email(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     args = context.args
     if not args:
         await update.message.reply_text(
-            f"{bold('ℹ️ Usage:')} {code('/email <address>')}\n\n"
+            f"{bold('ℹ️ Использование:')} {code('/email <address>')}\n\n"
             f"Gather OSINT data and breach info for an email address.\n\n"
-            f"Example: {code('/email user@example.com')}\n\n"
+            f"Пример: {code('/email user@example.com')}\n\n"
             f"{bold('Features:')}\n"
             f"  ✅ Format validation\n"
             f"  ✅ Disposable domain detection\n"
@@ -183,9 +183,9 @@ async def cmd_email(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     # ── Validate email format ───────────────────────────────────────────────
     if not validate_email(raw_email):
         await update.message.reply_text(
-            f"❌ {bold('Invalid email format.')}\n\n"
+            f"❌ {bold('Неверный email format.')}\n\n"
             f"Please provide a valid email address.\n"
-            f"Example: {code('/email user@example.com')}",
+            f"Пример: {code('/email user@example.com')}",
             parse_mode=None,
         )
         return
@@ -235,7 +235,7 @@ async def cmd_email(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
             ],
             [
                 InlineKeyboardButton("🔍 OSINT Tools", callback_data="email:back"),
-                InlineKeyboardButton("🌐 Main Menu", callback_data="menu:main"),
+                InlineKeyboardButton("🌐 Главное меню", callback_data="menu:main"),
             ],
         ])
 
@@ -252,7 +252,7 @@ async def cmd_email(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         logger.error("Email lookup failed for %s: %s", email, exc)
         await processing_msg.edit_text(
             f"❌ Email lookup failed for {code(email)}.\n\n"
-            f"Error: {escape_html(str(exc))}",
+            f"Ошибка: {escape_html(str(exc))}",
             parse_mode=None,
         )
         log_query(user_id, "email", query=email, result=f"error: {exc}")
@@ -302,7 +302,7 @@ def _format_email_report(
         Formatted HTML string for the Telegram message.
     """
     lines = [
-        f"{bold('📧 Email OSINT Report')}",
+        f"{bold('📧 Поиск по Email Report')}",
         f"{'━' * 30}",
         "",
         f"📌 {bold('Target:')} {code(email)}",

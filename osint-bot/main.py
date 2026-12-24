@@ -79,7 +79,7 @@ def register_handlers(application: Application) -> None:
     application.add_handler(CommandHandler("menu", cmd_start))
     application.add_handler(CommandHandler("stats", cmd_stats))
 
-    # ── OSINT Investigation Tools ───────────────
+    # ── 🕵️ Инструменты OSINT ───────────────
     application.add_handler(CommandHandler("ip", cmd_ip))
     application.add_handler(CommandHandler("domain", cmd_domain))
     application.add_handler(CommandHandler("user", cmd_username))
@@ -135,7 +135,7 @@ def register_handlers(application: Application) -> None:
     application.add_handler(CommandHandler("emailrecon", cmd_emailrecon))
     application.add_handler(CommandHandler("breach", cmd_breach))
 
-    # ── NEW: Phone Number Analysis ────────────────
+    # ── NEW: Phone Анализ номера ────────────────
     application.add_handler(CommandHandler("number", cmd_number))
 
     # ── NEW: Image Intelligence ───────────────────
@@ -322,7 +322,7 @@ def main() -> None:
     # ── httpx + proxy token encoding ──────────────────
     # When TELEGRAM_API_URL is set (Cloudflare Worker proxy),
     # httpx interprets the colon in bot tokens as a host:port
-    # separator and raises InvalidURL.  The fix is to percent-
+    # separator and raises НеверныйURL.  The fix is to percent-
     # encode the colon *in the token itself* so PTB builds URLs
     # like  …/bot8875460717%3AAFF_…/getMe  instead of
     #          …/bot8875460717:AAFF_…/getMe

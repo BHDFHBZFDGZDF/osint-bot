@@ -29,8 +29,8 @@ async def cmd_qr(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
              InlineKeyboardButton("📥 Decode QR", callback_data="qr:dec")]
         ]
         await update.message.reply_text(
-            "📱 <b>QR Code Tool</b>\n\n"
-            "Usage:\n"
+            "📱 QR Code Tool\n\n"
+            "Использование:\n"
             "  /qr generate Hello World — Create QR code\n"
             "  /qr gen https://example.com — Short form\n"
             "  /qr size 300 gen Hello — Custom size\n\n"
@@ -53,7 +53,7 @@ async def cmd_qr(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
                 size = max(100, min(1000, int(args[1])))
                 args = args[2:]
                 continue
-            except ValueError:
+            except ValueОшибка:
                 args = args[1:]
         elif args[0] == "color" and len(args) > 1:
             color = args[1].lstrip("#")
@@ -98,7 +98,7 @@ async def _generate_qr(update: Update, text: str, size: int = 300,
                     img_bytes = await resp.read()
 
                     caption = (
-                        f"📱 <b>QR Code Generated</b>\n\n"
+                        f"📱 QR Code Generated\n\n"
                         f"📝 Content: {escape_html(text[:200])}\n"
                         f"📐 Size: {size}x{size}px\n"
                         f"🔢 Chars: {len(text)}"
@@ -116,7 +116,7 @@ async def _generate_qr(update: Update, text: str, size: int = 300,
 
     except Exception as e:
         logger.error(f"QR generation error: {e}")
-        await msg.edit_text(f"❌ Error: {str(e)[:200]}")
+        await msg.edit_text(f"❌ Ошибка: {str(e)[:200]}")
 
 
 async def _decode_qr(update: Update, photo) -> None:
@@ -141,7 +141,7 @@ async def _decode_qr(update: Update, photo) -> None:
                     if results and results[0].get("Symbol", [{}])[0].get("Data"):
                         decoded = results[0]["Symbol"][0]["Data"]
                         text = (
-                            f"📱 <b>QR Code Decoded</b>\n\n"
+                            f"📱 QR Code Decoded\n\n"
                             f"📝 Content:\n{escape_html(decoded)}\n\n"
                             f"📏 Length: {len(decoded)} characters"
                         )
@@ -160,7 +160,7 @@ async def _decode_qr(update: Update, photo) -> None:
 
     except Exception as e:
         logger.error(f"QR decode error: {e}")
-        await msg.edit_text(f"❌ Error: {str(e)[:200]}")
+        await msg.edit_text(f"❌ Ошибка: {str(e)[:200]}")
 
 
 async def handle_qr_callback(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
@@ -171,8 +171,8 @@ async def handle_qr_callback(update: Update, context: ContextTypes.DEFAULT_TYPE)
 
     if action == "gen":
         await query.edit_message_text(
-            "📤 <b>Generate QR Code</b>\n\n"
-            "Usage:\n"
+            "📤 Generate QR Code\n\n"
+            "Использование:\n"
             "  /qr Hello World\n"
             "  /qr gen https://example.com\n\n"
             "Options:\n"
@@ -182,7 +182,7 @@ async def handle_qr_callback(update: Update, context: ContextTypes.DEFAULT_TYPE)
         )
     elif action == "dec":
         await query.edit_message_text(
-            "📥 <b>Decode QR Code</b>\n\n"
+            "📥 Decode QR Code\n\n"
             "Send me any image containing a QR code\n"
             "and I'll decode it for you!"
         )

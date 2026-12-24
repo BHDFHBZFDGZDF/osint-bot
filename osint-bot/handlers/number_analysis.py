@@ -1,5 +1,5 @@
 """
-Number Analysis Handler
+Анализ номера Handler
 Advanced phone number reconnaissance: carrier detection, region analysis,
 spam/scam checking, number formatting, and related OSINT links.
 """
@@ -27,7 +27,7 @@ def _help_keyboard() -> InlineKeyboardMarkup:
         ],
         [
             InlineKeyboardButton("🔍 OSINT Tools", callback_data="num:back_osint"),
-            InlineKeyboardButton("🌐 Main Menu", callback_data="num:back_main"),
+            InlineKeyboardButton("🌐 Главное меню", callback_data="num:back_main"),
         ],
     ])
 
@@ -43,9 +43,9 @@ async def cmd_number(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None
     args = context.args
     if not args:
         await update.message.reply_text(
-            f"{bold('📞 Advanced Number Analysis')}\n\n"
+            f"{bold('📞 Advanced Анализ номера')}\n\n"
             f"Deep analysis of any phone number.\n\n"
-            f"Usage: {code('/number <number>')}\n\n"
+            f"Использование: {code('/number <number>')}\n\n"
             f"{bold('Features:')}\n"
             f"  🌍 Country & region detection\n"
             f"  📡 Carrier identification\n"
@@ -53,7 +53,7 @@ async def cmd_number(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None
             f"  ⚠️ Spam & scam risk assessment\n"
             f"  🔗 Related OSINT lookup links\n"
             f"  📐 Multiple format output\n\n"
-            f"Example: {code('/number +14155552671')}",
+            f"Пример: {code('/number +14155552671')}",
             parse_mode=None,
         )
         return
@@ -63,9 +63,9 @@ async def cmd_number(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None
     is_valid, normalized = validate_phone_number(raw_number)
     if not is_valid:
         await update.message.reply_text(
-            f"❌ {bold('Invalid phone number format.')}\n\n"
+            f"❌ {bold('Неверный phone number format.')}\n\n"
             f"Please provide a valid phone number.\n"
-            f"Example: {code('/number +14155552671')}",
+            f"Пример: {code('/number +14155552671')}",
             parse_mode=None,
         )
         return
@@ -94,7 +94,7 @@ async def cmd_number(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None
             ],
             [
                 InlineKeyboardButton("🌐 OSINT Tools", callback_data="num:back_osint"),
-                InlineKeyboardButton("🌐 Main Menu", callback_data="num:back_main"),
+                InlineKeyboardButton("🌐 Главное меню", callback_data="num:back_main"),
             ],
         ])
 
@@ -111,7 +111,7 @@ async def cmd_number(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None
         logger.error("Number analysis failed for %s: %s", normalized, exc)
         await processing_msg.edit_text(
             f"❌ Number analysis failed for {code(normalized)}.\n\n"
-            f"Error: {escape_html(str(exc))}",
+            f"Ошибка: {escape_html(str(exc))}",
             parse_mode=None,
         )
 
@@ -130,15 +130,15 @@ async def handle_number_callback(update: Update, context: ContextTypes.DEFAULT_T
 
     if action == "about":
         about_text = (
-            "📖 <b>About Number Analysis</b>\n\n"
+            "📖 About Анализ номера\n\n"
             "Phone number analysis extracts intelligence from a phone number "
             "using the number's structure, country codes, and carrier information.\n\n"
-            "<b>What we can determine:</b>\n"
+            "What we can determine:\n"
             "• 🌍 Country and region of origin\n"
             "• 📡 Likely carrier/network provider\n"
             "• 📱 Number type (mobile, landline, VoIP, toll-free)\n"
             "• 📐 Various formatting standards (E.164, national, international)\n\n"
-            "<b>Limitations:</b>\n"
+            "Limitations:\n"
             "This is a structural analysis. For live carrier data, "
             "configure NUMVERIFY_API_KEY in the config."
         )
@@ -154,17 +154,17 @@ async def handle_number_callback(update: Update, context: ContextTypes.DEFAULT_T
 
     elif action == "uses":
         uses_text = (
-            "🎯 <b>Phone Number OSINT Use Cases</b>\n\n"
-            "🕵️ <b>Investigation:</b>\n"
+            "🎯 Phone Number OSINT Use Cases\n\n"
+            "🕵️ Investigation:\n"
             "  Identify the country and carrier behind unknown numbers. "
             "  Cross-reference with other OSINT data.\n\n"
-            "⚠️ <b>Spam Detection:</b>\n"
+            "⚠️ Spam Detection:\n"
             "  Analyze suspicious numbers. Check if the number is from "
             "  a known spam region or uses VoIP services.\n\n"
-            "👤 <b>Social Engineering:</b>\n"
+            "👤 Social Engineering:\n"
             "  Verify caller identity claims. A number claiming to be from "
             "  a US bank but using a foreign country code is suspicious.\n\n"
-            "📋 <b>Background Checks:</b>\n"
+            "📋 Background Checks:\n"
             "  Part of a comprehensive phone number intelligence report. "
             "  Combine with /phone for full API-based lookup."
         )
@@ -180,16 +180,16 @@ async def handle_number_callback(update: Update, context: ContextTypes.DEFAULT_T
 
     elif action == "menu":
         await query.edit_message_text(
-            f"{bold('📞 Advanced Number Analysis')}\n\n"
+            f"{bold('📞 Advanced Анализ номера')}\n\n"
             f"Deep analysis of any phone number.\n\n"
-            f"Usage: {code('/number <number>')}\n\n"
+            f"Использование: {code('/number <number>')}\n\n"
             f"{bold('Features:')}\n"
             f"  🌍 Country & region detection\n"
             f"  📡 Carrier identification\n"
             f"  📱 Number type classification\n"
             f"  ⚠️ Spam & scam risk assessment\n"
             f"  🔗 Related OSINT lookup links\n\n"
-            f"Example: {code('/number +14155552671')}",
+            f"Пример: {code('/number +14155552671')}",
             parse_mode=None,
         )
 
@@ -209,7 +209,7 @@ async def handle_number_callback(update: Update, context: ContextTypes.DEFAULT_T
         await query.edit_message_reply_markup(reply_markup=None)
 
 
-# ── Number Analysis Engine ──────────────────────────────────────────────────────
+# ── Анализ номера Engine ──────────────────────────────────────────────────────
 
 # Number type classification by country code
 NUMBER_TYPES: dict[str, str] = {

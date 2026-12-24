@@ -1,5 +1,5 @@
 """
-Social Media Lookup Handler
+Поиск соцсетей Handler
 Performs detailed profile lookup on social media platforms.
 Takes a username and gathers public profile information,
 avatar, bio, stats, and related accounts.
@@ -236,7 +236,7 @@ def _help_keyboard() -> InlineKeyboardMarkup:
         ],
         [
             InlineKeyboardButton("🔍 OSINT Tools", callback_data="social:back_osint"),
-            InlineKeyboardButton("🌐 Main Menu", callback_data="social:back_main"),
+            InlineKeyboardButton("🌐 Главное меню", callback_data="social:back_main"),
         ],
     ])
 
@@ -255,13 +255,13 @@ async def cmd_social(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None
             f"{p['emoji']} {p['name']}" for p in SOCIAL_PLATFORMS[:12]
         )
         await update.message.reply_text(
-            f"{bold('🔍 Social Media Lookup')}\n\n"
+            f"{bold('🔍 Поиск соцсетей')}\n\n"
             f"Search for a username across {bold(str(len(SOCIAL_PLATFORMS)))} social platforms.\n\n"
-            f"Usage: {code('/social <username>')}\n\n"
+            f"Использование: {code('/social <username>')}\n\n"
             f"{bold('Platforms:')}\n"
             f"{platform_list}\n"
             f"  • ...and {len(SOCIAL_PLATFORMS) - 12} more\n\n"
-            f"Example: {code('/social johndoe')}",
+            f"Пример: {code('/social johndoe')}",
             parse_mode=None,
         )
         return
@@ -272,7 +272,7 @@ async def cmd_social(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None
     if not re.match(r'^[a-zA-Z0-9][a-zA-Z0-9._-]{0,37}[a-zA-Z0-9]$', raw_username) and \
        not re.match(r'^[a-zA-Z0-9]{1,39}$', raw_username):
         await update.message.reply_text(
-            f"❌ {bold('Invalid username format.')}\n\n"
+            f"❌ {bold('Неверный username format.')}\n\n"
             f"Usernames should be 1-39 characters containing only letters, "
             f"numbers, hyphens, underscores, and periods.",
             parse_mode=None,
@@ -281,7 +281,7 @@ async def cmd_social(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None
 
     username = raw_username
     processing_msg = await update.message.reply_text(
-        f"🔍 Searching for {code(username)} across {bold(str(len(SOCIAL_PLATFORMS)))} platforms …",
+        f"🔍 Поиск for {code(username)} across {bold(str(len(SOCIAL_PLATFORMS)))} platforms …",
         parse_mode=None,
     )
 
@@ -311,7 +311,7 @@ async def cmd_social(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None
 
         button_rows.append([
             InlineKeyboardButton("🔍 OSINT Tools", callback_data="menu:osint"),
-            InlineKeyboardButton("🌐 Main Menu", callback_data="menu:main"),
+            InlineKeyboardButton("🌐 Главное меню", callback_data="menu:main"),
         ])
 
         keyboard = InlineKeyboardMarkup(button_rows) if button_rows else None
@@ -329,7 +329,7 @@ async def cmd_social(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None
         logger.error("Social lookup failed for %s: %s", username, exc)
         await processing_msg.edit_text(
             f"❌ Social lookup failed for {code(username)}.\n\n"
-            f"Error: {escape_html(str(exc))}",
+            f"Ошибка: {escape_html(str(exc))}",
             parse_mode=None,
         )
         log_query(user_id, "social", username, f"error: {exc}")
@@ -349,15 +349,15 @@ async def handle_social_callback(update: Update, context: ContextTypes.DEFAULT_T
 
     if action == "about":
         about_text = (
-            "📖 <b>How Social Media Lookup Works</b>\n\n"
+            "📖 How Поиск соцсетей Works\n\n"
             "This tool checks if a username exists across "
             f"{bold(str(len(SOCIAL_PLATFORMS)))} social media platforms simultaneously.\n\n"
-            "<b>How it works:</b>\n"
+            "How it works:\n"
             "• Sends HTTP requests to each platform's profile page\n"
             "• Analyzes the response to determine if the profile exists\n"
             "• A 404 response means the profile doesn't exist\n"
             "• Any other response (200, 301, 302) likely means found\n\n"
-            "<b>For GitHub specifically:</b>\n"
+            "For GitHub specifically:\n"
             "• Uses the GitHub API to fetch profile details\n"
             "• Shows bio, public repos, followers, and more\n\n"
             f"{italic('Note: Some platforms use rate limiting or CAPTCHAs, which may cause false negatives.')}"
@@ -374,20 +374,20 @@ async def handle_social_callback(update: Update, context: ContextTypes.DEFAULT_T
 
     elif action == "uses":
         uses_text = (
-            "🎯 <b>Common Use Cases</b>\n\n"
-            "🕵️ <b>OSINT Investigations:</b>\n"
+            "🎯 Common Use Cases\n\n"
+            "🕵️ OSINT Investigations:\n"
             "  Map a target's digital footprint across platforms. "
             "Find linked accounts to build a comprehensive profile.\n\n"
-            "💼 <b>Background Checks:</b>\n"
+            "💼 Background Checks:\n"
             "  Verify a person's identity by cross-referencing their "
             "claimed social media presence.\n\n"
-            "🔒 <b>Social Engineering Defense:</b>\n"
+            "🔒 Social Engineering Defense:\n"
             "  Check if your own username is being impersonated.\n"
             "  Find accounts that might be pretending to be you.\n\n"
-            "⚠️ <b>Fraud Detection:</b>\n"
+            "⚠️ Fraud Detection:\n"
             "  Scammers often reuse the same username across platforms. "
             "  Finding multiple accounts with the same name can indicate fraud.\n\n"
-            "👤 <b>Digital Footprint Audit:</b>\n"
+            "👤 Digital Footprint Audit:\n"
             "  See how visible you are online. Understand what information "
             "  is publicly available about you."
         )
@@ -406,11 +406,11 @@ async def handle_social_callback(update: Update, context: ContextTypes.DEFAULT_T
             f"{p['emoji']} {p['name']}" for p in SOCIAL_PLATFORMS[:8]
         )
         await query.edit_message_text(
-            f"{bold('🔍 Social Media Lookup')}\n\n"
+            f"{bold('🔍 Поиск соцсетей')}\n\n"
             f"Search for a username across {bold(str(len(SOCIAL_PLATFORMS)))} social platforms.\n\n"
-            f"Usage: {code('/social <username>')}\n\n"
+            f"Использование: {code('/social <username>')}\n\n"
             f"{bold('Platforms:')} {platform_list} + more\n\n"
-            f"Example: {code('/social johndoe')}",
+            f"Пример: {code('/social johndoe')}",
             parse_mode=None,
         )
 
@@ -483,9 +483,9 @@ async def _check_single_platform(
 
         return platform, found, extra
 
-    except asyncio.TimeoutError:
+    except asyncio.TimeoutОшибка:
         return platform, False, None
-    except aiohttp.ClientError:
+    except aiohttp.ClientОшибка:
         return platform, False, None
     except Exception:
         return platform, False, None
@@ -531,7 +531,7 @@ def _format_social_report(username: str, results: dict) -> str:
     not_found = [(p, f) for p, f in platforms if not f]
 
     lines = [
-        f"{bold('🔍 Social Media Lookup Report')}",
+        f"{bold('🔍 Поиск соцсетей Report')}",
         f"{'━' * 32}",
         "",
         f"📌 {bold('Target:')} {code(username)}",
@@ -569,13 +569,13 @@ def _format_social_report(username: str, results: dict) -> str:
             platform_link = link(f"{platform['emoji']} {platform['name']}", profile_url)
             lines.append(f"  • {platform_link}")
     else:
-        lines.append(f"{bold('❌ Not found on any platform.')}")
+        lines.append(f"{bold('❌ Не найдено on any platform.')}")
         lines.append(italic("Username not found on any checked platform."))
 
-    # Not found
+    # Не найдено
     lines.append("")
     if not_found:
-        lines.append(f"{bold(f'🚫 Not found on {len(not_found)} platform(s):')}")
+        lines.append(f"{bold(f'🚫 Не найдено on {len(not_found)} platform(s):')}")
         not_found_names = ", ".join(f"{p['emoji']}" for p, _ in not_found)
         lines.append(f"  {not_found_names}")
 

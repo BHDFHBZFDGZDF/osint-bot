@@ -399,7 +399,7 @@ async def cmd_github(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None
     if not args:
         await update.message.reply_text(
             f"{bold('📦 GitHub Tracker')}\n\n"
-            "Usage:\n"
+            "Использование:\n"
             f"  {code('/github owner/repo')}      — Show repo info\n"
             f"  {code('/github trending')}         — Trending security repos\n"
             f"  {code('/github scan owner/repo')}   — Scan for sensitive files\n\n"
@@ -430,7 +430,7 @@ async def cmd_github(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None
         if not repo_arg:
             await update.message.reply_text(
                 f"Please specify a repository.\n"
-                f"Example: {code('/github scan owner/repo')}",
+                f"Пример: {code('/github scan owner/repo')}",
                 parse_mode=None,
             )
             return
@@ -438,7 +438,7 @@ async def cmd_github(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None
         parsed = _parse_repo_arg(repo_arg)
         if not parsed:
             await update.message.reply_text(
-                f"{bold('❌ Invalid repository format')}\n\n"
+                f"{bold('❌ Неверный repository format')}\n\n"
                 f"Use {code('owner/repo')} or a full GitHub URL.",
                 parse_mode=None,
             )
@@ -453,9 +453,9 @@ async def cmd_github(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None
 
     if not parsed:
         await update.message.reply_text(
-            f"{bold('❌ Invalid repository format')}\n\n"
+            f"{bold('❌ Неверный repository format')}\n\n"
             f"Use {code('owner/repo')} or a full GitHub URL.\n"
-            f"Example: {code('/github python/cpython')}",
+            f"Пример: {code('/github python/cpython')}",
             parse_mode=None,
         )
         return
@@ -518,7 +518,7 @@ async def _handle_trending(
 ) -> None:
     """Fetch and display trending security repositories."""
     await update.message.reply_text(
-        "🔥 Searching for trending security repos…",
+        "🔥 Поиск for trending security repos…",
         parse_mode=None,
     )
 
@@ -577,7 +577,7 @@ async def _handle_scan(
     """Scan a repository for sensitive files."""
     await update.message.reply_text(
         f"🔐 Scanning {code(f'{owner}/{repo}')} for sensitive files…\n"
-        f"{italic('Checking {len(SENSITIVE_FILE_PATTERNS)} patterns via GitHub Code Search.')}",
+        f"{italic('Проверка {len(SENSITIVE_FILE_PATTERNS)} patterns via GitHub Code Search.')}",
         parse_mode=None,
     )
 

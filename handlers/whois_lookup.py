@@ -19,7 +19,7 @@ def _nav_keyboard() -> InlineKeyboardMarkup:
     return InlineKeyboardMarkup([
         [
             InlineKeyboardButton("🔍 OSINT Tools", callback_data="whois:back_osint"),
-            InlineKeyboardButton("🌐 Main Menu", callback_data="whois:back_main"),
+            InlineKeyboardButton("🌐 Главное меню", callback_data="whois:back_main"),
         ],
     ])
 
@@ -36,7 +36,7 @@ def _help_keyboard() -> InlineKeyboardMarkup:
         ],
         [
             InlineKeyboardButton("🔍 OSINT Tools", callback_data="whois:back_osint"),
-            InlineKeyboardButton("🌐 Main Menu", callback_data="whois:back_main"),
+            InlineKeyboardButton("🌐 Главное меню", callback_data="whois:back_main"),
         ],
     ])
 
@@ -49,10 +49,10 @@ async def cmd_whois(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
 
     if not context.args:
         await update.message.reply_text(
-            "📋 <b>WHOIS Lookup</b>\n\n"
+            "📋 WHOIS Lookup\n\n"
             "Retrieve domain registration details.\n\n"
-            f"Usage: {code('/whois example.com')}\n\n"
-            "<b>What you get:</b>\n"
+            f"Использование: {code('/whois example.com')}\n\n"
+            "What you get:\n"
             "• 📝 Registrar info\n"
             "• 📅 Creation / Expiry dates\n"
             "• 📍 Name servers\n"
@@ -66,10 +66,10 @@ async def cmd_whois(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     domain = re.sub(r'^https?://', '', domain).split('/')[0]
 
     if not validate_domain(domain):
-        await update.message.reply_text("❌ Invalid domain format.", reply_markup=_nav_keyboard())
+        await update.message.reply_text("❌ Неверный domain format.", reply_markup=_nav_keyboard())
         return
 
-    msg = await update.message.reply_text(f"📋 Looking up WHOIS for <b>{escape_html(domain)}</b>...")
+    msg = await update.message.reply_text(f"📋 Looking up WHOIS for {escape_html(domain)}...")
 
     result = None
 
@@ -112,7 +112,7 @@ async def cmd_whois(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
 
     if not result:
         await msg.edit_text(
-            f"❌ Could not retrieve WHOIS data for <b>{escape_html(domain)}</b>.\n\n"
+            f"❌ Could not retrieve WHOIS data for {escape_html(domain)}.\n\n"
             "Possible reasons:\n"
             "• Domain doesn't exist\n"
             "• WHOIS privacy enabled\n"
@@ -122,7 +122,7 @@ async def cmd_whois(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         return
 
     # Format
-    lines = [f"📋 <b>WHOIS — {escape_html(domain)}</b>\n"]
+    lines = [f"📋 WHOIS — {escape_html(domain)}\n"]
 
     fields = [
         ("🌐 Domain Name", "domain_name"),
@@ -176,7 +176,7 @@ async def cmd_whois(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         ],
         [
             InlineKeyboardButton("🔍 OSINT Tools", callback_data="whois:back_osint"),
-            InlineKeyboardButton("🌐 Main Menu", callback_data="whois:back_main"),
+            InlineKeyboardButton("🌐 Главное меню", callback_data="whois:back_main"),
         ],
     ])
 
@@ -197,16 +197,16 @@ async def handle_whois_callback(update: Update, context: ContextTypes.DEFAULT_TY
 
     if action == "help":
         help_text = (
-            "📖 <b>How WHOIS Works</b>\n\n"
+            "📖 How WHOIS Works\n\n"
             "WHOIS is a query and response protocol that stores registered users "
             "or assignees of an Internet resource, such as a domain name or an IP address block.\n\n"
-            "<b>Information includes:</b>\n"
+            "Information includes:\n"
             "• Domain registrar and registration dates\n"
             "• Domain expiration date\n"
             "• Name servers handling the domain\n"
             "• Contact information of the registrant\n"
             "• Domain status codes (e.g., clientDeleteProhibited)\n\n"
-            "<b>Privacy:</b> Many registrars offer WHOIS privacy services that "
+            "Privacy: Many registrars offer WHOIS privacy services that "
             "replace personal details with proxy information."
         )
         await query.edit_message_text(
@@ -221,13 +221,13 @@ async def handle_whois_callback(update: Update, context: ContextTypes.DEFAULT_TY
 
     elif action == "uses":
         uses_text = (
-            "🔧 <b>Common Uses</b>\n\n"
-            "• <b>Threat Intel:</b> Identify recently registered malicious domains\n"
-            "• <b>Asset Discovery:</b> Find domains owned by an organization\n"
-            "• <b>Brand Protection:</b> Detect domain squatting or typosquatting\n"
-            "• <b>Expiration Tracking:</b> Monitor when domains expire\n"
-            "• <b>Infrastructure Mapping:</b> Identify shared registrars/hosting\n"
-            "• <b>Phishing Investigation:</b> Check registration age & patterns\n\n"
+            "🔧 Common Uses\n\n"
+            "• Threat Intel: Identify recently registered malicious domains\n"
+            "• Asset Discovery: Find domains owned by an organization\n"
+            "• Brand Protection: Detect domain squatting or typosquatting\n"
+            "• Expiration Tracking: Monitor when domains expire\n"
+            "• Infrastructure Mapping: Identify shared registrars/hosting\n"
+            "• Phishing Investigation: Check registration age & patterns\n\n"
             f"{italic('Tip: Combine with /dns, /subdomain, and /urlscan for full reconnaissance.')}"
         )
         await query.edit_message_text(
@@ -242,7 +242,7 @@ async def handle_whois_callback(update: Update, context: ContextTypes.DEFAULT_TY
 
     elif action == "example":
         await query.edit_message_text(
-            "🌍 <b>Try It Out</b>\n\n"
+            "🌍 Try It Out\n\n"
             "Type a domain name to perform a WHOIS lookup:\n\n"
             f"{code('/whois google.com')}\n"
             f"{code('/whois github.com')}\n"
@@ -253,10 +253,10 @@ async def handle_whois_callback(update: Update, context: ContextTypes.DEFAULT_TY
 
     elif action == "menu":
         await query.edit_message_text(
-            "📋 <b>WHOIS Lookup</b>\n\n"
+            "📋 WHOIS Lookup\n\n"
             "Retrieve domain registration details.\n\n"
-            f"Usage: {code('/whois example.com')}\n\n"
-            "<b>What you get:</b>\n"
+            f"Использование: {code('/whois example.com')}\n\n"
+            "What you get:\n"
             "• 📝 Registrar info\n"
             "• 📅 Creation / Expiry dates\n"
             "• 📍 Name servers\n"

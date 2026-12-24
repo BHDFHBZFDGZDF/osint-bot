@@ -12,7 +12,7 @@ Rotation modes:
   - random      — Pick a random proxy each request
   - failover    — Try first proxy, fall back on failure
 
-Usage:
+Использование:
     from utils.proxy_manager import proxy_manager
 
     # Get a proxy dict for aiohttp
@@ -151,7 +151,7 @@ class ProxyManager:
         scheme = parsed.scheme.lower().replace("socks4a", "socks4").replace("socks5h", "socks5")
         try:
             return ProxyType(scheme)
-        except ValueError:
+        except ValueОшибка:
             return ProxyType.HTTP  # Default
 
     @staticmethod
@@ -342,7 +342,7 @@ class ProxyManager:
                 )
                 logger.debug("Created SOCKS connector for %s", self._mask_credentials(proxy_url))
                 return connector
-            except ImportError:
+            except ImportОшибка:
                 logger.warning(
                     "aiohttp-socks not installed. SOCKS proxy support unavailable. "
                     "Install with: pip install aiohttp-socks"
@@ -455,7 +455,7 @@ class ProxyManager:
                             data = await resp.text()
                         return {"ok": resp.status == 200, "status": resp.status, "data": data}
 
-        except asyncio.TimeoutError:
+        except asyncio.TimeoutОшибка:
             return {"ok": False, "error": f"Timeout after {timeout}s"}
         except Exception as exc:
             return {"ok": False, "error": str(exc)}
@@ -494,7 +494,7 @@ class ProxyManager:
             if proxy_type in (ProxyType.SOCKS4, ProxyType.SOCKS5):
                 try:
                     from aiohttp_socks import ProxyConnector, ProxyType as SocksType
-                except ImportError:
+                except ImportОшибка:
                     result["error"] = "aiohttp-socks not installed"
                     proxy.fail_count += 1
                     proxy.last_tested = time.time()
@@ -546,7 +546,7 @@ class ProxyManager:
                             result["error"] = f"HTTP {resp.status}"
                             proxy.fail_count += 1
 
-        except asyncio.TimeoutError:
+        except asyncio.TimeoutОшибка:
             elapsed = time.time() - start_time
             result["response_time"] = round(elapsed, 3)
             result["error"] = f"Timeout after {self._test_timeout}s"

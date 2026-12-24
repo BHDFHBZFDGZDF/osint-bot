@@ -13,7 +13,7 @@ from utils.formatters import bold, code, italic, escape_html
 try:
     import exifread
     HAS_EXIFREAD = True
-except ImportError:
+except ImportОшибка:
     HAS_EXIFREAD = False
 
 
@@ -30,7 +30,7 @@ def _help_keyboard() -> InlineKeyboardMarkup:
         ],
         [
             InlineKeyboardButton("🔍 OSINT Tools", callback_data="meta:back_osint"),
-            InlineKeyboardButton("🌐 Main Menu", callback_data="meta:back_main"),
+            InlineKeyboardButton("🌐 Главное меню", callback_data="meta:back_main"),
         ],
     ])
 
@@ -43,7 +43,7 @@ def _nav_keyboard() -> InlineKeyboardMarkup:
             InlineKeyboardButton("🔍 OSINT Tools", callback_data="meta:back_osint"),
         ],
         [
-            InlineKeyboardButton("🌐 Main Menu", callback_data="meta:back_main"),
+            InlineKeyboardButton("🌐 Главное меню", callback_data="meta:back_main"),
         ],
     ])
 
@@ -51,9 +51,9 @@ def _nav_keyboard() -> InlineKeyboardMarkup:
 async def cmd_metadata(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     """Metadata extraction is handled via photo messages — just show usage."""
     text = (
-        "📷 <b>Metadata Extractor</b>\n\n"
-        "Send me an <b>image</b> and I'll extract its EXIF metadata!\n\n"
-        "<b>What can be extracted:</b>\n"
+        "📷 Metadata Extractor\n\n"
+        "Send me an image and I'll extract its EXIF metadata!\n\n"
+        "What can be extracted:\n"
         "• 📷 Camera make & model\n"
         "• 📍 GPS coordinates\n"
         "• 📅 Date taken\n"
@@ -94,7 +94,7 @@ async def handle_photo(update: Update, context: ContextTypes.DEFAULT_TYPE) -> No
                 ],
                 [
                     InlineKeyboardButton("🔍 OSINT Tools", callback_data="meta:back_osint"),
-                    InlineKeyboardButton("🌐 Main Menu", callback_data="meta:back_main"),
+                    InlineKeyboardButton("🌐 Главное меню", callback_data="meta:back_main"),
                 ],
             ])
             await update.message.reply_text(
@@ -135,7 +135,7 @@ async def handle_photo(update: Update, context: ContextTypes.DEFAULT_TYPE) -> No
             "EXIF Flash": "Flash",
         }
 
-        result_lines = ["📷 <b>EXIF Metadata</b>\n"]
+        result_lines = ["📷 EXIF Metadata\n"]
 
         # Group tags
         gps_coords = {}
@@ -148,7 +148,7 @@ async def handle_photo(update: Update, context: ContextTypes.DEFAULT_TYPE) -> No
             elif any(tag_short == k.split(" ")[-1] for k in interesting_tags if tag_short in k):
                 if "GPS" in tag:
                     continue
-                result_lines.append(f"  • <b>{tag_short}</b>: {escape(value)}")
+                result_lines.append(f"  • {tag_short}: {escape(value)}")
             elif tag_short in ("JPEGThumbnail", "TIFFThumbnail"):
                 continue
 
@@ -158,7 +158,7 @@ async def handle_photo(update: Update, context: ContextTypes.DEFAULT_TYPE) -> No
             lon = gps_coords.get("GPSLongitude", "")
             if lat and lon:
                 has_gps = True
-                result_lines.append(f"\n  📍 <b>GPS</b>: {lat}, {lon}")
+                result_lines.append(f"\n  📍 GPS: {lat}, {lon}")
                 # Convert DMS to decimal if possible
                 try:
                     lat_d, lon_d = _dms_to_decimal(gps_coords)
@@ -175,18 +175,18 @@ async def handle_photo(update: Update, context: ContextTypes.DEFAULT_TYPE) -> No
             keyboard = InlineKeyboardMarkup([
                 [
                     InlineKeyboardButton("🔍 OSINT Tools", callback_data="meta:back_osint"),
-                    InlineKeyboardButton("🌐 Main Menu", callback_data="meta:back_main"),
+                    InlineKeyboardButton("🌐 Главное меню", callback_data="meta:back_main"),
                 ],
             ])
             await update.message.reply_text("🔍 No interesting metadata found.", reply_markup=keyboard)
             return
 
-        result_lines.append(f"\n📊 <b>Total tags</b>: {len(tags)}")
+        result_lines.append(f"\n📊 Total tags: {len(tags)}")
 
         # Build keyboard with optional GPS button
         nav_buttons = [
             InlineKeyboardButton("🔍 OSINT Tools", callback_data="meta:back_osint"),
-            InlineKeyboardButton("🌐 Main Menu", callback_data="meta:back_main"),
+            InlineKeyboardButton("🌐 Главное меню", callback_data="meta:back_main"),
         ]
         if has_gps and "meta_gps" in context.user_data:
             nav_buttons.insert(0, InlineKeyboardButton(
@@ -222,12 +222,12 @@ async def handle_metadata_callback(update: Update, context: ContextTypes.DEFAULT
 
     if action == "about":
         about_text = (
-            "📖 <b>What is EXIF?</b>\n\n"
+            "📖 What is EXIF?\n\n"
             "EXIF (Exchangeable Image File Format) is a standard that specifies "
             "the formats for images, sounds, and ancillary tags used by digital "
             "cameras (including smartphones). These tags contain metadata about "
             "the image and the device that captured it.\n\n"
-            "<b>Common EXIF data includes:</b>\n"
+            "Common EXIF data includes:\n"
             "• 📷 Camera make and model\n"
             "• 📍 GPS coordinates (latitude/longitude)\n"
             "• 📅 Date and time the photo was taken\n"
@@ -249,17 +249,17 @@ async def handle_metadata_callback(update: Update, context: ContextTypes.DEFAULT
 
     elif action == "privacy":
         privacy_text = (
-            "🔒 <b>Privacy Risks</b>\n\n"
+            "🔒 Privacy Risks\n\n"
             "Photos you share online can reveal sensitive information:\n\n"
-            "📍 <b>Location Tracking:</b> GPS coordinates can show exactly "
+            "📍 Location Tracking: GPS coordinates can show exactly "
             "where a photo was taken — your home, workplace, or school.\n\n"
-            "📷 <b>Device Fingerprinting:</b> Camera model + software can "
+            "📷 Device Fingerprinting: Camera model + software can "
             "link photos across platforms to the same device.\n\n"
-            "📅 <b>Timeline Analysis:</b> Date/time stamps help build a "
+            "📅 Timeline Analysis: Date/time stamps help build a "
             "chronological profile of your activities.\n\n"
-            "👤 <b>Identity Exposure:</b> Artist/author fields may contain "
+            "👤 Identity Exposure: Artist/author fields may contain "
             "your real name or username.\n\n"
-            "<b>How to protect yourself:</b>\n"
+            "How to protect yourself:\n"
             "• Disable camera geotagging in phone settings\n"
             "• Use apps that strip EXIF before sharing\n"
             "• Send images as documents instead of photos\n"
@@ -277,16 +277,16 @@ async def handle_metadata_callback(update: Update, context: ContextTypes.DEFAULT
 
     elif action == "strip":
         strip_text = (
-            "🛠️ <b>How to Strip Metadata</b>\n\n"
-            "<b>On Desktop:</b>\n"
-            "• <b>ExifTool</b> (CLI): exiftool -all= photo.jpg\n"
-            "• <b>ImageMagick</b>: mogrify -strip photo.jpg\n"
-            "• <b>mat2</b>: mat2 photo.jpg\n"
-            "• <b>Photoshop/GIMP</b>: Export for Web (strips EXIF)\n\n"
-            "<b>On Mobile:</b>\n"
-            "• <b>Android</b>: Use \"Scrambled Exif\" or \"Photo Metadata\"\n"
-            "• <b>iOS</b>: Use \"Metapho\" or \"EXIF Cleaner\"\n\n"
-            "<b>Telegram Tip:</b>\n"
+            "🛠️ How to Strip Metadata\n\n"
+            "On Desktop:\n"
+            "• ExifTool (CLI): exiftool -all= photo.jpg\n"
+            "• ImageMagick: mogrify -strip photo.jpg\n"
+            "• mat2: mat2 photo.jpg\n"
+            "• Photoshop/GIMP: Export for Web (strips EXIF)\n\n"
+            "On Mobile:\n"
+            "• Android: Use \"Scrambled Exif\" or \"Photo Metadata\"\n"
+            "• iOS: Use \"Metapho\" or \"EXIF Cleaner\"\n\n"
+            "Telegram Tip:\n"
             "Send images as files/documents instead of photos — "
             "Telegram strips EXIF from photos but not from files.\n\n"
             f"{italic('⚠️ Always strip metadata before sharing images publicly.')}"
@@ -303,19 +303,19 @@ async def handle_metadata_callback(update: Update, context: ContextTypes.DEFAULT
 
     elif action == "formats":
         formats_text = (
-            "📱 <b>Supported Image Formats</b>\n\n"
-            "<b>Full EXIF Support:</b>\n"
+            "📱 Supported Image Formats\n\n"
+            "Full EXIF Support:\n"
             "• JPEG / JPG — Most common, rich metadata\n"
             "• TIFF — High-quality format, extensive EXIF\n"
             "• HEIC / HEIF — Apple's modern format\n"
             "• DNG — Adobe Digital Negative (RAW)\n"
             "• WEBP — Growing support for EXIF\n\n"
-            "<b>Limited/No EXIF:</b>\n"
+            "Limited/No EXIF:\n"
             "• PNG — Minimal metadata (no EXIF standard)\n"
             "• GIF — No EXIF support\n"
             "• BMP — No EXIF support\n"
             "• SVG — XML-based, no EXIF\n\n"
-            "<b>RAW Camera Formats:</b>\n"
+            "RAW Camera Formats:\n"
             "• CR2 (Canon), NEF (Nikon), ARW (Sony)\n"
             "• ORF (Olympus), RAF (Fujifilm)\n"
             "• These contain extensive camera data\n\n"
@@ -333,20 +333,20 @@ async def handle_metadata_callback(update: Update, context: ContextTypes.DEFAULT
 
     elif action == "no_exif":
         no_exif_text = (
-            "🔍 <b>No EXIF Data Found</b>\n\n"
+            "🔍 No EXIF Data Found\n\n"
             "If the bot can't find EXIF metadata, it usually means:\n\n"
-            "🧹 <b>Metadata was stripped:</b>\n"
+            "🧹 Metadata was stripped:\n"
             "Many social media platforms (Twitter, Facebook, Instagram) "
             "automatically remove EXIF data when you upload images.\n\n"
-            "🖥️ <b>Screenshot:</b>\n"
+            "🖥️ Screenshot:\n"
             "Screenshots typically don't inherit EXIF data from the "
             "original image.\n\n"
-            "📱 <b>Privacy-focused apps:</b>\n"
+            "📱 Privacy-focused apps:\n"
             "Signal, WhatsApp, and other secure messengers strip GPS "
             "and camera info from images.\n\n"
-            "🎨 <b>Edited image:</b>\n"
+            "🎨 Edited image:\n"
             "Image editors often strip or modify EXIF data during export.\n\n"
-            "📸 <b>Programmatic creation:</b>\n"
+            "📸 Programmatic creation:\n"
             "Images generated by AI or created with code typically "
             "don't have EXIF data."
         )
@@ -380,9 +380,9 @@ async def handle_metadata_callback(update: Update, context: ContextTypes.DEFAULT
 
     elif action == "menu":
         await query.edit_message_text(
-            "📷 <b>Metadata Extractor</b>\n\n"
-            "Send me an <b>image</b> and I'll extract its EXIF metadata!\n\n"
-            "<b>What can be extracted:</b>\n"
+            "📷 Metadata Extractor\n\n"
+            "Send me an image and I'll extract its EXIF metadata!\n\n"
+            "What can be extracted:\n"
             "• 📷 Camera make & model\n"
             "• 📍 GPS coordinates\n"
             "• 📅 Date taken\n"

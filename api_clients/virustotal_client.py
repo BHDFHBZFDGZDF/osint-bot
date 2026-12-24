@@ -32,7 +32,7 @@ class VirusTotalClient:
                         if resp.status == 200:
                             return await resp.json()
                         if resp.status == 404:
-                            return {"error": "Not found in VirusTotal"}
+                            return {"error": "Не найдено in VirusTotal"}
                         return {"error": f"VirusTotal HTTP {resp.status}"}
             elif proxy_url:
                 async with aiohttp.ClientSession(
@@ -42,7 +42,7 @@ class VirusTotalClient:
                         if resp.status == 200:
                             return await resp.json()
                         if resp.status == 404:
-                            return {"error": "Not found in VirusTotal"}
+                            return {"error": "Не найдено in VirusTotal"}
                         return {"error": f"VirusTotal HTTP {resp.status}"}
             else:
                 async with aiohttp.ClientSession() as session:
@@ -50,7 +50,7 @@ class VirusTotalClient:
                         if resp.status == 200:
                             return await resp.json()
                         if resp.status == 404:
-                            return {"error": "Not found in VirusTotal"}
+                            return {"error": "Не найдено in VirusTotal"}
                         return {"error": f"VirusTotal HTTP {resp.status}"}
         except Exception as exc:
             return {"error": str(exc)}

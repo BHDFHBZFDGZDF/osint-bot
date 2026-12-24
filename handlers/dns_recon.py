@@ -17,7 +17,7 @@ import aiohttp
 try:
     import dns.resolver
     HAS_DNSPYTHON = True
-except ImportError:
+except ImportОшибка:
     HAS_DNSPYTHON = False
 
 RECORD_TYPES = ["A", "AAAA", "MX", "NS", "TXT", "CNAME", "SOA", "SRV", "CAA"]
@@ -43,8 +43,8 @@ async def cmd_dns(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         buttons.append([InlineKeyboardButton("📚 All Record Types", callback_data="dns:help:ALL")])
 
         text = (
-            "🌐 <b>DNS Reconnaissance</b>\n\n"
-            "Usage:\n"
+            "🌐 DNS Reconnaissance\n\n"
+            "Использование:\n"
             "  /dns example.com — All records\n"
             "  /dns example.com A — Specific type\n"
             "  /dns example.com MX — Mail records\n"
@@ -57,7 +57,7 @@ async def cmd_dns(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     target = sanitize_input(context.args[0].lower().strip())
     record_type = context.args[1].upper() if len(context.args) > 1 else "ALL"
 
-    msg = await update.message.reply_text(f"🌐 Resolving DNS for <b>{escape_html(target)}</b>...")
+    msg = await update.message.reply_text(f"🌐 Resolving DNS for {escape_html(target)}...")
 
     results = {}
 
@@ -95,7 +95,7 @@ async def cmd_dns(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
             except dns.resolver.NoNameservers:
                 results[rt] = "No nameservers available"
             except Exception as e:
-                results[rt] = f"Error: {str(e)[:80]}"
+                results[rt] = f"Ошибка: {str(e)[:80]}"
     else:
         # Fallback: DNS-over-HTTPS
         for rt in types_to_check:
@@ -105,10 +105,10 @@ async def cmd_dns(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     log_query(user_id, "dns", f"{target}/{record_type}")
 
     # Format output
-    lines = [f"🌐 <b>DNS Reconnaissance — {escape_html(target)}</b>\n"]
+    lines = [f"🌐 DNS Reconnaissance — {escape_html(target)}\n"]
 
     for rt in types_to_check:
-        lines.append(f"<b>{rt} Records:</b>")
+        lines.append(f"{rt} Records:")
         data = results.get(rt)
         if isinstance(data, str):
             lines.append(f"  {data}")
@@ -139,7 +139,7 @@ async def _doh_lookup(domain: str, record_type: str) -> list | str:
                     return [(a.get("data", ""), f"TTL: {a.get('ttl', '?')}") for a in answers]
                 return f"HTTP {resp.status}"
     except Exception as e:
-        return f"Error: {str(e)[:80]}"
+        return f"Ошибка: {str(e)[:80]}"
 
 
 async def handle_dns_callback(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
@@ -149,9 +149,9 @@ async def handle_dns_callback(update: Update, context: ContextTypes.DEFAULT_TYPE
     if len(data) == 3 and data[1] == "help":
         rt = data[2]
         await query.edit_message_text(
-            f"📋 <b>{rt} Record Type</b>\n\n"
+            f"📋 {rt} Record Type\n\n"
             f"{_record_descriptions().get(rt, 'DNS record type')}\n\n"
-            f"Usage: /dns domain.com {rt}"
+            f"Использование: /dns domain.com {rt}"
         )
 
 

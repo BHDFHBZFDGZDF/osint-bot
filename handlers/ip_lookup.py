@@ -1,5 +1,5 @@
 """
-IP Lookup Handler
+Проверка IP Handler
 Queries IPInfo, AbuseIPDB, and Shodan InternetDB for comprehensive IP intelligence.
 Falls back to free ipapi.co when no API keys are configured.
 """
@@ -45,8 +45,8 @@ async def cmd_ip(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     args = context.args
     if not args:
         await update.message.reply_text(
-            f"{bold('ℹ️ Usage:')} {code('/ip <address>')}\n\n"
-            f"Example: {code('/ip 8.8.8.8')}",
+            f"{bold('ℹ️ Использование:')} {code('/ip <address>')}\n\n"
+            f"Пример: {code('/ip 8.8.8.8')}",
             parse_mode=None,
         )
         return
@@ -54,9 +54,9 @@ async def cmd_ip(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     raw_ip = sanitize_input(args[0], max_length=45)
     if not validate_ip(raw_ip):
         await update.message.reply_text(
-            f"❌ {bold('Invalid IP address.')}\n\n"
+            f"❌ {bold('Неверный IP address.')}\n\n"
             f"Please provide a valid IPv4 or IPv6 address.\n"
-            f"Example: {code('/ip 8.8.8.8')}",
+            f"Пример: {code('/ip 8.8.8.8')}",
             parse_mode=None,
         )
         return
@@ -83,7 +83,7 @@ async def cmd_ip(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         keyboard = InlineKeyboardMarkup([
             [
                 InlineKeyboardButton("🔍 OSINT Tools", callback_data="menu:osint"),
-                InlineKeyboardButton("🌐 Main Menu", callback_data="menu:main"),
+                InlineKeyboardButton("🌐 Главное меню", callback_data="menu:main"),
             ],
         ])
 
@@ -100,7 +100,7 @@ async def cmd_ip(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         logger.error("IP lookup failed for %s: %s", ip, exc)
         await processing_msg.edit_text(
             f"❌ Lookup failed for {code(ip)}.\n\n"
-            f"Error: {escape_html(str(exc))}",
+            f"Ошибка: {escape_html(str(exc))}",
             parse_mode=None,
         )
         log_query(user_id, "ip", query=ip, result=f"error: {exc}")

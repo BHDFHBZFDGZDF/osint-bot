@@ -556,7 +556,7 @@ def _build_hash_keyboard() -> InlineKeyboardMarkup:
             InlineKeyboardButton("🔍 Identify Hash", callback_data="hash:action:identify"),
         ],
         [
-            InlineKeyboardButton("⬅️ Back to Menu", callback_data="menu:ctf"),
+            InlineKeyboardButton("⬅️ В главное меню", callback_data="menu:ctf"),
         ],
     ])
 
@@ -597,8 +597,8 @@ async def cmd_encode(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None
         algo_label = action.replace("_help", "").upper()
         text = (
             f"❌ {bold(f'Missing input text')}\n\n"
-            f"Usage: {code(f'/encode {algo_label.lower()} <text>')}\n\n"
-            f"Example: {code(f'/encode {algo_label.lower()} Hello World')}"
+            f"Использование: {code(f'/encode {algo_label.lower()} <text>')}\n\n"
+            f"Пример: {code(f'/encode {algo_label.lower()} Hello World')}"
         )
         await update.message.reply_text(text=text, parse_mode=None)
         return
@@ -607,8 +607,8 @@ async def cmd_encode(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None
         algo_label = action.replace("_decode_help", "").upper()
         text = (
             f"❌ {bold(f'Missing encoded text')}\n\n"
-            f"Usage: {code(f'/encode {algo_label.lower()} decode <text>')}\n\n"
-            f"Example: {code(f'/encode {algo_label.lower()} decode SGVsbG8=')}"
+            f"Использование: {code(f'/encode {algo_label.lower()} decode <text>')}\n\n"
+            f"Пример: {code(f'/encode {algo_label.lower()} decode SGVsbG8=')}"
         )
         await update.message.reply_text(text=text, parse_mode=None)
         return
@@ -801,7 +801,7 @@ async def handle_hash_callback(update: Update, context: ContextTypes.DEFAULT_TYP
             f"{bold('🔐 MD5 Hash')}\n\n"
             f"Compute an MD5 hash:\n"
             f"  {code('/encode md5 <text>')}\n\n"
-            f"Example:\n"
+            f"Пример:\n"
             f"  {code('/encode md5 hello')}\n"
             f"  → 5d41402abc4b2a76b9719d911017c592"
         ),
@@ -809,7 +809,7 @@ async def handle_hash_callback(update: Update, context: ContextTypes.DEFAULT_TYP
             f"{bold('🔐 SHA-1 Hash')}\n\n"
             f"Compute a SHA-1 hash:\n"
             f"  {code('/encode sha1 <text>')}\n\n"
-            f"Example:\n"
+            f"Пример:\n"
             f"  {code('/encode sha1 hello')}\n"
             f"  → aaf4c61ddcc5e8a2dabede0f3b482cd9aea9434d"
         ),
@@ -817,7 +817,7 @@ async def handle_hash_callback(update: Update, context: ContextTypes.DEFAULT_TYP
             f"{bold('🟢 SHA-256 Hash')}\n\n"
             f"Compute a SHA-256 hash:\n"
             f"  {code('/encode sha256 <text>')}\n\n"
-            f"Example:\n"
+            f"Пример:\n"
             f"  {code('/encode sha256 hello')}\n"
             f"  → 2cf24dba5fb0a30e…"
         ),
@@ -825,14 +825,14 @@ async def handle_hash_callback(update: Update, context: ContextTypes.DEFAULT_TYP
             f"{bold('🔵 SHA-512 Hash')}\n\n"
             f"Compute a SHA-512 hash:\n"
             f"  {code('/encode sha512 <text>')}\n\n"
-            f"Example:\n"
+            f"Пример:\n"
             f"  {code('/encode sha512 hello')}"
         ),
         "b64": (
             f"{bold('🔤 Base64 Encode')}\n\n"
             f"Encode text to Base64:\n"
             f"  {code('/encode b64 <text>')}\n\n"
-            f"Example:\n"
+            f"Пример:\n"
             f"  {code('/encode b64 Hello World')}\n"
             f"  → SGVsbG8gV29ybGQ="
         ),
@@ -840,7 +840,7 @@ async def handle_hash_callback(update: Update, context: ContextTypes.DEFAULT_TYP
             f"{bold('🔤 Base64 Decode')}\n\n"
             f"Decode Base64 text:\n"
             f"  {code('/encode b64 decode <encoded>')}\n\n"
-            f"Example:\n"
+            f"Пример:\n"
             f"  {code('/encode b64 decode SGVsbG8=')}\n"
             f"  → Hello"
         ),
@@ -848,7 +848,7 @@ async def handle_hash_callback(update: Update, context: ContextTypes.DEFAULT_TYP
             f"{bold('🔤 Hex Encode')}\n\n"
             f"Encode text to hexadecimal:\n"
             f"  {code('/encode hex <text>')}\n\n"
-            f"Example:\n"
+            f"Пример:\n"
             f"  {code('/encode hex hello')}\n"
             f"  → 68656c6c6f"
         ),
@@ -856,7 +856,7 @@ async def handle_hash_callback(update: Update, context: ContextTypes.DEFAULT_TYP
             f"{bold('🔤 Hex Decode')}\n\n"
             f"Decode hexadecimal:\n"
             f"  {code('/encode hex decode <hex>')}\n\n"
-            f"Example:\n"
+            f"Пример:\n"
             f"  {code('/encode hex decode 68656c6c6f')}\n"
             f"  → hello"
         ),
@@ -864,7 +864,7 @@ async def handle_hash_callback(update: Update, context: ContextTypes.DEFAULT_TYP
             f"{bold('🔗 URL Encode')}\n\n"
             f"URL-encode text:\n"
             f"  {code('/encode url <text>')}\n\n"
-            f"Example:\n"
+            f"Пример:\n"
             f"  {code('/encode url hello world')}\n"
             f"  → hello%20world"
         ),
@@ -872,7 +872,7 @@ async def handle_hash_callback(update: Update, context: ContextTypes.DEFAULT_TYP
             f"{bold('🔗 URL Decode')}\n\n"
             f"Decode URL-encoded text:\n"
             f"  {code('/encode url decode <text>')}\n\n"
-            f"Example:\n"
+            f"Пример:\n"
             f"  {code('/encode url decode hello%20world')}\n"
             f"  → hello world"
         ),

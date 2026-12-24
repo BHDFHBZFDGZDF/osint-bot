@@ -28,7 +28,7 @@ def _help_keyboard() -> InlineKeyboardMarkup:
         ],
         [
             InlineKeyboardButton("🔍 OSINT Tools", callback_data="rev:back_osint"),
-            InlineKeyboardButton("🌐 Main Menu", callback_data="rev:back_main"),
+            InlineKeyboardButton("🌐 Главное меню", callback_data="rev:back_main"),
         ],
     ])
 
@@ -39,9 +39,9 @@ async def cmd_reverse(update: Update, context: ContextTypes.DEFAULT_TYPE) -> Non
     increment_usage(user_id)
 
     text = (
-        "🔍 <b>Reverse Image Search</b>\n\n"
-        "Send me an <b>image</b> and I'll generate reverse search links!\n\n"
-        "<b>Supported engines:</b>\n"
+        "🔍 Reverse Image Search\n\n"
+        "Send me an image and I'll generate reverse search links!\n\n"
+        "Supported engines:\n"
         "• 🌐 Google Lens\n"
         "• 🔎 Yandex Images\n"
         "• 🔍 TinEye\n"
@@ -108,14 +108,14 @@ async def handle_reverse_photo(update: Update, context: ContextTypes.DEFAULT_TYP
         increment_usage(user_id)
 
         result_lines = [
-            "🔍 <b>Reverse Image Search</b>\n",
-            f"📊 <b>Image Info:</b>",
+            "🔍 Reverse Image Search\n",
+            f"📊 Image Info:",
             f"  • Size: {img_size_kb:.1f} KB",
             f"  • Hash: {img_hash}",
             "",
             f"{'━' * 30}",
             "",
-            "<b>🔎 Tap a button below to search:</b>",
+            "🔎 Tap a button below to search:",
         ]
 
         keyboard = InlineKeyboardMarkup([
@@ -137,7 +137,7 @@ async def handle_reverse_photo(update: Update, context: ContextTypes.DEFAULT_TYP
             ],
             [
                 InlineKeyboardButton("🔍 OSINT Tools", callback_data="rev:back_osint"),
-                InlineKeyboardButton("🌐 Main Menu", callback_data="rev:back_main"),
+                InlineKeyboardButton("🌐 Главное меню", callback_data="rev:back_main"),
             ],
         ])
 
@@ -167,18 +167,18 @@ async def handle_reverse_callback(update: Update, context: ContextTypes.DEFAULT_
 
     if action == "about":
         about_text = (
-            "📖 <b>How Reverse Image Search Works</b>\n\n"
+            "📖 How Reverse Image Search Works\n\n"
             "Reverse image search finds where an image appears online, "
             "similar images, and the original source. This is a core "
             "OSINT technique.\n\n"
-            "<b>Common Use Cases:</b>\n"
-            "• 🕵️ <b>Verify image authenticity</b> — Check if a photo is real or fake\n"
-            "• 👤 <b>Identify people</b> — Find social media profiles from photos\n"
-            "• 📍 <b>Find image location</b> — Discover where a photo was taken\n"
-            "• 🔄 <b>Find higher resolution</b> — Locate the original quality version\n"
-            "• 📰 <b>Check for manipulation</b> — Detect edited or Photoshopped images\n"
-            "• 🎨 <b>Find image source</b> — Credit the original creator\n"
-            "• ⚠️ <b>Expose scams</b> — Verify profile pictures aren't stolen"
+            "Common Use Cases:\n"
+            "• 🕵️ Verify image authenticity — Check if a photo is real or fake\n"
+            "• 👤 Identify people — Find social media profiles from photos\n"
+            "• 📍 Find image location — Discover where a photo was taken\n"
+            "• 🔄 Find higher resolution — Locate the original quality version\n"
+            "• 📰 Check for manipulation — Detect edited or Photoshopped images\n"
+            "• 🎨 Find image source — Credit the original creator\n"
+            "• ⚠️ Expose scams — Verify profile pictures aren't stolen"
         )
         await query.edit_message_text(
             about_text,
@@ -192,22 +192,22 @@ async def handle_reverse_callback(update: Update, context: ContextTypes.DEFAULT_
 
     elif action == "engines":
         engines_text = (
-            "🔍 <b>Search Engines Compared</b>\n\n"
-            "🌐 <b>Google Lens</b>\n"
+            "🔍 Search Engines Compared\n\n"
+            "🌐 Google Lens\n"
             "  Best all-rounder. Excellent for objects, text in images, "
             "similar images, and products.\n\n"
-            "🔎 <b>Yandex Images</b>\n"
+            "🔎 Yandex Images\n"
             "  Best for face recognition. Often finds social media profiles "
             "that Google misses. Essential for people OSINT.\n\n"
-            "🔍 <b>TinEye</b>\n"
+            "🔍 TinEye\n"
             "  Best for finding exact copies and derivatives. Shows "
             "oldest/newest appearances. Great for tracking image spread.\n\n"
-            "🖼️ <b>Bing Visual Search</b>\n"
+            "🖼️ Bing Visual Search\n"
             "  Good for products, landmarks, and objects.\n\n"
-            "🎨 <b>SauceNAO</b>\n"
+            "🎨 SauceNAO\n"
             "  Best for anime, manga, and artwork. Massive database of "
             "Pixiv, DeviantArt, and other art sites.\n\n"
-            "🤖 <b>ASCII2D</b>\n"
+            "🤖 ASCII2D\n"
             "  Japanese image search engine. Good for finding the source "
             "of manga, anime, and doujinshi artwork."
         )
@@ -223,21 +223,21 @@ async def handle_reverse_callback(update: Update, context: ContextTypes.DEFAULT_
 
     elif action == "tips":
         tips_text = (
-            "💡 <b>Reverse Search Tips</b>\n\n"
-            "🎯 <b>For Face Identification:</b>\n"
+            "💡 Reverse Search Tips\n\n"
+            "🎯 For Face Identification:\n"
             "  1. Use Yandex first (best face recognition)\n"
             "  2. Then try Google Lens\n"
             "  3. Crop the face and search again\n\n"
-            "🔍 <b>For Location Detection:</b>\n"
+            "🔍 For Location Detection:\n"
             "  1. Check EXIF metadata first (/meta)\n"
             "  2. Use Google Lens for landmark identification\n"
             "  3. Search for distinctive signs or buildings\n\n"
-            "📱 <b>For Profile Pictures:</b>\n"
+            "📱 For Profile Pictures:\n"
             "  1. Search the full image first\n"
             "  2. Crop to just the face and search\n"
             "  3. Try TinEye to find oldest appearance\n"
             "  4. Check if image appears on scam warning sites\n\n"
-            "🖼️ <b>For Artwork:</b>\n"
+            "🖼️ For Artwork:\n"
             "  1. SauceNAO is best for anime/manga art\n"
             "  2. ASCII2D for Japanese sources\n"
             "  3. TinEye for tracking where art has been reposted"
@@ -348,9 +348,9 @@ async def handle_reverse_callback(update: Update, context: ContextTypes.DEFAULT_
 
     elif action == "menu":
         await query.edit_message_text(
-            "🔍 <b>Reverse Image Search</b>\n\n"
-            "Send me an <b>image</b> and I'll generate reverse search links!\n\n"
-            "<b>Supported engines:</b>\n"
+            "🔍 Reverse Image Search\n\n"
+            "Send me an image and I'll generate reverse search links!\n\n"
+            "Supported engines:\n"
             "• 🌐 Google Lens\n"
             "• 🔎 Yandex Images\n"
             "• 🔍 TinEye\n"

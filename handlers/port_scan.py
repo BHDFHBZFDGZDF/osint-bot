@@ -43,8 +43,8 @@ async def cmd_port(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
              InlineKeyboardButton("🔍 Full Scan (Top 30)", callback_data="port:help:full")]
         ]
         await update.message.reply_text(
-            "🔌 <b>Port Scanner</b>\n\n"
-            "Usage: /port example.com\n"
+            "🔌 Port Scanner\n\n"
+            "Использование: /port example.com\n"
             "       /port 8.8.8.8\n\n"
             "Scans commonly known ports using:\n"
             "• Shodan InternetDB (instant)\n"
@@ -61,7 +61,7 @@ async def cmd_port(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     if len(context.args) > 1 and context.args[1].lower() in ("full", "all"):
         scan_mode = "full"
 
-    msg = await update.message.reply_text(f"🔌 Scanning ports on <b>{escape_html(target)}</b>...")
+    msg = await update.message.reply_text(f"🔌 Scanning ports on {escape_html(target)}...")
 
     # Resolve domain to IP
     ip = target
@@ -69,11 +69,11 @@ async def cmd_port(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         try:
             ip = socket.gethostbyname(target)
         except socket.gaierror:
-            await msg.edit_text(f"❌ Could not resolve <b>{escape_html(target)}</b>")
+            await msg.edit_text(f"❌ Could not resolve {escape_html(target)}")
             return
 
     elif not validate_ip(target):
-        await msg.edit_text("❌ Invalid IP or domain.")
+        await msg.edit_text("❌ Неверный IP or domain.")
         return
 
     ports_to_scan = list(COMMON_PORTS.keys())
@@ -109,14 +109,14 @@ async def cmd_port(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     log_query(user_id, "port", f"{target}({ip})", f"open_{len(all_open)}")
 
     # Format output
-    lines = [f"🔌 <b>Port Scan Results — {escape_html(target)}</b>"]
+    lines = [f"🔌 Port Scan Results — {escape_html(target)}"]
     lines.append(f"📍 IP: {ip}")
-    lines.append(f"🔓 <b>Open Ports: {len(all_open)}</b>\n")
+    lines.append(f"🔓 Open Ports: {len(all_open)}\n")
 
     if shodan_data and isinstance(shodan_data, dict):
         if shodan_data.get("vulns"):
             vulns = shodan_data["vulns"]
-            lines.append(f"⚠️ <b>Vulnerabilities ({len(vulns)})</b>:")
+            lines.append(f"⚠️ Vulnerabilities ({len(vulns)}):")
             for v in vulns[:15]:
                 lines.append(f"  • {v}")
             if len(vulns) > 15:
@@ -132,7 +132,7 @@ async def cmd_port(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
             lines.append("")
 
     if all_open:
-        lines.append("<b>Port Details:</b>")
+        lines.append("Port Details:")
         for port in sorted(all_open):
             service = COMMON_PORTS.get(port, "Unknown")
             source = []
@@ -183,8 +183,8 @@ async def handle_port_callback(update: Update, context: ContextTypes.DEFAULT_TYP
         mode = data[2]
         mode_text = "Quick (top 20 ports)" if mode == "quick" else "Full (top 30 ports)"
         await query.edit_message_text(
-            f"🔌 <b>Port Scan Mode: {mode_text}</b>\n\n"
-            "Usage:\n"
+            f"🔌 Port Scan Mode: {mode_text}\n\n"
+            "Использование:\n"
             f"  /port domain.com — Quick scan\n"
             f"  /port domain.com full — Full scan\n\n"
             "Common ports include: SSH(22), HTTP(80), HTTPS(443), "

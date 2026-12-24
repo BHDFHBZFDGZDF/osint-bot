@@ -210,14 +210,14 @@ async def cmd_phone(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     args = context.args
     if not args:
         await update.message.reply_text(
-            f"{bold('ℹ️ Usage:')} {code('/phone <number>')}\n\n"
+            f"{bold('ℹ️ Использование:')} {code('/phone <number>')}\n\n"
             f"Look up carrier, country, and line type for a phone number.\n\n"
             f"{bold('Accepted formats:')}\n"
             f"  • E.164: {code('+14155552671')}\n"
             f"  • Dashed: {code('+1-415-555-2671')}\n"
             f"  • Spaced: {code('+44 20 7946 0958')}\n"
             f"  • Plain: {code('14155552671')}\n\n"
-            f"Example: {code('/phone +14155552671')}",
+            f"Пример: {code('/phone +14155552671')}",
             parse_mode=None,
         )
         return
@@ -228,7 +228,7 @@ async def cmd_phone(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     is_valid, normalized = validate_phone_number(raw_number)
     if not is_valid:
         await update.message.reply_text(
-            f"❌ {bold('Invalid phone number format.')}\n\n"
+            f"❌ {bold('Неверный phone number format.')}\n\n"
             f"Please provide a valid phone number in E.164 format.\n\n"
             f"{bold('Examples:')}\n"
             f"  {code('/phone +14155552671')} (US)\n"
@@ -264,7 +264,7 @@ async def cmd_phone(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         keyboard = InlineKeyboardMarkup([
             [
                 InlineKeyboardButton("🔍 OSINT Tools", callback_data="phone:back"),
-                InlineKeyboardButton("🌐 Main Menu", callback_data="menu:main"),
+                InlineKeyboardButton("🌐 Главное меню", callback_data="menu:main"),
             ],
         ])
 
@@ -281,7 +281,7 @@ async def cmd_phone(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         logger.error("Phone lookup failed for %s: %s", normalized, exc)
         await processing_msg.edit_text(
             f"❌ Phone lookup failed for {code(normalized)}.\n\n"
-            f"Error: {escape_html(str(exc))}",
+            f"Ошибка: {escape_html(str(exc))}",
             parse_mode=None,
         )
         log_query(user_id, "phone", query=normalized, result=f"error: {exc}")
@@ -375,7 +375,7 @@ def _parse_numverify_data(data: dict) -> list[str]:
     if valid:
         lines.append(f"  ✅ Status: {bold('Valid number')}")
     else:
-        lines.append(f"  ❌ Status: {bold('Invalid number')}")
+        lines.append(f"  ❌ Status: {bold('Неверный number')}")
 
     # Country information
     country_name = data.get("country_name", "")
@@ -433,7 +433,7 @@ def _parse_abstract_data(data: dict) -> list[str]:
     if is_valid:
         lines.append(f"  ✅ Status: {bold('Valid number')}")
     else:
-        lines.append(f"  ❌ Status: {bold('Invalid number')}")
+        lines.append(f"  ❌ Status: {bold('Неверный number')}")
 
     # Country
     country = phone_data.get("country", {})
@@ -532,7 +532,7 @@ def _format_fallback_report(
     lines.append(f"{bold('📋 Basic Analysis')} (API unavailable)")
 
     if api_data and "error" in api_data:
-        lines.append(f"  ⚠️ API Error: {escape_html(str(api_data['error']))}")
+        lines.append(f"  ⚠️ API Ошибка: {escape_html(str(api_data['error']))}")
 
     lines.append(f"  ✅ Format: {bold('Valid E.164')}")
     lines.append(f"  🌍 Likely Country: {escape_html(country_guess)}")

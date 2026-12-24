@@ -6,11 +6,11 @@ from telegram.constants import ParseMode
 
 
 def bold(text: str) -> str:
-    return f"<b>{text}</b>"
+    return f"{text}"
 
 
 def italic(text: str) -> str:
-    return f"<i>{text}</i>"
+    return f"{text}"
 
 
 def code(text: str) -> str:

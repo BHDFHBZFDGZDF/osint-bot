@@ -57,7 +57,7 @@ async def handle_photo_router(update: Update, context: ContextTypes.DEFAULT_TYPE
         ])
 
         text = (
-            f"📷 <b>Photo Received</b>\n\n"
+            f"📷 Photo Received\n\n"
             f"📊 Size: {img_size_kb:.1f} KB\n"
             f"🔑 Hash: {img_hash}\n\n"
             f"{bold('Choose an analysis:')}\n"
@@ -131,12 +131,12 @@ async def handle_photo_callback(update: Update, context: ContextTypes.DEFAULT_TY
             ],
             [
                 InlineKeyboardButton("🔍 OSINT Tools", callback_data="menu:osint"),
-                InlineKeyboardButton("🌐 Main Menu", callback_data="menu:main"),
+                InlineKeyboardButton("🌐 Главное меню", callback_data="menu:main"),
             ],
         ])
 
         result = (
-            f"🧪 <b>All Analyses</b>\n"
+            f"🧪 All Analyses\n"
             f"🔑 Hash: {photo_hash}\n\n"
             f"{exif_text}\n"
             f"{face_text}\n"
@@ -170,7 +170,7 @@ async def _run_exif_analysis(update, context, photo_bytes, photo_hash):
             )
             return
 
-        result_lines = [f"📋 <b>EXIF Metadata</b>  🔑 {photo_hash}\n"]
+        result_lines = [f"📋 EXIF Metadata  🔑 {photo_hash}\n"]
 
         interesting_tags = {
             "Image Make": "📷 Make",
@@ -204,7 +204,7 @@ async def _run_exif_analysis(update, context, photo_bytes, photo_hash):
             lat = gps_coords.get("GPSLatitude", "")
             lon = gps_coords.get("GPSLongitude", "")
             if lat and lon:
-                result_lines.append(f"\n  📍 <b>GPS</b>: {lat}, {lon}")
+                result_lines.append(f"\n  📍 GPS: {lat}, {lon}")
                 try:
                     from handlers.metadata import _dms_to_decimal
                     lat_d, lon_d = _dms_to_decimal(gps_coords)
@@ -224,7 +224,7 @@ async def _run_exif_analysis(update, context, photo_bytes, photo_hash):
             ],
             [
                 InlineKeyboardButton("🔍 OSINT Tools", callback_data="menu:osint"),
-                InlineKeyboardButton("🌐 Main Menu", callback_data="menu:main"),
+                InlineKeyboardButton("🌐 Главное меню", callback_data="menu:main"),
             ],
         ])
 
@@ -233,7 +233,7 @@ async def _run_exif_analysis(update, context, photo_bytes, photo_hash):
             reply_markup=keyboard,
         )
 
-    except ImportError:
+    except ImportОшибка:
         await update.callback_query.edit_message_text(
             "⚠️ EXIF library not installed. Run: pip install exifread"
         )
@@ -265,12 +265,12 @@ async def _run_reverse_search(update, context, photo_hash):
         ],
         [
             InlineKeyboardButton("🔍 OSINT Tools", callback_data="menu:osint"),
-            InlineKeyboardButton("🌐 Main Menu", callback_data="menu:main"),
+            InlineKeyboardButton("🌐 Главное меню", callback_data="menu:main"),
         ],
     ])
 
     text = (
-        f"🔍 <b>Reverse Image Search</b>\n"
+        f"🔍 Reverse Image Search\n"
         f"🔑 Hash: {photo_hash}\n\n"
         f"{bold('Tap a button below to search:')}\n\n"
         f"💡 {italic('Tip: Upload the image to each service to perform the search.')}"
@@ -289,7 +289,7 @@ async def _run_face_detection(update, context, photo_bytes, photo_hash):
         img_width, img_height = image.size
 
         result_lines = [
-            f"👤 <b>Face Detection</b>  🔑 {photo_hash}\n",
+            f"👤 Face Detection  🔑 {photo_hash}\n",
             f"📐 Dimensions: {img_width} x {img_height} px",
             f"📏 Aspect Ratio: {_get_aspect_ratio(img_width, img_height)}",
         ]
@@ -323,7 +323,7 @@ async def _run_face_detection(update, context, photo_bytes, photo_hash):
             ],
             [
                 InlineKeyboardButton("🔍 OSINT Tools", callback_data="menu:osint"),
-                InlineKeyboardButton("🌐 Main Menu", callback_data="menu:main"),
+                InlineKeyboardButton("🌐 Главное меню", callback_data="menu:main"),
             ],
         ])
 
@@ -332,7 +332,7 @@ async def _run_face_detection(update, context, photo_bytes, photo_hash):
             reply_markup=keyboard,
         )
 
-    except ImportError:
+    except ImportОшибка:
         await update.callback_query.edit_message_text(
             "⚠️ Pillow library not installed. Run: pip install Pillow"
         )
@@ -355,9 +355,9 @@ async def _get_exif_text(photo_bytes) -> str:
         bio.close()
 
         if not tags:
-            return "📋 <b>EXIF:</b> No metadata found"
+            return "📋 EXIF: No metadata found"
 
-        lines = ["📋 <b>EXIF Metadata:</b>"]
+        lines = ["📋 EXIF Metadata:"]
         count = 0
         for tag, value in tags.items():
             tag_short = tag.split(" ")[-1] if " " in tag else tag
@@ -373,7 +373,7 @@ async def _get_exif_text(photo_bytes) -> str:
                 break
         return "\n".join(lines)
     except Exception:
-        return "📋 <b>EXIF:</b> Error extracting metadata"
+        return "📋 EXIF: Error extracting metadata"
 
 
 async def _get_face_text(photo_bytes) -> str:
@@ -384,16 +384,16 @@ async def _get_face_text(photo_bytes) -> str:
         image = Image.open(io.BytesIO(photo_bytes))
         faces = _detect_faces_basic(image)
         if faces:
-            return f"👤 <b>Face Detection:</b> {len(faces)} face(s) detected"
-        return "👤 <b>Face Detection:</b> No faces detected"
+            return f"👤 Face Detection: {len(faces)} face(s) detected"
+        return "👤 Face Detection: No faces detected"
     except Exception:
-        return "👤 <b>Face Detection:</b> Analysis unavailable (Pillow needed)"
+        return "👤 Face Detection: Analysis unavailable (Pillow needed)"
 
 
 def _get_reverse_links_text(photo_hash) -> str:
     """Get reverse search links for 'all' mode."""
     return (
-        "🔍 <b>Reverse Search:</b>\n"
+        "🔍 Reverse Search:\n"
         "  • 🌐 Google Lens\n"
         "  • 🔎 Yandex Images\n"
         "  • 🔍 TinEye\n"

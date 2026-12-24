@@ -114,7 +114,7 @@ async def _fetch_feed(session: aiohttp.ClientSession, url: str, timeout: int = 1
             else:
                 logger.warning("Feed fetch failed: %s returned %s", url, resp.status)
                 return None
-    except asyncio.TimeoutError:
+    except asyncio.TimeoutОшибка:
         logger.warning("Feed fetch timeout: %s", url)
         return None
     except Exception as exc:

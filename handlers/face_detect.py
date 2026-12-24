@@ -17,7 +17,7 @@ from database import increment_usage
 try:
     from PIL import Image
     HAS_PILLOW = True
-except ImportError:
+except ImportОшибка:
     HAS_PILLOW = False
 
 
@@ -30,7 +30,7 @@ def _help_keyboard() -> InlineKeyboardMarkup:
         ],
         [
             InlineKeyboardButton("🔍 OSINT Tools", callback_data="face:back_osint"),
-            InlineKeyboardButton("🌐 Main Menu", callback_data="face:back_main"),
+            InlineKeyboardButton("🌐 Главное меню", callback_data="face:back_main"),
         ],
     ])
 
@@ -41,9 +41,9 @@ async def cmd_face(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     increment_usage(user_id)
 
     text = (
-        "👤 <b>Face Detection & Analysis</b>\n\n"
-        "Send me an <b>image</b> and I'll analyze it for faces!\n\n"
-        "<b>What this does:</b>\n"
+        "👤 Face Detection & Analysis\n\n"
+        "Send me an image and I'll analyze it for faces!\n\n"
+        "What this does:\n"
         "• 📐 Detect faces in images\n"
         "• 📏 Show face position and size\n"
         "• 🔍 Links to face search engines\n"
@@ -82,8 +82,8 @@ async def handle_face_photo(update: Update, context: ContextTypes.DEFAULT_TYPE) 
 
         # Analyze image properties
         result_lines = [
-            "👤 <b>Face Detection & Image Analysis</b>\n",
-            f"📊 <b>Image Info:</b>",
+            "👤 Face Detection & Image Analysis\n",
+            f"📊 Image Info:",
             f"  • Dimensions: {img_width} x {img_height} px",
             f"  • Format: {escape_html(img_format)}",
             f"  • Color Mode: {escape_html(img_mode)}",
@@ -129,7 +129,7 @@ async def handle_face_photo(update: Update, context: ContextTypes.DEFAULT_TYPE) 
             ],
             [
                 InlineKeyboardButton("🔍 OSINT Tools", callback_data="face:back_osint"),
-                InlineKeyboardButton("🌐 Main Menu", callback_data="face:back_main"),
+                InlineKeyboardButton("🌐 Главное меню", callback_data="face:back_main"),
             ],
         ])
 
@@ -158,19 +158,19 @@ async def handle_face_callback(update: Update, context: ContextTypes.DEFAULT_TYP
 
     if action == "about":
         about_text = (
-            "📖 <b>About Face Detection</b>\n\n"
+            "📖 About Face Detection\n\n"
             "Face detection is a computer vision technique that identifies "
             "and locates human faces in digital images. Combined with reverse "
             "image search, it's a powerful OSINT tool.\n\n"
-            "<b>How it works:</b>\n"
+            "How it works:\n"
             "• The bot analyzes image pixels to identify potential face regions\n"
             "• Face position and size are reported\n"
             "• Links to specialized face search engines are provided\n\n"
-            "<b>Face Search Engines:</b>\n"
-            "• <b>Yandex</b> — Best free face recognition. Often finds social media profiles.\n"
-            "• <b>PimEyes</b> — Advanced face search (paid). Very accurate.\n"
-            "• <b>Search4faces</b> — Searches VKontakte and other social networks.\n"
-            "• <b>FaceCheck.ID</b> — Searches mugshots and social media.\n\n"
+            "Face Search Engines:\n"
+            "• Yandex — Best free face recognition. Often finds social media profiles.\n"
+            "• PimEyes — Advanced face search (paid). Very accurate.\n"
+            "• Search4faces — Searches VKontakte and other social networks.\n"
+            "• FaceCheck.ID — Searches mugshots and social media.\n\n"
             f"{italic('⚠️ Always use face search responsibly and ethically.')}"
         )
         await query.edit_message_text(
@@ -185,18 +185,18 @@ async def handle_face_callback(update: Update, context: ContextTypes.DEFAULT_TYP
 
     elif action == "uses":
         uses_text = (
-            "🎯 <b>Face Search Use Cases</b>\n\n"
-            "🕵️ <b>OSINT Investigations:</b>\n"
+            "🎯 Face Search Use Cases\n\n"
+            "🕵️ OSINT Investigations:\n"
             "  Identify unknown persons in photos by finding their social media "
             "  profiles through facial recognition search engines.\n\n"
-            "⚠️ <b>Anti-Scam Verification:</b>\n"
+            "⚠️ Anti-Scam Verification:\n"
             "  Check if a profile picture belongs to the real person or has been "
             "  stolen from someone else's social media.\n\n"
-            "📰 <b>Journalism:</b>\n"
+            "📰 Journalism:\n"
             "  Identify people in news photos or viral images.\n\n"
-            "🔒 <b>Personal Security:</b>\n"
+            "🔒 Personal Security:\n"
             "  Check if your own photos appear on websites you don't know about.\n\n"
-            "🎭 <b>Deepfake Detection:</b>\n"
+            "🎭 Deepfake Detection:\n"
             "  Combined with EXIF analysis, face search can help identify "
             "  AI-generated or manipulated images."
         )
@@ -212,7 +212,7 @@ async def handle_face_callback(update: Update, context: ContextTypes.DEFAULT_TYP
 
     elif action == "exif_tip":
         tip_text = (
-            "📸 <b>EXIF Tip</b>\n\n"
+            "📸 EXIF Tip\n\n"
             "Before doing a face search, check the image's EXIF metadata first!\n\n"
             "Use {code('/meta')} and send the image to extract:\n"
             "• 📷 Camera make and model\n"
@@ -236,9 +236,9 @@ async def handle_face_callback(update: Update, context: ContextTypes.DEFAULT_TYP
 
     elif action == "menu":
         await query.edit_message_text(
-            "👤 <b>Face Detection & Analysis</b>\n\n"
-            "Send me an <b>image</b> and I'll analyze it for faces!\n\n"
-            "<b>What this does:</b>\n"
+            "👤 Face Detection & Analysis\n\n"
+            "Send me an image and I'll analyze it for faces!\n\n"
+            "What this does:\n"
             "• 📐 Detect faces in images\n"
             "• 📏 Show face position and size\n"
             "• 🔍 Links to face search engines\n"

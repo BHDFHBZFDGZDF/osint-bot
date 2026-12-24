@@ -285,8 +285,8 @@ async def cmd_username(update: Update, context: ContextTypes.DEFAULT_TYPE) -> No
     args = context.args
     if not args:
         await update.message.reply_text(
-            f"{bold('ℹ️ Usage:')} {code('/user <username>')}\n\n"
-            f"Example: {code('/user johndoe')}\n\n"
+            f"{bold('ℹ️ Использование:')} {code('/user <username>')}\n\n"
+            f"Пример: {code('/user johndoe')}\n\n"
             f"Checks if the username exists across:\n"
             f"GitHub, Reddit, Twitter, Instagram, TikTok, YouTube, Medium, Keybase, DevTo",
             parse_mode=None,
@@ -300,7 +300,7 @@ async def cmd_username(update: Update, context: ContextTypes.DEFAULT_TYPE) -> No
     if not re.match(r'^[a-zA-Z0-9][a-zA-Z0-9._-]{0,37}[a-zA-Z0-9]$', raw_username) and \
        not re.match(r'^[a-zA-Z0-9]{1,39}$', raw_username):
         await update.message.reply_text(
-            f"❌ {bold('Invalid username format.')}\n\n"
+            f"❌ {bold('Неверный username format.')}\n\n"
             f"Usernames should be 1-39 characters and contain only letters, "
             f"numbers, hyphens, underscores, and periods.",
             parse_mode=None,
@@ -309,7 +309,7 @@ async def cmd_username(update: Update, context: ContextTypes.DEFAULT_TYPE) -> No
 
     username = raw_username
     processing_msg = await update.message.reply_text(
-        f"🔍 Searching for {code(username)} across {bold(str(len(PLATFORMS)))} platforms …",
+        f"🔍 Поиск for {code(username)} across {bold(str(len(PLATFORMS)))} platforms …",
         parse_mode=None,
     )
 
@@ -341,7 +341,7 @@ async def cmd_username(update: Update, context: ContextTypes.DEFAULT_TYPE) -> No
         # Add navigation buttons
         button_rows.append([
             InlineKeyboardButton("🔍 OSINT Tools", callback_data="menu:osint"),
-            InlineKeyboardButton("🌐 Main Menu", callback_data="menu:main"),
+            InlineKeyboardButton("🌐 Главное меню", callback_data="menu:main"),
         ])
 
         keyboard = InlineKeyboardMarkup(button_rows) if button_rows else None
@@ -359,7 +359,7 @@ async def cmd_username(update: Update, context: ContextTypes.DEFAULT_TYPE) -> No
         logger.error("Username lookup failed for %s: %s", username, exc)
         await processing_msg.edit_text(
             f"❌ Username lookup failed for {code(username)}.\n\n"
-            f"Error: {escape_html(str(exc))}",
+            f"Ошибка: {escape_html(str(exc))}",
             parse_mode=None,
         )
         log_query(user_id, "username", query=username, result=f"error: {exc}")
@@ -444,9 +444,9 @@ async def _check_single_platform(
 
         return platform, found
 
-    except asyncio.TimeoutError:
+    except asyncio.TimeoutОшибка:
         return platform, False
-    except aiohttp.ClientError:
+    except aiohttp.ClientОшибка:
         return platform, False
     except Exception:
         return platform, False
@@ -508,13 +508,13 @@ def _format_username_report(
             platform_link = link(f"{platform['emoji']} {platform['name']}", profile_url)
             lines.append(f"  • {platform_link}")
     else:
-        lines.append(f"{bold('❌ Not found on any platform.')}")
+        lines.append(f"{bold('❌ Не найдено on any platform.')}")
         lines.append(italic("The username does not appear to be registered on any of the checked platforms."))
 
     # ── Not Found Platforms ────────────────────────────────────────────────
     lines.append("")
     if not_found:
-        lines.append(f"{bold(f'🚫 Not found on {len(not_found)} platform(s):')}")
+        lines.append(f"{bold(f'🚫 Не найдено on {len(not_found)} platform(s):')}")
         for platform, _ in not_found:
             lines.append(f"  {platform['emoji']} {platform['name']}")
 

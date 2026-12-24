@@ -24,8 +24,8 @@ async def cmd_subdomain(update: Update, context: ContextTypes.DEFAULT_TYPE) -> N
 
     if not context.args:
         text = (
-            "🔍 <b>Subdomain Enumeration</b>\n\n"
-            "Usage: /subdomain example.com\n\n"
+            "🔍 Subdomain Enumeration\n\n"
+            "Использование: /subdomain example.com\n\n"
             "Uses Certificate Transparency logs and\n"
             "free APIs to discover subdomains.\n\n"
             "⚠️ For authorized security research only."
@@ -37,10 +37,10 @@ async def cmd_subdomain(update: Update, context: ContextTypes.DEFAULT_TYPE) -> N
     domain = re.sub(r'^https?://', '', domain).split('/')[0]
 
     if not validate_domain(domain):
-        await update.message.reply_text("❌ Invalid domain format.")
+        await update.message.reply_text("❌ Неверный domain format.")
         return
 
-    msg = await update.message.reply_text(f"🔍 Enumerating subdomains for <b>{escape_html(domain)}</b>...")
+    msg = await update.message.reply_text(f"🔍 Enumerating subdomains for {escape_html(domain)}...")
 
     all_subdomains = set()
 
@@ -83,7 +83,7 @@ async def cmd_subdomain(update: Update, context: ContextTypes.DEFAULT_TYPE) -> N
     log_query(user_id, "subdomain", domain, f"found_{len(all_subdomains)}")
 
     if not all_subdomains:
-        await msg.edit_text(f"🔍 No subdomains found for <b>{escape_html(domain)}</b>.\n\n"
+        await msg.edit_text(f"🔍 No subdomains found for {escape_html(domain)}.\n\n"
                            "This could mean:\n• No certificates issued for subdomains\n"
                            "• Domain is new\n• APIs are temporarily unavailable")
         return
@@ -125,13 +125,13 @@ async def cmd_subdomain(update: Update, context: ContextTypes.DEFAULT_TYPE) -> N
             categories["📦 Other"].append(sub)
 
     # Build response
-    lines = [f"🔍 <b>Subdomain Enumeration — {escape_html(domain)}</b>\n"]
-    lines.append(f"📊 <b>Total unique subdomains</b>: {len(all_subdomains)}\n")
+    lines = [f"🔍 Subdomain Enumeration — {escape_html(domain)}\n"]
+    lines.append(f"📊 Total unique subdomains: {len(all_subdomains)}\n")
 
     total_displayed = 0
     for cat, subs in categories.items():
         if subs:
-            lines.append(f"<b>{cat}</b> ({len(subs)}):")
+            lines.append(f"{cat} ({len(subs)}):")
             for s in subs[:10]:
                 lines.append(f"  • {s}")
             if len(subs) > 10:
@@ -143,7 +143,7 @@ async def cmd_subdomain(update: Update, context: ContextTypes.DEFAULT_TYPE) -> N
     if len(all_subdomains) > 50:
         lines.append(f"\n{chr(10).join(sorted(all_subdomains)[:50])}")
         if len(all_subdomains) > 50:
-            lines.append(f"\n<i>... and {len(all_subdomains) - 50} more</i>")
+            lines.append(f"\n... and {len(all_subdomains) - 50} more")
 
     await msg.edit_text("\n".join(lines))
 

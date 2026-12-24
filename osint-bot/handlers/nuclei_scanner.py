@@ -9,7 +9,7 @@ Commands:
     /nuclei templates [query]       — Search/browse Nuclei templates
     /nuclei status <scan_id>       — Check scan status and results
     /nuclei list                    — List recent scans
-    /nuclei cancel <scan_id>       — Cancel a running scan
+    /nuclei cancel <scan_id>       — Отмена a running scan
 
 Callback prefixes: nuclei:
 """
@@ -49,7 +49,7 @@ def _sev_tag(sev: str) -> str:
 def _format_finding(finding: Dict[str, Any], index: int) -> str:
     """Format a single Nuclei scan finding into Telegram-friendly text."""
     lines: list[str] = []
-    lines.append(f"<b>#{index + 1}</b>  {_sev_tag(finding.get('severity', 'info'))}")
+    lines.append(f"#{index + 1}  {_sev_tag(finding.get('severity', 'info'))}")
 
     template_id = finding.get("template-id", finding.get("template_id", ""))
     if template_id:
@@ -118,7 +118,7 @@ def _format_scan_results(results_data: Dict[str, Any]) -> tuple:
     findings = data if isinstance(data, list) else data.get("findings", data.get("results", []))
 
     if not findings or not isinstance(findings, list):
-        return "✅ <b>Scan completed</b>\n\nNo vulnerabilities found. The target appears clean!", None
+        return "✅ Scan completed\n\nNo vulnerabilities found. The target appears clean!", None
 
     # Count by severity
     sev_counts: Dict[str, int] = {}
@@ -127,12 +127,12 @@ def _format_scan_results(results_data: Dict[str, Any]) -> tuple:
         sev_counts[sev] = sev_counts.get(sev, 0) + 1
 
     lines: list[str] = []
-    lines.append(f"<b>☢️ Nuclei Scan Results</b>\n")
-    lines.append(f"Found <b>{len(findings)}</b> issue(s):\n")
+    lines.append(f"☢️ Nuclei Scan Results\n")
+    lines.append(f"Found {len(findings)} issue(s):\n")
 
     for sev in ("critical", "high", "medium", "low", "info"):
         if sev in sev_counts:
-            lines.append(f"  {_sev_tag(sev)}: <b>{sev_counts[sev]}</b>")
+            lines.append(f"  {_sev_tag(sev)}: {sev_counts[sev]}")
 
     lines.append("\n" + "━" * 20 + "\n")
 
@@ -142,7 +142,7 @@ def _format_scan_results(results_data: Dict[str, Any]) -> tuple:
         lines.append("")
 
     if len(findings) > 5:
-        lines.append(f"  ... and <b>{len(findings) - 5}</b> more findings")
+        lines.append(f"  ... and {len(findings) - 5} more findings")
 
     # Build reference buttons
     buttons: list = []
@@ -181,7 +181,7 @@ async def cmd_nuclei(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None
                 InlineKeyboardButton("📋 Recent Scans", callback_data="nuclei:list_scans"),
             ],
             [
-                InlineKeyboardButton("🛑 Cancel Scan", callback_data="nuclei:cancel_prompt"),
+                InlineKeyboardButton("🛑 Отмена Scan", callback_data="nuclei:cancel_prompt"),
                 InlineKeyboardButton("ℹ️ About", callback_data="nuclei:about"),
             ],
         ])
@@ -192,14 +192,14 @@ async def cmd_nuclei(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None
 
         status_badge = "✅ API Key Configured" if has_key else "⚠️ No API Key"
         key_hint = (
-            "\n\n<b>Setup:</b>\n"
+            "\n\nSetup:\n"
             f"  NUCLEI_API_KEY=your_key\n\n"
             "Get your key at: https://cloud.projectdiscovery.io"
             if not has_key else ""
         )
 
         await update.message.reply_text(
-            f"<b>☢️ Nuclei Vulnerability Scanner</b>\n\n"
+            f"☢️ Nuclei Vulnerability Scanner\n\n"
             f"Template-based vulnerability scanning powered by ProjectDiscovery.\n\n"
             f"{status_badge}{key_hint}\n\n"
             f"Select an action:",
@@ -238,7 +238,7 @@ async def cmd_nuclei(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None
 
     # Unknown subcommand
     await update.message.reply_text(
-        f"<b>Unknown subcommand:</b> {escape_html(subcommand)}\n\n"
+        f"Unknown subcommand: {escape_html(subcommand)}\n\n"
         f"Use /nuclei to see available actions.",
         parse_mode=None,
     )
@@ -252,7 +252,7 @@ async def _handle_scan_command(update: Update, context: ContextTypes.DEFAULT_TYP
     if not args:
         await update.message.reply_text(
             f"{bold('☢️ Nuclei Scan')}\n\n"
-            f"Usage:\n"
+            f"Использование:\n"
             f"  {code('/nuclei scan https://example.com')}\n"
             f"  {code('/nuclei scan example.com critical')}\n\n"
             f"Severity filters: {code('critical')}, {code('high')}, "
@@ -266,7 +266,7 @@ async def _handle_scan_command(update: Update, context: ContextTypes.DEFAULT_TYP
     api_key = getattr(config, "NUCLEI_API_KEY", None)
     if not api_key:
         await update.message.reply_text(
-            "⚠️ <b>Nuclei API key not configured.</b>\n\n"
+            "⚠️ Nuclei API key not configured.\n\n"
             "Set the NUCLEI_API_KEY environment variable.\n"
             "Get your key: https://cloud.projectdiscovery.io",
             parse_mode=None,
@@ -275,14 +275,14 @@ async def _handle_scan_command(update: Update, context: ContextTypes.DEFAULT_TYP
 
     target = sanitize_input(args[0])
     if not target:
-        await update.message.reply_text("❌ Invalid target.")
+        await update.message.reply_text("❌ Неверный target.")
         return
 
     # Ensure target has a scheme for URL targets
     if validate_domain(target) and not target.startswith("http"):
         target = f"https://{target}"
     elif not validate_url(target) and not validate_domain(target):
-        await update.message.reply_text("❌ Invalid target. Use a URL or domain name.")
+        await update.message.reply_text("❌ Неверный target. Use a URL or domain name.")
         return
 
     # Parse optional severity
@@ -294,7 +294,7 @@ async def _handle_scan_command(update: Update, context: ContextTypes.DEFAULT_TYP
     increment_usage(user_id)
 
     status_msg = await update.message.reply_text(
-        f"☢️ <b>Starting Nuclei scan…</b>\n\n"
+        f"☢️ Starting Nuclei scan…\n\n"
         f"Target: {escape_html(target)}\n"
         f"Severity: {severity or 'all'}\n\n"
         f"⏳ Scanning (this may take 30-120 seconds)…",
@@ -313,7 +313,7 @@ async def _handle_scan_command(update: Update, context: ContextTypes.DEFAULT_TYP
     if not result.get("ok"):
         error = result.get("error", "Unknown error")
         await status_msg.edit_text(
-            f"❌ <b>Scan failed</b>\n\n"
+            f"❌ Scan failed\n\n"
             f"{escape_html(str(error))}\n\n"
             f"Check your API key and try again.",
             parse_mode=None,
@@ -340,7 +340,7 @@ async def _handle_scan_command(update: Update, context: ContextTypes.DEFAULT_TYP
 
     # Poll for results
     await status_msg.edit_text(
-        f"☢️ <b>Scanning…</b>\n\n"
+        f"☢️ Scanning…\n\n"
         f"Scan ID: {escape_html(scan_id)}\n"
         f"Target: {escape_html(target)}\n\n"
         f"⏳ Waiting for results (may take up to 120s)…",
@@ -361,7 +361,7 @@ async def _handle_scan_command(update: Update, context: ContextTypes.DEFAULT_TYP
         progress = poll_data.get("progress", "")
         scanned = poll_data.get("templates_scanned", "")
         update_text = (
-            f"☢️ <b>Scanning…</b>\n\n"
+            f"☢️ Scanning…\n\n"
             f"Scan ID: {escape_html(scan_id)}\n"
             f"Status: {escape_html(state)}"
         )
@@ -382,7 +382,7 @@ async def _handle_scan_command(update: Update, context: ContextTypes.DEFAULT_TYP
         elif state in ("failed", "error", "cancelled"):
             error_msg = poll_data.get("error", state)
             await status_msg.edit_text(
-                f"❌ <b>Scan {state}</b>\n\n"
+                f"❌ Scan {state}\n\n"
                 f"{escape_html(str(error_msg))}",
                 parse_mode=None,
             )
@@ -391,7 +391,7 @@ async def _handle_scan_command(update: Update, context: ContextTypes.DEFAULT_TYP
     if not completed:
         # Timeout — give user the scan ID to check later
         await status_msg.edit_text(
-            f"⏳ <b>Scan still running</b>\n\n"
+            f"⏳ Scan still running\n\n"
             f"Scan ID: {escape_html(scan_id)}\n"
             f"Target: {escape_html(target)}\n\n"
             f"The scan is taking longer than expected.\n"
@@ -438,7 +438,7 @@ async def _handle_templates_command(update: Update, context: ContextTypes.DEFAUL
     if not args:
         # List default templates
         msg = await update.message.reply_text(
-            "🔍 <b>Fetching Nuclei templates…</b>", parse_mode=None
+            "🔍 Fetching Nuclei templates…", parse_mode=None
         )
         result = await client.list_templates(limit=25)
 
@@ -460,7 +460,7 @@ async def _handle_templates_command(update: Update, context: ContextTypes.DEFAUL
             )
             return
 
-        lines: list[str] = ["<b>📋 Nuclei Templates</b>\n"]
+        lines: list[str] = ["📋 Nuclei Templates\n"]
 
         # Group by severity
         sev_groups: Dict[str, list] = {}
@@ -488,7 +488,7 @@ async def _handle_templates_command(update: Update, context: ContextTypes.DEFAUL
     # Search templates
     query = sanitize_input(" ".join(args))
     msg = await update.message.reply_text(
-        f"🔍 <b>Searching templates for:</b> {escape_html(query)}",
+        f"🔍 Поиск templates for: {escape_html(query)}",
         parse_mode=None,
     )
 
@@ -513,8 +513,8 @@ async def _handle_templates_command(update: Update, context: ContextTypes.DEFAUL
         return
 
     lines: list[str] = [
-        f"<b>🔍 Template Search:</b> {escape_html(query)}",
-        f"Found <b>{len(templates)}</b> template(s)\n",
+        f"🔍 Template Search: {escape_html(query)}",
+        f"Found {len(templates)} template(s)\n",
     ]
 
     for i, tpl in enumerate(templates[:10]):
@@ -524,7 +524,7 @@ async def _handle_templates_command(update: Update, context: ContextTypes.DEFAUL
         tags = tpl.get("tags", tpl.get("info", {}).get("tags", []))
         tag_str = ", ".join(str(t) for t in tags[:3]) if tags else ""
 
-        lines.append(f"<b>#{i+1}</b> {_sev_tag(sev)}")
+        lines.append(f"#{i+1} {_sev_tag(sev)}")
         lines.append(f"  {escape_html(str(tpl_id))}")
         lines.append(f"  {escape_html(str(tpl_name)[:80])}")
         if tag_str:
@@ -545,7 +545,7 @@ async def _handle_status_command(update: Update, context: ContextTypes.DEFAULT_T
     if not args:
         await update.message.reply_text(
             f"{bold('📊 Scan Status')}\n\n"
-            f"Usage: {code('/nuclei status <scan_id>')}\n\n"
+            f"Использование: {code('/nuclei status <scan_id>')}\n\n"
             f"Use {code('/nuclei list')} to see your recent scans.",
             parse_mode=None,
         )
@@ -556,7 +556,7 @@ async def _handle_status_command(update: Update, context: ContextTypes.DEFAULT_T
     scan_id = sanitize_input(args[0])
 
     msg = await update.message.reply_text(
-        f"📊 <b>Fetching scan status…</b>", parse_mode=None
+        f"📊 Fetching scan status…", parse_mode=None
     )
 
     client = NucleiClient(api_key)
@@ -578,7 +578,7 @@ async def _handle_status_command(update: Update, context: ContextTypes.DEFAULT_T
     started = data.get("created_at", data.get("started_at", ""))
 
     lines: list[str] = [
-        f"<b>📊 Scan Status</b>\n",
+        f"📊 Scan Status\n",
         f"  Scan ID: {escape_html(scan_id)}",
         f"  Target: {escape_html(target)}",
         f"  Status: {escape_html(str(state))}",
@@ -615,7 +615,7 @@ async def _handle_list_command(update: Update, context: ContextTypes.DEFAULT_TYP
     api_key = getattr(config, "NUCLEI_API_KEY", None)
 
     msg = await update.message.reply_text(
-        "📋 <b>Fetching recent scans…</b>", parse_mode=None
+        "📋 Fetching recent scans…", parse_mode=None
     )
 
     client = NucleiClient(api_key)
@@ -633,13 +633,13 @@ async def _handle_list_command(update: Update, context: ContextTypes.DEFAULT_TYP
 
     if not scans:
         await msg.edit_text(
-            "📋 <b>No recent scans found.</b>\n\n"
+            "📋 No recent scans found.\n\n"
             f"Start a scan: {code('/nuclei scan https://example.com')}",
             parse_mode=None,
         )
         return
 
-    lines: list[str] = ["<b>📋 Recent Scans</b>\n"]
+    lines: list[str] = ["📋 Recent Scans\n"]
     buttons: list = []
 
     for scan in scans[:8]:
@@ -674,15 +674,15 @@ async def _handle_list_command(update: Update, context: ContextTypes.DEFAULT_TYP
     increment_usage(user_id)
 
 
-# ── Cancel Command ──────────────────────────────────────────────────
+# ── Отмена Command ──────────────────────────────────────────────────
 
 async def _handle_cancel_command(update: Update, context: ContextTypes.DEFAULT_TYPE,
                                   user_id: int, args: list) -> None:
     """Handle /nuclei cancel <scan_id>."""
     if not args:
         await update.message.reply_text(
-            f"{bold('🛑 Cancel Scan')}\n\n"
-            f"Usage: {code('/nuclei cancel <scan_id>')}\n\n"
+            f"{bold('🛑 Отмена Scan')}\n\n"
+            f"Использование: {code('/nuclei cancel <scan_id>')}\n\n"
             f"Use {code('/nuclei list')} to find scan IDs.",
             parse_mode=None,
         )
@@ -697,7 +697,7 @@ async def _handle_cancel_command(update: Update, context: ContextTypes.DEFAULT_T
 
     if result.get("ok"):
         await update.message.reply_text(
-            f"🛑 <b>Scan cancelled</b>\n\n"
+            f"🛑 Scan cancelled\n\n"
             f"Scan ID: {escape_html(scan_id)}",
             parse_mode=None,
         )
@@ -737,10 +737,10 @@ async def handle_nuclei_callback(update: Update, context: ContextTypes.DEFAULT_T
                 InlineKeyboardButton("📊 Scan Status", callback_data="nuclei:status_prompt"),
                 InlineKeyboardButton("📋 Recent Scans", callback_data="nuclei:list_scans"),
             ],
-            [InlineKeyboardButton("↩️ Main Menu", callback_data="menu:security")],
+            [InlineKeyboardButton("↩️ Главное меню", callback_data="menu:security")],
         ])
         await query.edit_message_text(
-            "<b>☢️ Nuclei Scanner</b>\n\nSelect an action:",
+            "☢️ Nuclei Scanner\n\nSelect an action:",
             parse_mode=None,
             reply_markup=keyboard,
         )
@@ -795,7 +795,7 @@ async def handle_nuclei_callback(update: Update, context: ContextTypes.DEFAULT_T
         client = NucleiClient(api_key)
 
         await query.edit_message_text(
-            f"🔍 <b>Searching templates for:</b> {escape_html(param)}",
+            f"🔍 Поиск templates for: {escape_html(param)}",
             parse_mode=None,
         )
         result = await client.search_templates(param, limit=10)
@@ -818,7 +818,7 @@ async def handle_nuclei_callback(update: Update, context: ContextTypes.DEFAULT_T
             )
             return
 
-        lines: list[str] = [f"<b>🔍 Templates:</b> {escape_html(param)} ({len(templates)} found)\n"]
+        lines: list[str] = [f"🔍 Templates: {escape_html(param)} ({len(templates)} found)\n"]
 
         for i, tpl in enumerate(templates[:8]):
             tpl_id = tpl.get("id", tpl.get("template-id", "?"))
@@ -858,7 +858,7 @@ async def handle_nuclei_callback(update: Update, context: ContextTypes.DEFAULT_T
         api_key = getattr(config, "NUCLEI_API_KEY", None)
         client = NucleiClient(api_key)
 
-        await query.edit_message_text("📊 <b>Fetching status…</b>", parse_mode=None)
+        await query.edit_message_text("📊 Fetching status…", parse_mode=None)
         result = await client.get_scan_status(param)
 
         if not result.get("ok"):
@@ -874,7 +874,7 @@ async def handle_nuclei_callback(update: Update, context: ContextTypes.DEFAULT_T
         findings_count = data.get("findings_count", data.get("vulnerabilities_count", "?"))
 
         lines: list[str] = [
-            f"<b>📊 Scan Status</b>\n",
+            f"📊 Scan Status\n",
             f"  ID: {escape_html(param)}",
             f"  Target: {escape_html(target)}",
             f"  Status: {escape_html(str(state))}",
@@ -898,7 +898,7 @@ async def handle_nuclei_callback(update: Update, context: ContextTypes.DEFAULT_T
         api_key = getattr(config, "NUCLEI_API_KEY", None)
         client = NucleiClient(api_key)
 
-        await query.edit_message_text("📋 <b>Fetching results…</b>", parse_mode=None)
+        await query.edit_message_text("📋 Fetching results…", parse_mode=None)
         results = await client.get_scan_results(param)
 
         formatted, kb = _format_scan_results(results)
@@ -916,10 +916,10 @@ async def handle_nuclei_callback(update: Update, context: ContextTypes.DEFAULT_T
         )
         return
 
-    # ── Cancel prompt ──
+    # ── Отмена prompt ──
     if action == "cancel_prompt":
         await query.edit_message_text(
-            f"{bold('🛑 Cancel Scan')}\n\n"
+            f"{bold('🛑 Отмена Scan')}\n\n"
             f"Send the command:\n"
             f"  {code('/nuclei cancel <scan_id>')}\n\n"
             f"Use {code('/nuclei list')} to find scan IDs.",
@@ -961,7 +961,7 @@ async def handle_nuclei_callback(update: Update, context: ContextTypes.DEFAULT_T
         api_key = getattr(config, "NUCLEI_API_KEY", None)
         client = NucleiClient(api_key)
 
-        await query.edit_message_text("📋 <b>Fetching scans…</b>", parse_mode=None)
+        await query.edit_message_text("📋 Fetching scans…", parse_mode=None)
         result = await client.list_scans(limit=10)
 
         if not result.get("ok"):
@@ -976,13 +976,13 @@ async def handle_nuclei_callback(update: Update, context: ContextTypes.DEFAULT_T
 
         if not scans:
             await query.edit_message_text(
-                "📋 <b>No recent scans.</b>\n\n"
+                "📋 No recent scans.\n\n"
                 f"Start one: {code('/nuclei scan https://example.com')}",
                 parse_mode=None,
             )
             return
 
-        lines: list[str] = ["<b>📋 Recent Scans</b>\n"]
+        lines: list[str] = ["📋 Recent Scans\n"]
         buttons: list = []
 
         for scan in scans[:8]:

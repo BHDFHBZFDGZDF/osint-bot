@@ -41,14 +41,14 @@ async def cmd_hash_lookup(update: Update, context: ContextTypes.DEFAULT_TYPE) ->
     args = context.args
     if not args:
         await update.message.reply_text(
-            f"{bold('ℹ️ Usage:')} {code('/malware <hash>')}\n\n"
+            f"{bold('ℹ️ Использование:')} {code('/malware <hash>')}\n\n"
             f"Check a file hash against VirusTotal.\n\n"
             f"{bold('Supported formats:')}\n"
             f"  • MD5     — 32 hex characters\n"
             f"  • SHA-1   — 40 hex characters\n"
             f"  • SHA-256 — 64 hex characters\n"
             f"  • SHA-512 — 128 hex characters\n\n"
-            f"Example: {code('/malware a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4')}",
+            f"Пример: {code('/malware a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4')}",
             parse_mode=None,
         )
         return
@@ -59,13 +59,13 @@ async def cmd_hash_lookup(update: Update, context: ContextTypes.DEFAULT_TYPE) ->
     hash_type = validate_hash(raw_hash)
     if not hash_type:
         await update.message.reply_text(
-            f"❌ {bold('Invalid hash format.')}\n\n"
+            f"❌ {bold('Неверный hash format.')}\n\n"
             f"Please provide a valid file hash in one of these formats:\n"
             f"  • MD5     — 32 hex characters\n"
             f"  • SHA-1   — 40 hex characters\n"
             f"  • SHA-256 — 64 hex characters\n"
             f"  • SHA-512 — 128 hex characters\n\n"
-            f"Example: {code('/malware a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4')}",
+            f"Пример: {code('/malware a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4')}",
             parse_mode=None,
         )
         return
@@ -112,7 +112,7 @@ async def cmd_hash_lookup(update: Update, context: ContextTypes.DEFAULT_TYPE) ->
                 result_text = (
                     f"❌ {bold('VirusTotal Error')}\n\n"
                     f"Unable to look up {code(hash_preview)}.\n\n"
-                    f"Error: {escape_html(error_msg)}"
+                    f"Ошибка: {escape_html(error_msg)}"
                 )
                 log_query(user_id, "malware", query=file_hash, result=f"error: {error_msg}")
         else:
@@ -128,7 +128,7 @@ async def cmd_hash_lookup(update: Update, context: ContextTypes.DEFAULT_TYPE) ->
             ],
             [
                 InlineKeyboardButton("🔍 OSINT Tools", callback_data="hash:back"),
-                InlineKeyboardButton("🌐 Main Menu", callback_data="menu:main"),
+                InlineKeyboardButton("🌐 Главное меню", callback_data="menu:main"),
             ],
         ])
 
@@ -143,7 +143,7 @@ async def cmd_hash_lookup(update: Update, context: ContextTypes.DEFAULT_TYPE) ->
         logger.error("Hash lookup failed for %s: %s", file_hash, exc)
         await processing_msg.edit_text(
             f"❌ Hash lookup failed for {code(hash_preview)}.\n\n"
-            f"Error: {escape_html(str(exc))}",
+            f"Ошибка: {escape_html(str(exc))}",
             parse_mode=None,
         )
         log_query(user_id, "malware", query=file_hash, result=f"error: {exc}")

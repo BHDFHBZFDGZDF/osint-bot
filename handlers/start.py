@@ -58,13 +58,13 @@ async def cmd_help(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         f"{bold('📖 OSINT Bot — Command Reference')}\n"
         f"{'━' * 34}\n\n"
 
-        f"{bold('🔍 OSINT Investigation Tools')}\n"
+        f"{bold('🔍 🕵️ Инструменты OSINT')}\n"
         f"  {code('/ip <address>')} — Geo-location, ISP & abuse intel\n"
         f"  {code('/domain <name>')} — DNS records, WHOIS & VirusTotal\n"
         f"  {code('/user <name>')} — Username across 30+ platforms\n"
         f"  {code('/social <name>')} — Social media detailed lookup\n"
         f"  {code('/malware <hash>')} — File hash lookup on VirusTotal\n"
-        f"  {code('/email <addr>')} — Email OSINT & validation\n"
+        f"  {code('/email <addr>')} — Поиск по Email & validation\n"
         f"  {code('/emailrecon <addr>')} — Deep email reconnaissance\n"
         f"  {code('/breach <addr>')} — Data breach checker (HIBP)\n"
         f"  {code('/phone ')} — Phone number reconnaissance\n"
@@ -154,7 +154,7 @@ async def cmd_stats(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         )
 
     keyboard = InlineKeyboardMarkup([
-        [InlineKeyboardButton("🌐 Main Menu", callback_data="menu:main")],
+        [InlineKeyboardButton("🌐 Главное меню", callback_data="menu:main")],
     ])
 
     await update.message.reply_text(
@@ -191,18 +191,18 @@ async def cmd_menu_callback(update: Update, context: ContextTypes.DEFAULT_TYPE) 
         )
     elif category == "osint":
         keyboard, text = _build_submenu_keyboard(
-            title="🔍 OSINT Investigation Tools",
+            title="🔍 🕵️ Инструменты OSINT",
             buttons=[
-                ("🌐 IP Lookup", "menu:cmd_ip"),
-                ("🌐 Domain Recon", "menu:cmd_domain"),
-                ("👤 Username Search (30+)", "menu:cmd_user"),
-                ("🔍 Social Media Lookup", "menu:cmd_social"),
-                ("🦠 Malware Hash", "menu:cmd_malware"),
-                ("📧 Email OSINT", "menu:cmd_email"),
-                ("📧 Email Recon (Deep)", "menu:cmd_emailrecon"),
-                ("🔥 Breach Checker", "menu:cmd_breach"),
-                ("📞 Phone Lookup", "menu:cmd_phone"),
-                ("📞 Number Analysis", "menu:cmd_number"),
+                ("🌐 Проверка IP", "menu:cmd_ip"),
+                ("🌐 Анализ домена", "menu:cmd_domain"),
+                ("👤 Поиск по нику (30+)", "menu:cmd_user"),
+                ("🔍 Поиск соцсетей", "menu:cmd_social"),
+                ("🦠 Проверка хеша", "menu:cmd_malware"),
+                ("📧 Поиск по Email", "menu:cmd_email"),
+                ("📧 Анализ Email (Deep)", "menu:cmd_emailrecon"),
+                ("🔥 Проверка утечек", "menu:cmd_breach"),
+                ("📞 Поиск по телефону", "menu:cmd_phone"),
+                ("📞 Анализ номера", "menu:cmd_number"),
                 ("🔎 Google Dorks", "menu:cmd_dork"),
             ],
             back_to="main",
@@ -353,9 +353,9 @@ def _build_submenu_keyboard(
         Tuple of (InlineKeyboardMarkup, formatted text string).
     """
     rows = [[InlineKeyboardButton(label, callback_data=cb)] for label, cb in buttons]
-    # Add a "Back to Main Menu" button at the bottom
-    rows.append([InlineKeyboardButton("⬅️ Back to Menu", callback_data=f"menu:{back_to}")])
+    # Add a "Back to Главное меню" button at the bottom
+    rows.append([InlineKeyboardButton("⬅️ В главное меню", callback_data=f"menu:{back_to}")])
 
     keyboard = InlineKeyboardMarkup(rows)
-    text = f"{title}\n{'━' * 28}\n\nSelect a command to see usage instructions:"
+    text = f"{title}\n{'━' * 28}\n\nВыберите раздел для работы:"
     return keyboard, text

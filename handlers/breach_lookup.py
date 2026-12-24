@@ -26,7 +26,7 @@ def _help_keyboard() -> InlineKeyboardMarkup:
         ],
         [
             InlineKeyboardButton("🔍 OSINT Tools", callback_data="breach:back_osint"),
-            InlineKeyboardButton("🌐 Main Menu", callback_data="breach:back_main"),
+            InlineKeyboardButton("🌐 Главное меню", callback_data="breach:back_main"),
         ],
     ])
 
@@ -44,13 +44,13 @@ async def cmd_breach(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None
         await update.message.reply_text(
             f"{bold('🔥 Breach Data Lookup')}\n\n"
             f"Check if an email has been exposed in data breaches.\n\n"
-            f"Usage: {code('/breach <email>')}\n\n"
+            f"Использование: {code('/breach <email>')}\n\n"
             f"{bold('Features:')}\n"
             f"  🔥 Search across 600+ known breaches\n"
             f"  📊 Breach details and compromised data types\n"
             f"  🕐 Timeline of exposures\n"
             f"  🔔 Notable breach information\n\n"
-            f"Example: {code('/breach user@example.com')}",
+            f"Пример: {code('/breach user@example.com')}",
             parse_mode=None,
         )
         return
@@ -59,7 +59,7 @@ async def cmd_breach(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None
 
     if not validate_email(raw_email):
         await update.message.reply_text(
-            f"❌ {bold('Invalid email format.')}\n\n"
+            f"❌ {bold('Неверный email format.')}\n\n"
             f"Please provide a valid email address.",
             parse_mode=None,
         )
@@ -67,7 +67,7 @@ async def cmd_breach(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None
 
     email = raw_email
     processing_msg = await update.message.reply_text(
-        f"🔍 Checking {code(email)} for breach data …",
+        f"🔍 Проверка {code(email)} for breach data …",
         parse_mode=None,
     )
 
@@ -92,7 +92,7 @@ async def cmd_breach(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None
             ],
             [
                 InlineKeyboardButton("🔍 OSINT Tools", callback_data="breach:back_osint"),
-                InlineKeyboardButton("🌐 Main Menu", callback_data="breach:back_main"),
+                InlineKeyboardButton("🌐 Главное меню", callback_data="breach:back_main"),
             ],
         ])
 
@@ -109,7 +109,7 @@ async def cmd_breach(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None
         logger.error("Breach lookup failed for %s: %s", email, exc)
         await processing_msg.edit_text(
             f"❌ Breach check failed for {code(email)}.\n\n"
-            f"Error: {escape_html(str(exc))}",
+            f"Ошибка: {escape_html(str(exc))}",
             parse_mode=None,
         )
         log_query(user_id, "breach", email, f"error: {exc}")
@@ -129,11 +129,11 @@ async def handle_breach_callback(update: Update, context: ContextTypes.DEFAULT_T
 
     if action == "about":
         about_text = (
-            "📖 <b>About Data Breaches</b>\n\n"
+            "📖 About Data Breaches\n\n"
             "A data breach occurs when sensitive, protected, or confidential "
             "data is copied, transmitted, viewed, stolen, or used by an "
             "unauthorized person.\n\n"
-            "<b>What gets leaked:</b>\n"
+            "What gets leaked:\n"
             "• 📧 Email addresses\n"
             "• 🔑 Passwords (hashed or plaintext)\n"
             "• 🏠 Home addresses\n"
@@ -141,7 +141,7 @@ async def handle_breach_callback(update: Update, context: ContextTypes.DEFAULT_T
             "• 💳 Credit card numbers\n"
             "• 🔒 Security questions and answers\n"
             "• 📋 Personal documents\n\n"
-            "<b>Key Statistics:</b>\n"
+            "Key Statistics:\n"
             "• Over 12 billion accounts have been breached\n"
             "• Average cost of a data breach: $4.45 million\n"
             "• 80% of breaches involve compromised credentials\n\n"
@@ -159,22 +159,22 @@ async def handle_breach_callback(update: Update, context: ContextTypes.DEFAULT_T
 
     elif action == "Safety":
         safety_text = (
-            "🛡️ <b>How to Stay Safe After a Breach</b>\n\n"
-            "1️⃣ <b>Change your password immediately</b>\n"
+            "🛡️ How to Stay Safe After a Breach\n\n"
+            "1️⃣ Change your password immediately\n"
             "  Use a unique, strong password for every account. "
             "  Use a password manager like Bitwarden or 1Password.\n\n"
-            "2️⃣ <b>Enable Two-Factor Authentication (2FA)</b>\n"
+            "2️⃣ Enable Two-Factor Authentication (2FA)\n"
             "  Add an extra layer of security to your accounts.\n"
             "  Prefer authenticator apps over SMS.\n\n"
-            "3️⃣ <b>Check for credential stuffing</b>\n"
+            "3️⃣ Check for credential stuffing\n"
             "  If your password was leaked, attackers may try it on other sites.\n"
             "  Use unique passwords everywhere.\n\n"
-            "4️⃣ <b>Monitor your accounts</b>\n"
+            "4️⃣ Monitor your accounts\n"
             "  Watch for suspicious activity on breached accounts.\n"
             "  Set up breach notifications via HIBP.\n\n"
-            "5️⃣ <b>Freeze your credit</b>\n"
+            "5️⃣ Freeze your credit\n"
             "  If financial data was leaked, consider freezing your credit report.\n\n"
-            "6️⃣ <b>Be alert for phishing</b>\n"
+            "6️⃣ Be alert for phishing\n"
             "  After a breach, attackers may send targeted phishing emails."
         )
         await query.edit_message_text(
@@ -191,12 +191,12 @@ async def handle_breach_callback(update: Update, context: ContextTypes.DEFAULT_T
         await query.edit_message_text(
             f"{bold('🔥 Breach Data Lookup')}\n\n"
             f"Check if an email has been exposed in data breaches.\n\n"
-            f"Usage: {code('/breach <email>')}\n\n"
+            f"Использование: {code('/breach <email>')}\n\n"
             f"{bold('Features:')}\n"
             f"  🔥 Search across 600+ known breaches\n"
             f"  📊 Breach details and compromised data types\n"
             f"  🕐 Timeline of exposures\n\n"
-            f"Example: {code('/breach user@example.com')}",
+            f"Пример: {code('/breach user@example.com')}",
             parse_mode=None,
         )
 

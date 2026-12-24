@@ -71,7 +71,7 @@ class NucleiClient:
                     body = await resp.text()
 
                     if resp.status == 401:
-                        return {"error": "Invalid or expired Nuclei API key"}
+                        return {"error": "Неверный or expired Nuclei API key"}
                     if resp.status == 403:
                         return {"error": "Access denied. Check your API key permissions."}
                     if resp.status == 429:
@@ -167,7 +167,7 @@ class NucleiClient:
         return await self._request("GET", "/scans", params={"limit": limit})
 
     async def cancel_scan(self, scan_id: str) -> Dict[str, Any]:
-        """Cancel a running scan."""
+        """Отмена a running scan."""
         return await self._request("DELETE", f"/scans/{scan_id}")
 
     # ── Quick Scan (single-request flow) ──────────────────────────────

@@ -273,7 +273,7 @@ async def cmd_vuln(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     if not user_text:
         await update.message.reply_text(
             f"{bold('🔍 Vulnerability Scanner')}\n\n"
-            "Usage:\n"
+            "Использование:\n"
             f"  {code('/vuln CVE-2024-3400')}  — Look up a specific CVE\n"
             f"  {code('/vuln apache struts')}   — Keyword search\n\n"
             f"{italic('Data source: NVD (MITRE fallback)')}",
@@ -319,7 +319,7 @@ async def cmd_vuln(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
                 message = _format_mitre_cve(mitre_data)
             else:
                 message = (
-                    f"{bold('❌ No results found')}\n\n"
+                    f"{bold('❌ Нет результатов found')}\n\n"
                     f"Could not find {code(cve_id)} in NVD or MITRE.\n\n"
                     "Suggestions:\n"
                     f"  • {link('https://nvd.nist.gov/vuln/detail/' + cve_id, 'Check NVD directly')}\n"
@@ -361,7 +361,7 @@ async def cmd_vuln(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
             )
         else:
             await update.message.reply_text(
-                f"{bold('❌ No results found')}\n\n"
+                f"{bold('❌ Нет результатов found')}\n\n"
                 f"No CVEs found for {code(keyword)}.\n\n"
                 "Suggestions:\n"
                 f"  • Try different keywords\n"

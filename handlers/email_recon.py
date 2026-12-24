@@ -1,5 +1,5 @@
 """
-Email Reconnaissance Handler
+Анализ Emailnaissance Handler
 Advanced email OSINT: Gravatar, ClearBit, social profile discovery,
 email reputation, and breach awareness.
 """
@@ -28,7 +28,7 @@ def _help_keyboard() -> InlineKeyboardMarkup:
         ],
         [
             InlineKeyboardButton("🔍 OSINT Tools", callback_data="erecon:back_osint"),
-            InlineKeyboardButton("🌐 Main Menu", callback_data="erecon:back_main"),
+            InlineKeyboardButton("🌐 Главное меню", callback_data="erecon:back_main"),
         ],
     ])
 
@@ -44,9 +44,9 @@ async def cmd_emailrecon(update: Update, context: ContextTypes.DEFAULT_TYPE) -> 
     args = context.args
     if not args:
         await update.message.reply_text(
-            f"{bold('📧 Advanced Email Reconnaissance')}\n\n"
+            f"{bold('📧 Advanced Анализ Emailnaissance')}\n\n"
             f"Gather deep OSINT data from an email address.\n\n"
-            f"Usage: {code('/emailrecon <address>')}\n\n"
+            f"Использование: {code('/emailrecon <address>')}\n\n"
             f"{bold('Features:')}\n"
             f"  🖼️ Gravatar profile lookup\n"
             f"  🌐 ClearBit company enrichment\n"
@@ -54,7 +54,7 @@ async def cmd_emailrecon(update: Update, context: ContextTypes.DEFAULT_TYPE) -> 
             f"  📬 Email format analysis\n"
             f"  🔥 Breach history awareness\n"
             f"  📡 Email server fingerprinting\n\n"
-            f"Example: {code('/emailrecon user@example.com')}",
+            f"Пример: {code('/emailrecon user@example.com')}",
             parse_mode=None,
         )
         return
@@ -63,7 +63,7 @@ async def cmd_emailrecon(update: Update, context: ContextTypes.DEFAULT_TYPE) -> 
 
     if not validate_email(raw_email):
         await update.message.reply_text(
-            f"❌ {bold('Invalid email format.')}\n\n"
+            f"❌ {bold('Неверный email format.')}\n\n"
             f"Please provide a valid email address.",
             parse_mode=None,
         )
@@ -109,7 +109,7 @@ async def cmd_emailrecon(update: Update, context: ContextTypes.DEFAULT_TYPE) -> 
 
         rows.append([
             InlineKeyboardButton("🔍 OSINT Tools", callback_data="erecon:back_osint"),
-            InlineKeyboardButton("🌐 Main Menu", callback_data="erecon:back_main"),
+            InlineKeyboardButton("🌐 Главное меню", callback_data="erecon:back_main"),
         ])
 
         keyboard = InlineKeyboardMarkup(rows)
@@ -127,7 +127,7 @@ async def cmd_emailrecon(update: Update, context: ContextTypes.DEFAULT_TYPE) -> 
         logger.error("Email recon failed for %s: %s", email, exc)
         await processing_msg.edit_text(
             f"❌ Email recon failed for {code(email)}.\n\n"
-            f"Error: {escape_html(str(exc))}",
+            f"Ошибка: {escape_html(str(exc))}",
             parse_mode=None,
         )
         log_query(user_id, "email_recon", email, f"error: {exc}")
@@ -147,18 +147,18 @@ async def handle_emailrecon_callback(update: Update, context: ContextTypes.DEFAU
 
     if action == "about":
         about_text = (
-            "📖 <b>How Email Reconnaissance Works</b>\n\n"
+            "📖 How Анализ Emailnaissance Works\n\n"
             "Email reconnaissance is a multi-layered OSINT technique that "
             "extracts maximum information from an email address.\n\n"
-            "<b>Data Sources:</b>\n"
-            "🖼️ <b>Gravatar:</b> Many people link a profile photo to their "
+            "Data Sources:\n"
+            "🖼️ Gravatar: Many people link a profile photo to their "
             "email via Gravatar. This can reveal their photo, name, bio, "
             "and social media links.\n\n"
-            "🌐 <b>ClearBit:</b> Enriches email with company data, job title, "
+            "🌐 ClearBit: Enriches email with company data, job title, "
             "and social profiles when a company email is used.\n\n"
-            "📡 <b>MX Records:</b> The mail server configuration reveals the "
+            "📡 MX Records: The mail server configuration reveals the "
             "email provider and organizational infrastructure.\n\n"
-            "🔥 <b>HIBP:</b> Checks if the email appeared in known data breaches.\n\n"
+            "🔥 HIBP: Checks if the email appeared in known data breaches.\n\n"
             f"{italic('Note: Basic checks run without API keys. Configure API keys for full results.')}"
         )
         await query.edit_message_text(
@@ -173,20 +173,20 @@ async def handle_emailrecon_callback(update: Update, context: ContextTypes.DEFAU
 
     elif action == "techniques":
         techniques_text = (
-            "🎯 <b>OSINT Email Techniques</b>\n\n"
-            "🔍 <b>Email Format Discovery:</b>\n"
+            "🎯 OSINT Email Techniques\n\n"
+            "🔍 Email Format Discovery:\n"
             "  Analyze the email pattern (first.last@, flast@, etc.) to guess "
             "  other email addresses at the same company.\n\n"
-            "🖼️ <b>Gravatar Mining:</b>\n"
+            "🖼️ Gravatar Mining:\n"
             "  Hash the email with MD5 and check gravatar.com. Even without "
             "  a profile, a default image confirms the email is registered.\n\n"
-            "🌐 <b>Domain Recon:</b>\n"
+            "🌐 Анализ домена:\n"
             "  Check the email domain for SPF, DKIM, and DMARC records to "
             "  understand the organization's email security posture.\n\n"
-            "📧 <b>Breach Correlation:</b>\n"
+            "📧 Breach Correlation:\n"
             "  Cross-reference breach data with the email to find passwords, "
             "  and understand the scope of compromised accounts.\n\n"
-            "🔗 <b>Social Mapping:</b>\n"
+            "🔗 Social Mapping:\n"
             "  Use the email to find connected accounts on social media, "
             "  forums, and other platforms where it was used to sign up."
         )
@@ -202,9 +202,9 @@ async def handle_emailrecon_callback(update: Update, context: ContextTypes.DEFAU
 
     elif action == "menu":
         await query.edit_message_text(
-            f"{bold('📧 Advanced Email Reconnaissance')}\n\n"
+            f"{bold('📧 Advanced Анализ Emailnaissance')}\n\n"
             f"Gather deep OSINT data from an email address.\n\n"
-            f"Usage: {code('/emailrecon <address>')}\n\n"
+            f"Использование: {code('/emailrecon <address>')}\n\n"
             f"{bold('Features:')}\n"
             f"  🖼️ Gravatar profile lookup\n"
             f"  🌐 ClearBit company enrichment\n"
@@ -212,7 +212,7 @@ async def handle_emailrecon_callback(update: Update, context: ContextTypes.DEFAU
             f"  📬 Email format analysis\n"
             f"  🔥 Breach history awareness\n"
             f"  📡 Email server fingerprinting\n\n"
-            f"Example: {code('/emailrecon user@example.com')}",
+            f"Пример: {code('/emailrecon user@example.com')}",
             parse_mode=None,
         )
 
@@ -396,7 +396,7 @@ def _format_email_recon_report(email: str, results: dict) -> str:
     mx_records = results["mx_records"]
 
     lines = [
-        f"{bold('📧 Email Reconnaissance Report')}",
+        f"{bold('📧 Анализ Emailnaissance Report')}",
         f"{'━' * 32}",
         "",
         f"📌 {bold('Target:')} {code(email)}",

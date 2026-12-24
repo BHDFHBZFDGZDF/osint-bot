@@ -52,8 +52,8 @@ async def cmd_urlscan(update: Update, context: ContextTypes.DEFAULT_TYPE) -> Non
 
     if not context.args:
         await update.message.reply_text(
-            "🔗 <b>URL Scanner</b>\n\n"
-            "Usage: /urlscan https://example.com\n\n"
+            "🔗 URL Scanner\n\n"
+            "Использование: /urlscan https://example.com\n\n"
             "Analyzes:\n"
             "• Security headers\n"
             "• Suspicious patterns\n"
@@ -67,7 +67,7 @@ async def cmd_urlscan(update: Update, context: ContextTypes.DEFAULT_TYPE) -> Non
         url = "https://" + url
 
     if not validate_url(url):
-        await update.message.reply_text("❌ Invalid URL format.")
+        await update.message.reply_text("❌ Неверный URL format.")
         return
 
     msg = await update.message.reply_text(f"🔗 Scanning {escape_html(url)}...")
@@ -87,7 +87,7 @@ async def cmd_urlscan(update: Update, context: ContextTypes.DEFAULT_TYPE) -> Non
     log_query(user_id, "urlscan", url)
 
     # Build output
-    lines = [f"🔗 <b>URL Scan Report</b>\n"]
+    lines = [f"🔗 URL Scan Report\n"]
     lines.append(f"🌐 URL: {escape_html(url)}")
     lines.append(f"📍 Domain: {escape_html(domain)}\n")
 
@@ -102,7 +102,7 @@ async def cmd_urlscan(update: Update, context: ContextTypes.DEFAULT_TYPE) -> Non
             lines.append(f"↪️ Redirects to: {escape_html(redirect)}")
 
         # Security Headers
-        lines.append(f"\n<b>🛡️ Security Headers</b> ({headers_result.get('secure_count', 0)}/"
+        lines.append(f"\n🛡️ Security Headers ({headers_result.get('secure_count', 0)}/"
                      f"{headers_result.get('total_checked', 0)}):")
         for hdr_name, (display, emoji) in SECURITY_HEADERS.items():
             present = headers_result.get("headers", {}).get(hdr_name)
@@ -114,7 +114,7 @@ async def cmd_urlscan(update: Update, context: ContextTypes.DEFAULT_TYPE) -> Non
         lines.append("📡 Could not reach the URL.")
 
     # Suspicious Patterns
-    lines.append(f"\n<b>🔍 Pattern Analysis</b>")
+    lines.append(f"\n🔍 Pattern Analysis")
     if pattern_results:
         for finding in pattern_results:
             lines.append(f"  ⚠️ {finding}")
@@ -122,7 +122,7 @@ async def cmd_urlscan(update: Update, context: ContextTypes.DEFAULT_TYPE) -> Non
         lines.append("  ✅ No suspicious patterns detected")
 
     # VirusTotal
-    lines.append(f"\n<b>🛡️ VirusTotal</b>")
+    lines.append(f"\n🛡️ VirusTotal")
     if vt_result and not vt_result.get("error"):
         attrs = vt_result.get("data", {}).get("attributes", {})
         last_analysis = attrs.get("last_analysis_stats", {})
@@ -131,7 +131,7 @@ async def cmd_urlscan(update: Update, context: ContextTypes.DEFAULT_TYPE) -> Non
         total = sum(last_analysis.values()) or 1
 
         if malicious > 0:
-            lines.append(f"  🔴 <b>Dangerous!</b> {malicious}/{total} engines flagged")
+            lines.append(f"  🔴 Dangerous! {malicious}/{total} engines flagged")
         elif total - harmless - malicious > 0:
             lines.append(f"  🟡 {malicious}/{total} suspicious — {total - harmless - malicious} undetected")
         else:
@@ -201,7 +201,7 @@ def _check_patterns(url: str, parsed) -> list:
     try:
         ipaddress.ip_address(hostname)
         findings.append("IP address used as URL (no domain name)")
-    except ValueError:
+    except ValueОшибка:
         pass
 
     # Check URL length
