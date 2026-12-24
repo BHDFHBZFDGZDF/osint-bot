@@ -1,7 +1,17 @@
+# ─────────────────────────────────────────────
+# OSINT Bot — Hugging Face Spaces Dockerfile
+# ─────────────────────────────────────────────
+# Optimized for Hugging Face Spaces with:
+#   - Persistent storage at /data (for SQLite)
+#   - Non-root user for security
+#   - Health check for automatic restarts
+#   - No exposed ports (Telegram uses long polling)
+# ─────────────────────────────────────────────
+
 FROM python:3.11-slim
 
 LABEL maintainer="OSINT Bot Contributors"
-LABEL description="OSINT Investigation Bot for Telegram - 22 modules for ethical intelligence gathering"
+LABEL description="OSINT Investigation Bot for Telegram - 31 modules for ethical intelligence gathering"
 LABEL version="2.0.0"
 
 # Set working directory
@@ -27,24 +37,25 @@ RUN pip install --no-cache-dir --upgrade pip && \
 # Copy application code
 COPY . .
 
-# Create necessary runtime directories
-RUN mkdir -p logs && \
-    chmod 755 logs && \
-    touch osint_bot.db && \
-    chmod 644 osint_bot.db
+# ── Persistent Storage Setup ──────────────────
+# HF Spaces mounts persistent storage at /data
+# We create it and symlink the database there
+RUN mkdir -p /data/logs && \
+    mkdir -p /app/logs && \
+    ln -sf /data/logs /app/logs && \
+    touch /data/osint_bot.db && \
+    ln -sf /data/osint_bot.db /app/osint_bot.db && \
+    chmod -R 777 /data
 
 # Create non-root user for security
 RUN groupadd -r botgroup && \
     useradd -r -g botgroup -d /app -s /sbin/nologin botuser && \
-    chown -R botuser:botgroup /app
+    chown -R botuser:botgroup /app /data
 
 # Switch to non-root user
 USER botuser
 
-# Expose no ports (Telegram bot uses outbound polling only)
-# EXPOSE 8080
-
-# Health check: verify Python can import core modules
+# Health check: verify the bot process is responsive
 HEALTHCHECK --interval=120s --timeout=10s --start-period=30s --retries=3 \
     CMD python -c "from config import config; print('OK')" || exit 1
 

@@ -289,7 +289,7 @@ async def cmd_username(update: Update, context: ContextTypes.DEFAULT_TYPE) -> No
             f"Example: {code('/user johndoe')}\n\n"
             f"Checks if the username exists across:\n"
             f"GitHub, Reddit, Twitter, Instagram, TikTok, YouTube, Medium, Keybase, DevTo",
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
         )
         return
 
@@ -303,14 +303,14 @@ async def cmd_username(update: Update, context: ContextTypes.DEFAULT_TYPE) -> No
             f"❌ {bold('Invalid username format.')}\n\n"
             f"Usernames should be 1-39 characters and contain only letters, "
             f"numbers, hyphens, underscores, and periods.",
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
         )
         return
 
     username = raw_username
     processing_msg = await update.message.reply_text(
         f"🔍 Searching for {code(username)} across {bold(str(len(PLATFORMS)))} platforms …",
-        parse_mode=ParseMode.HTML,
+        parse_mode=None,
     )
 
     increment_usage(user_id)
@@ -349,7 +349,7 @@ async def cmd_username(update: Update, context: ContextTypes.DEFAULT_TYPE) -> No
         await processing_msg.edit_text(
             text=result_text,
             reply_markup=keyboard,
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
             disable_web_page_preview=True,
         )
 
@@ -360,7 +360,7 @@ async def cmd_username(update: Update, context: ContextTypes.DEFAULT_TYPE) -> No
         await processing_msg.edit_text(
             f"❌ Username lookup failed for {code(username)}.\n\n"
             f"Error: {escape_html(str(exc))}",
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
         )
         log_query(user_id, "username", query=username, result=f"error: {exc}")
 
@@ -379,7 +379,7 @@ async def handle_username_callback(update: Update, context: ContextTypes.DEFAULT
 
     if action == "back":
         from handlers.start import cmd_menu_callback
-        query.data = "menu:osint"
+        object.__setattr__(query, "_frozen", False); object.__setattr__(query, "_frozen", False); object.__setattr__(query, "_frozen", False); object.__setattr__(query, "_frozen", False); query.data = "menu:osint"
         await cmd_menu_callback(update, context)
         return
 

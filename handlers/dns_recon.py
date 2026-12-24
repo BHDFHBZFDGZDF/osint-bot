@@ -45,10 +45,10 @@ async def cmd_dns(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         text = (
             "🌐 <b>DNS Reconnaissance</b>\n\n"
             "Usage:\n"
-            "  <code>/dns example.com</code> — All records\n"
-            "  <code>/dns example.com A</code> — Specific type\n"
-            "  <code>/dns example.com MX</code> — Mail records\n"
-            "  <code>/dns 8.8.8.8 PTR</code> — Reverse DNS\n\n"
+            "  /dns example.com — All records\n"
+            "  /dns example.com A — Specific type\n"
+            "  /dns example.com MX — Mail records\n"
+            "  /dns 8.8.8.8 PTR — Reverse DNS\n\n"
             "Supported types: A, AAAA, MX, NS, TXT, CNAME, SOA, SRV, CAA"
         )
         await update.message.reply_text(text, reply_markup=InlineKeyboardMarkup(buttons))
@@ -151,7 +151,7 @@ async def handle_dns_callback(update: Update, context: ContextTypes.DEFAULT_TYPE
         await query.edit_message_text(
             f"📋 <b>{rt} Record Type</b>\n\n"
             f"{_record_descriptions().get(rt, 'DNS record type')}\n\n"
-            f"Usage: <code>/dns domain.com {rt}</code>"
+            f"Usage: /dns domain.com {rt}"
         )
 
 

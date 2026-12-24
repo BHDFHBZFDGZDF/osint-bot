@@ -51,7 +51,7 @@ async def cmd_breach(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None
             f"  🕐 Timeline of exposures\n"
             f"  🔔 Notable breach information\n\n"
             f"Example: {code('/breach user@example.com')}",
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
         )
         return
 
@@ -61,14 +61,14 @@ async def cmd_breach(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None
         await update.message.reply_text(
             f"❌ {bold('Invalid email format.')}\n\n"
             f"Please provide a valid email address.",
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
         )
         return
 
     email = raw_email
     processing_msg = await update.message.reply_text(
         f"🔍 Checking {code(email)} for breach data …",
-        parse_mode=ParseMode.HTML,
+        parse_mode=None,
     )
 
     increment_usage(user_id)
@@ -99,7 +99,7 @@ async def cmd_breach(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None
         await processing_msg.edit_text(
             text=result_text,
             reply_markup=keyboard,
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
             disable_web_page_preview=True,
         )
 
@@ -110,7 +110,7 @@ async def cmd_breach(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None
         await processing_msg.edit_text(
             f"❌ Breach check failed for {code(email)}.\n\n"
             f"Error: {escape_html(str(exc))}",
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
         )
         log_query(user_id, "breach", email, f"error: {exc}")
 
@@ -197,18 +197,18 @@ async def handle_breach_callback(update: Update, context: ContextTypes.DEFAULT_T
             f"  📊 Breach details and compromised data types\n"
             f"  🕐 Timeline of exposures\n\n"
             f"Example: {code('/breach user@example.com')}",
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
         )
 
     elif action == "back_osint":
         from handlers.start import cmd_menu_callback
-        query.data = "menu:osint"
+        object.__setattr__(query, "_frozen", False); object.__setattr__(query, "_frozen", False); object.__setattr__(query, "_frozen", False); object.__setattr__(query, "_frozen", False); query.data = "menu:osint"
         await cmd_menu_callback(update, context)
         return
 
     elif action == "back_main":
         from handlers.start import cmd_menu_callback
-        query.data = "menu:main"
+        object.__setattr__(query, "_frozen", False); object.__setattr__(query, "_frozen", False); object.__setattr__(query, "_frozen", False); object.__setattr__(query, "_frozen", False); query.data = "menu:main"
         await cmd_menu_callback(update, context)
         return
 

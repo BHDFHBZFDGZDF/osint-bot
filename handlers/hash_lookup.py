@@ -49,7 +49,7 @@ async def cmd_hash_lookup(update: Update, context: ContextTypes.DEFAULT_TYPE) ->
             f"  • SHA-256 — 64 hex characters\n"
             f"  • SHA-512 — 128 hex characters\n\n"
             f"Example: {code('/malware a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4')}",
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
         )
         return
 
@@ -66,7 +66,7 @@ async def cmd_hash_lookup(update: Update, context: ContextTypes.DEFAULT_TYPE) ->
             f"  • SHA-256 — 64 hex characters\n"
             f"  • SHA-512 — 128 hex characters\n\n"
             f"Example: {code('/malware a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4')}",
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
         )
         return
 
@@ -74,7 +74,7 @@ async def cmd_hash_lookup(update: Update, context: ContextTypes.DEFAULT_TYPE) ->
     hash_preview = file_hash[:16] + ("…" if len(file_hash) > 16 else "")
     processing_msg = await update.message.reply_text(
         f"🔍 Scanning {code(hash_preview)} ({hash_type}) on VirusTotal …",
-        parse_mode=ParseMode.HTML,
+        parse_mode=None,
     )
 
     increment_usage(user_id)
@@ -93,7 +93,7 @@ async def cmd_hash_lookup(update: Update, context: ContextTypes.DEFAULT_TYPE) ->
             f"  4. Copy your API key and set the {code('VIRUSTOTAL_API_KEY')} environment variable\n\n"
             f"{italic('Free tier: 500 requests/day')}\n\n"
             f"Hash: {code(file_hash)} ({hash_type})",
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
             disable_web_page_preview=True,
         )
         log_query(user_id, "malware", query=file_hash, result="error: no_api_key")
@@ -135,7 +135,7 @@ async def cmd_hash_lookup(update: Update, context: ContextTypes.DEFAULT_TYPE) ->
         await processing_msg.edit_text(
             text=result_text,
             reply_markup=keyboard,
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
             disable_web_page_preview=True,
         )
 
@@ -144,7 +144,7 @@ async def cmd_hash_lookup(update: Update, context: ContextTypes.DEFAULT_TYPE) ->
         await processing_msg.edit_text(
             f"❌ Hash lookup failed for {code(hash_preview)}.\n\n"
             f"Error: {escape_html(str(exc))}",
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
         )
         log_query(user_id, "malware", query=file_hash, result=f"error: {exc}")
 
@@ -163,7 +163,7 @@ async def handle_hash_lookup_callback(update: Update, context: ContextTypes.DEFA
 
     if action == "back":
         from handlers.start import cmd_menu_callback
-        query.data = "menu:osint"
+        object.__setattr__(query, "_frozen", False); object.__setattr__(query, "_frozen", False); object.__setattr__(query, "_frozen", False); object.__setattr__(query, "_frozen", False); query.data = "menu:osint"
         await cmd_menu_callback(update, context)
         return
 

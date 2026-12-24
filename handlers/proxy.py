@@ -117,7 +117,7 @@ async def cmd_proxy(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     await update.message.reply_text(
         text=_menu_text(),
         reply_markup=_menu_keyboard(),
-        parse_mode=ParseMode.HTML,
+        parse_mode=None,
     )
 
 
@@ -135,7 +135,7 @@ async def _add_proxy_from_text(update: Update, args: list) -> None:
             f"  {code('/proxy add socks5://host:port')}\n"
             f"  {code('/proxy add 127.0.0.1:9050')}\n\n"
             f"{italic('Supports: HTTP, HTTPS, SOCKS4, SOCKS5')}",
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
         )
         return
 
@@ -145,7 +145,7 @@ async def _add_proxy_from_text(update: Update, args: list) -> None:
     if not raw_url:
         await update.message.reply_text(
             f"❌ {bold('Invalid proxy URL.')}",
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
         )
         return
 
@@ -160,7 +160,7 @@ async def _add_proxy_from_text(update: Update, args: list) -> None:
         f"✅ {bold('Proxy Added')}{label_str}\n"
         f"🔗 {code(masked)}\n"
         f"🏷️ {entry.proxy_type.value.upper()}",
-        parse_mode=ParseMode.HTML,
+        parse_mode=None,
     )
 
 
@@ -183,7 +183,7 @@ async def handle_proxy_callback(update: Update, context: ContextTypes.DEFAULT_TY
         await query.edit_message_text(
             text=_menu_text(),
             reply_markup=_menu_keyboard(),
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
         )
 
     # ── Toggle proxy on/off ──────────────────────────────────
@@ -197,7 +197,7 @@ async def handle_proxy_callback(update: Update, context: ContextTypes.DEFAULT_TY
         await query.edit_message_text(
             text=_menu_text(),
             reply_markup=_menu_keyboard(),
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
         )
 
     # ── List all proxies ────────────────────────────────────
@@ -211,7 +211,7 @@ async def handle_proxy_callback(update: Update, context: ContextTypes.DEFAULT_TY
                 f"📋 {bold('Proxy Pool')}\n\n"
                 f"{italic('Empty — add one with ')}{code('/proxy add <url>')}",
                 reply_markup=_back_keyboard(),
-                parse_mode=ParseMode.HTML,
+                parse_mode=None,
             )
             return
 
@@ -257,7 +257,7 @@ async def handle_proxy_callback(update: Update, context: ContextTypes.DEFAULT_TY
         await query.edit_message_text(
             text="\n".join(lines),
             reply_markup=InlineKeyboardMarkup(buttons),
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
         )
 
     # ── Set rotation mode ───────────────────────────────────
@@ -310,7 +310,7 @@ async def handle_proxy_callback(update: Update, context: ContextTypes.DEFAULT_TY
             await query.edit_message_text(
                 text="\n".join(lines),
                 reply_markup=InlineKeyboardMarkup(buttons),
-                parse_mode=ParseMode.HTML,
+                parse_mode=None,
             )
 
     # ── Test all proxies ─────────────────────────────────────
@@ -321,7 +321,7 @@ async def handle_proxy_callback(update: Update, context: ContextTypes.DEFAULT_TY
 
         await query.edit_message_text(
             f"🧪 Testing {proxy_manager.pool_size} proxy(ies) …",
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
         )
 
         increment_usage(user_id)
@@ -347,7 +347,7 @@ async def handle_proxy_callback(update: Update, context: ContextTypes.DEFAULT_TY
         await query.edit_message_text(
             text="\n".join(lines),
             reply_markup=_back_keyboard(),
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
         )
 
     # ── Test single proxy ───────────────────────────────────
@@ -362,7 +362,7 @@ async def handle_proxy_callback(update: Update, context: ContextTypes.DEFAULT_TY
 
         await query.edit_message_text(
             f"🧪 Testing #{proxy_id} …",
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
         )
         log_query(user_id, "proxy_test", query=str(proxy_id))
         result = await proxy_manager.test_proxy(proxy)
@@ -382,7 +382,7 @@ async def handle_proxy_callback(update: Update, context: ContextTypes.DEFAULT_TY
         await query.edit_message_text(
             text=text,
             reply_markup=_back_keyboard(),
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
         )
 
     # ── Remove proxy (confirm) ──────────────────────────────
@@ -408,7 +408,7 @@ async def handle_proxy_callback(update: Update, context: ContextTypes.DEFAULT_TY
                     InlineKeyboardButton("❌ Cancel", callback_data="proxy:list"),
                 ],
             ]),
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
         )
 
     # ── Confirm removal ─────────────────────────────────────
@@ -423,7 +423,7 @@ async def handle_proxy_callback(update: Update, context: ContextTypes.DEFAULT_TY
             text=f"🗑️ {bold(f'Proxy #{proxy_id} removed.')}\n\n"
                  f"Pool: {proxy_manager.pool_size} remaining",
             reply_markup=_back_keyboard(),
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
         )
 
     # ── Clear all proxies (confirm) ─────────────────────────
@@ -444,7 +444,7 @@ async def handle_proxy_callback(update: Update, context: ContextTypes.DEFAULT_TY
                     InlineKeyboardButton("❌ Cancel", callback_data="proxy:menu"),
                 ],
             ]),
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
         )
 
     elif action == "do_clear":
@@ -456,5 +456,5 @@ async def handle_proxy_callback(update: Update, context: ContextTypes.DEFAULT_TY
                  f"Removed {count} proxy(ies).\n\n"
                  f"Add new with {code('/proxy add <url>')}",
             reply_markup=_back_keyboard(),
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
         )

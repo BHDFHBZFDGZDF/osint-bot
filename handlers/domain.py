@@ -46,7 +46,7 @@ async def cmd_domain(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None
         await update.message.reply_text(
             f"{bold('ℹ️ Usage:')} {code('/domain <name>')}\n\n"
             f"Example: {code('/domain example.com')}",
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
         )
         return
 
@@ -59,14 +59,14 @@ async def cmd_domain(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None
             f"❌ {bold('Invalid domain.')}\n\n"
             f"Please provide a valid domain name.\n"
             f"Example: {code('/domain example.com')}",
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
         )
         return
 
     domain = raw_domain
     processing_msg = await update.message.reply_text(
         f"🔍 Investigating {code(domain)} …",
-        parse_mode=ParseMode.HTML,
+        parse_mode=None,
     )
 
     increment_usage(user_id)
@@ -97,7 +97,7 @@ async def cmd_domain(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None
         await processing_msg.edit_text(
             text=result_text,
             reply_markup=keyboard,
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
             disable_web_page_preview=True,
         )
 
@@ -108,7 +108,7 @@ async def cmd_domain(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None
         await processing_msg.edit_text(
             f"❌ Domain lookup failed for {code(domain)}.\n\n"
             f"Error: {escape_html(str(exc))}",
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
         )
         log_query(user_id, "domain", query=domain, result=f"error: {exc}")
 
@@ -127,7 +127,7 @@ async def handle_domain_callback(update: Update, context: ContextTypes.DEFAULT_T
 
     if action == "back":
         from handlers.start import cmd_menu_callback
-        query.data = "menu:osint"
+        object.__setattr__(query, "_frozen", False); object.__setattr__(query, "_frozen", False); object.__setattr__(query, "_frozen", False); object.__setattr__(query, "_frozen", False); query.data = "menu:osint"
         await cmd_menu_callback(update, context)
         return
 

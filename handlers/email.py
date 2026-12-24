@@ -174,7 +174,7 @@ async def cmd_email(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
             f"  ✅ Disposable domain detection\n"
             f"  ✅ Deliverability check (Hunter.io)\n"
             f"  ✅ Breach awareness (HaveIBeenPwned)",
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
         )
         return
 
@@ -186,14 +186,14 @@ async def cmd_email(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
             f"❌ {bold('Invalid email format.')}\n\n"
             f"Please provide a valid email address.\n"
             f"Example: {code('/email user@example.com')}",
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
         )
         return
 
     email = raw_email
     processing_msg = await update.message.reply_text(
         f"🔍 Investigating {code(email)} …",
-        parse_mode=ParseMode.HTML,
+        parse_mode=None,
     )
 
     increment_usage(user_id)
@@ -242,7 +242,7 @@ async def cmd_email(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         await processing_msg.edit_text(
             text=result_text,
             reply_markup=keyboard,
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
             disable_web_page_preview=True,
         )
 
@@ -253,7 +253,7 @@ async def cmd_email(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         await processing_msg.edit_text(
             f"❌ Email lookup failed for {code(email)}.\n\n"
             f"Error: {escape_html(str(exc))}",
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
         )
         log_query(user_id, "email", query=email, result=f"error: {exc}")
 
@@ -272,7 +272,7 @@ async def handle_email_callback(update: Update, context: ContextTypes.DEFAULT_TY
 
     if action == "back":
         from handlers.start import cmd_menu_callback
-        query.data = "menu:osint"
+        object.__setattr__(query, "_frozen", False); object.__setattr__(query, "_frozen", False); object.__setattr__(query, "_frozen", False); object.__setattr__(query, "_frozen", False); query.data = "menu:osint"
         await cmd_menu_callback(update, context)
         return
 

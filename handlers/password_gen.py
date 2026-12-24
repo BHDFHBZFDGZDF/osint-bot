@@ -393,7 +393,7 @@ async def cmd_password(update: Update, context: ContextTypes.DEFAULT_TYPE) -> No
         await update.message.reply_text(
             f"🔒 {bold('Feature Disabled')}\n\n"
             "The password generator is currently disabled by the administrator.",
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
         )
         return
 
@@ -427,7 +427,7 @@ async def cmd_password(update: Update, context: ContextTypes.DEFAULT_TYPE) -> No
     await update.message.reply_text(
         text=help_text,
         reply_markup=keyboard,
-        parse_mode=ParseMode.HTML,
+        parse_mode=None,
     )
 
     # Log the command but NOT any generated password
@@ -509,7 +509,7 @@ async def handle_password_callback(update: Update, context: ContextTypes.DEFAULT
         await query.edit_message_text(
             text=text,
             reply_markup=keyboard,
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
         )
     except Exception:
         # If message content didn't change, just update the keyboard

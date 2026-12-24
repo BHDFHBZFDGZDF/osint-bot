@@ -218,7 +218,7 @@ async def cmd_phone(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
             f"  • Spaced: {code('+44 20 7946 0958')}\n"
             f"  • Plain: {code('14155552671')}\n\n"
             f"Example: {code('/phone +14155552671')}",
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
         )
         return
 
@@ -235,13 +235,13 @@ async def cmd_phone(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
             f"  {code('/phone +442079460958')} (UK)\n"
             f"  {code('/phone +8613800138000')} (China)\n\n"
             f"{italic('Number must be 7-15 digits, optionally prefixed with +')}",
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
         )
         return
 
     processing_msg = await update.message.reply_text(
         f"🔍 Looking up {code(normalized)} …",
-        parse_mode=ParseMode.HTML,
+        parse_mode=None,
     )
 
     increment_usage(user_id)
@@ -271,7 +271,7 @@ async def cmd_phone(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         await processing_msg.edit_text(
             text=result_text,
             reply_markup=keyboard,
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
             disable_web_page_preview=True,
         )
 
@@ -282,7 +282,7 @@ async def cmd_phone(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         await processing_msg.edit_text(
             f"❌ Phone lookup failed for {code(normalized)}.\n\n"
             f"Error: {escape_html(str(exc))}",
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
         )
         log_query(user_id, "phone", query=normalized, result=f"error: {exc}")
 
@@ -301,7 +301,7 @@ async def handle_phone_callback(update: Update, context: ContextTypes.DEFAULT_TY
 
     if action == "back":
         from handlers.start import cmd_menu_callback
-        query.data = "menu:osint"
+        object.__setattr__(query, "_frozen", False); object.__setattr__(query, "_frozen", False); object.__setattr__(query, "_frozen", False); object.__setattr__(query, "_frozen", False); query.data = "menu:osint"
         await cmd_menu_callback(update, context)
         return
 

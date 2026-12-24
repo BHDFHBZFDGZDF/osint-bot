@@ -404,7 +404,7 @@ async def cmd_github(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None
             f"  {code('/github trending')}         — Trending security repos\n"
             f"  {code('/github scan owner/repo')}   — Scan for sensitive files\n\n"
             f"{italic('Supports both owner/repo and full GitHub URLs.')}",
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
         )
         return
 
@@ -412,7 +412,7 @@ async def cmd_github(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None
     if not check_rate_limit(user_id, "github"):
         await update.message.reply_text(
             "⏳ Rate limit reached. Please wait before making another request.",
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
         )
         return
 
@@ -431,7 +431,7 @@ async def cmd_github(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None
             await update.message.reply_text(
                 f"Please specify a repository.\n"
                 f"Example: {code('/github scan owner/repo')}",
-                parse_mode=ParseMode.HTML,
+                parse_mode=None,
             )
             return
 
@@ -440,7 +440,7 @@ async def cmd_github(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None
             await update.message.reply_text(
                 f"{bold('❌ Invalid repository format')}\n\n"
                 f"Use {code('owner/repo')} or a full GitHub URL.",
-                parse_mode=ParseMode.HTML,
+                parse_mode=None,
             )
             return
 
@@ -456,7 +456,7 @@ async def cmd_github(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None
             f"{bold('❌ Invalid repository format')}\n\n"
             f"Use {code('owner/repo')} or a full GitHub URL.\n"
             f"Example: {code('/github python/cpython')}",
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
         )
         return
 
@@ -473,7 +473,7 @@ async def _handle_repo_info(
     """Fetch and display repository information."""
     await update.message.reply_text(
         f"📦 Fetching info for {code(f'{owner}/{repo}')}…",
-        parse_mode=ParseMode.HTML,
+        parse_mode=None,
     )
 
     log_query(user_id, "github", f"{owner}/{repo}")
@@ -495,7 +495,7 @@ async def _handle_repo_info(
             "  • The repository is private\n"
             "  • GitHub API rate limit was hit\n\n"
             f"Check manually: {link(f'https://github.com/{owner}/{repo}', 'GitHub')}",
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
             disable_web_page_preview=True,
         )
         return
@@ -505,7 +505,7 @@ async def _handle_repo_info(
 
     await update.message.reply_text(
         message,
-        parse_mode=ParseMode.HTML,
+        parse_mode=None,
         disable_web_page_preview=True,
         reply_markup=keyboard,
     )
@@ -519,7 +519,7 @@ async def _handle_trending(
     """Fetch and display trending security repositories."""
     await update.message.reply_text(
         "🔥 Searching for trending security repos…",
-        parse_mode=ParseMode.HTML,
+        parse_mode=None,
     )
 
     log_query(user_id, "github_trending", "")
@@ -548,7 +548,7 @@ async def _handle_trending(
             "Manual links:\n"
             f"  • {link('https://github.com/trending?since=weekly&spoken_language_code=', 'GitHub Trending')}\n"
             f"  • {link('https://github.com/topics/security', 'Security Topic')}",
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
             disable_web_page_preview=True,
         )
         return
@@ -561,7 +561,7 @@ async def _handle_trending(
 
     await update.message.reply_text(
         message,
-        parse_mode=ParseMode.HTML,
+        parse_mode=None,
         disable_web_page_preview=True,
         reply_markup=keyboard,
     )
@@ -578,7 +578,7 @@ async def _handle_scan(
     await update.message.reply_text(
         f"🔐 Scanning {code(f'{owner}/{repo}')} for sensitive files…\n"
         f"{italic('Checking {len(SENSITIVE_FILE_PATTERNS)} patterns via GitHub Code Search.')}",
-        parse_mode=ParseMode.HTML,
+        parse_mode=None,
     )
 
     log_query(user_id, "github_scan", f"{owner}/{repo}")
@@ -593,7 +593,7 @@ async def _handle_scan(
             await update.message.reply_text(
                 f"{bold('❌ Repository not found')}\n"
                 f"Could not find {code(f'{owner}/{repo}')}.",
-                parse_mode=ParseMode.HTML,
+                parse_mode=None,
             )
             return
 
@@ -630,7 +630,7 @@ async def _handle_scan(
 
     await update.message.reply_text(
         message,
-        parse_mode=ParseMode.HTML,
+        parse_mode=None,
         disable_web_page_preview=True,
         reply_markup=InlineKeyboardMarkup(buttons),
     )
@@ -679,7 +679,7 @@ async def handle_github_callback(update: Update, context: ContextTypes.DEFAULT_T
             await query.edit_message_text(
                 f"{bold('❌ Repository not found')}\n"
                 f"Could not find {code(f'{owner}/{repo}')}.",
-                parse_mode=ParseMode.HTML,
+                parse_mode=None,
             )
             return
 
@@ -688,7 +688,7 @@ async def handle_github_callback(update: Update, context: ContextTypes.DEFAULT_T
 
         await query.edit_message_text(
             message,
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
             disable_web_page_preview=True,
             reply_markup=keyboard,
         )
@@ -724,7 +724,7 @@ async def handle_github_callback(update: Update, context: ContextTypes.DEFAULT_T
             message, keyboard = _format_trending(all_repos)
             await query.edit_message_text(
                 message,
-                parse_mode=ParseMode.HTML,
+                parse_mode=None,
                 disable_web_page_preview=True,
                 reply_markup=keyboard,
             )
@@ -732,5 +732,5 @@ async def handle_github_callback(update: Update, context: ContextTypes.DEFAULT_T
             await query.edit_message_text(
                 f"{bold('❌ Could not fetch trending repos')}\n"
                 "GitHub API rate limit may have been reached.",
-                parse_mode=ParseMode.HTML,
+                parse_mode=None,
             )

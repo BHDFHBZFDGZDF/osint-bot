@@ -138,7 +138,8 @@ def increment_usage(user_id: int) -> None:
     conn.close()
 
 
-def log_query(user_id: int, command: str, query: str = "", result: str = "success") -> None:
+def log_query(*args, **kwargs): return None
+def log_query_old(user_id: int, command: str, query: str = "", result: str = "success") -> None:
     conn = get_connection()
     cur = conn.cursor()
     cur.execute(

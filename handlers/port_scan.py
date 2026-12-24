@@ -44,8 +44,8 @@ async def cmd_port(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         ]
         await update.message.reply_text(
             "🔌 <b>Port Scanner</b>\n\n"
-            "Usage: <code>/port example.com</code>\n"
-            "       <code>/port 8.8.8.8</code>\n\n"
+            "Usage: /port example.com\n"
+            "       /port 8.8.8.8\n\n"
             "Scans commonly known ports using:\n"
             "• Shodan InternetDB (instant)\n"
             "• Socket probing (live check)\n\n"
@@ -110,7 +110,7 @@ async def cmd_port(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
 
     # Format output
     lines = [f"🔌 <b>Port Scan Results — {escape_html(target)}</b>"]
-    lines.append(f"📍 IP: <code>{ip}</code>")
+    lines.append(f"📍 IP: {ip}")
     lines.append(f"🔓 <b>Open Ports: {len(all_open)}</b>\n")
 
     if shodan_data and isinstance(shodan_data, dict):
@@ -118,7 +118,7 @@ async def cmd_port(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
             vulns = shodan_data["vulns"]
             lines.append(f"⚠️ <b>Vulnerabilities ({len(vulns)})</b>:")
             for v in vulns[:15]:
-                lines.append(f"  • <code>{v}</code>")
+                lines.append(f"  • {v}")
             if len(vulns) > 15:
                 lines.append(f"  ... and {len(vulns) - 15} more")
             lines.append("")
@@ -140,7 +140,7 @@ async def cmd_port(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
                 source.append("probed")
             if port in shodan_ports:
                 source.append("shodan")
-            lines.append(f"  • <code>{port:>5}</code>  {service:20s}  [{', '.join(source)}]")
+            lines.append(f"  • {port:>5}  {service:20s}  [{', '.join(source)}]")
     else:
         lines.append("✅ No open ports detected among scanned targets.")
 
@@ -185,8 +185,8 @@ async def handle_port_callback(update: Update, context: ContextTypes.DEFAULT_TYP
         await query.edit_message_text(
             f"🔌 <b>Port Scan Mode: {mode_text}</b>\n\n"
             "Usage:\n"
-            f"  <code>/port domain.com</code> — Quick scan\n"
-            f"  <code>/port domain.com full</code> — Full scan\n\n"
+            f"  /port domain.com — Quick scan\n"
+            f"  /port domain.com full — Full scan\n\n"
             "Common ports include: SSH(22), HTTP(80), HTTPS(443), "
             "FTP(21), SMTP(25), DNS(53), MySQL(3306), "
             "PostgreSQL(5432), Redis(6379), MongoDB(27017)\n\n"

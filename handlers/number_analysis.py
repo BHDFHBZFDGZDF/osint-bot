@@ -54,7 +54,7 @@ async def cmd_number(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None
             f"  🔗 Related OSINT lookup links\n"
             f"  📐 Multiple format output\n\n"
             f"Example: {code('/number +14155552671')}",
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
         )
         return
 
@@ -66,13 +66,13 @@ async def cmd_number(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None
             f"❌ {bold('Invalid phone number format.')}\n\n"
             f"Please provide a valid phone number.\n"
             f"Example: {code('/number +14155552671')}",
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
         )
         return
 
     processing_msg = await update.message.reply_text(
         f"📞 Analyzing {code(normalized)} …",
-        parse_mode=ParseMode.HTML,
+        parse_mode=None,
     )
 
     increment_usage(user_id)
@@ -101,7 +101,7 @@ async def cmd_number(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None
         await processing_msg.edit_text(
             text=result_text,
             reply_markup=keyboard,
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
             disable_web_page_preview=True,
         )
 
@@ -112,7 +112,7 @@ async def cmd_number(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None
         await processing_msg.edit_text(
             f"❌ Number analysis failed for {code(normalized)}.\n\n"
             f"Error: {escape_html(str(exc))}",
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
         )
 
 
@@ -190,18 +190,18 @@ async def handle_number_callback(update: Update, context: ContextTypes.DEFAULT_T
             f"  ⚠️ Spam & scam risk assessment\n"
             f"  🔗 Related OSINT lookup links\n\n"
             f"Example: {code('/number +14155552671')}",
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
         )
 
     elif action == "back_osint":
         from handlers.start import cmd_menu_callback
-        query.data = "menu:osint"
+        object.__setattr__(query, "_frozen", False); object.__setattr__(query, "_frozen", False); object.__setattr__(query, "_frozen", False); object.__setattr__(query, "_frozen", False); query.data = "menu:osint"
         await cmd_menu_callback(update, context)
         return
 
     elif action == "back_main":
         from handlers.start import cmd_menu_callback
-        query.data = "menu:main"
+        object.__setattr__(query, "_frozen", False); object.__setattr__(query, "_frozen", False); object.__setattr__(query, "_frozen", False); object.__setattr__(query, "_frozen", False); query.data = "menu:main"
         await cmd_menu_callback(update, context)
         return
 

@@ -25,7 +25,7 @@ async def cmd_subdomain(update: Update, context: ContextTypes.DEFAULT_TYPE) -> N
     if not context.args:
         text = (
             "🔍 <b>Subdomain Enumeration</b>\n\n"
-            "Usage: <code>/subdomain example.com</code>\n\n"
+            "Usage: /subdomain example.com\n\n"
             "Uses Certificate Transparency logs and\n"
             "free APIs to discover subdomains.\n\n"
             "⚠️ For authorized security research only."
@@ -133,7 +133,7 @@ async def cmd_subdomain(update: Update, context: ContextTypes.DEFAULT_TYPE) -> N
         if subs:
             lines.append(f"<b>{cat}</b> ({len(subs)}):")
             for s in subs[:10]:
-                lines.append(f"  • <code>{s}</code>")
+                lines.append(f"  • {s}")
             if len(subs) > 10:
                 lines.append(f"  ... and {len(subs) - 10} more")
             lines.append("")
@@ -141,7 +141,7 @@ async def cmd_subdomain(update: Update, context: ContextTypes.DEFAULT_TYPE) -> N
 
     # Show top 50 unique subdomains in a code block if > 50
     if len(all_subdomains) > 50:
-        lines.append(f"\n<code>{chr(10).join(sorted(all_subdomains)[:50])}</code>")
+        lines.append(f"\n{chr(10).join(sorted(all_subdomains)[:50])}")
         if len(all_subdomains) > 50:
             lines.append(f"\n<i>... and {len(all_subdomains) - 50} more</i>")
 

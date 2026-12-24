@@ -53,7 +53,7 @@ async def cmd_urlscan(update: Update, context: ContextTypes.DEFAULT_TYPE) -> Non
     if not context.args:
         await update.message.reply_text(
             "🔗 <b>URL Scanner</b>\n\n"
-            "Usage: <code>/urlscan https://example.com</code>\n\n"
+            "Usage: /urlscan https://example.com\n\n"
             "Analyzes:\n"
             "• Security headers\n"
             "• Suspicious patterns\n"
@@ -70,7 +70,7 @@ async def cmd_urlscan(update: Update, context: ContextTypes.DEFAULT_TYPE) -> Non
         await update.message.reply_text("❌ Invalid URL format.")
         return
 
-    msg = await update.message.reply_text(f"🔗 Scanning <code>{escape_html(url)}</code>...")
+    msg = await update.message.reply_text(f"🔗 Scanning {escape_html(url)}...")
 
     parsed = urlparse(url)
     domain = parsed.hostname or ""
@@ -88,8 +88,8 @@ async def cmd_urlscan(update: Update, context: ContextTypes.DEFAULT_TYPE) -> Non
 
     # Build output
     lines = [f"🔗 <b>URL Scan Report</b>\n"]
-    lines.append(f"🌐 URL: <code>{escape_html(url)}</code>")
-    lines.append(f"📍 Domain: <code>{escape_html(domain)}</code>\n")
+    lines.append(f"🌐 URL: {escape_html(url)}")
+    lines.append(f"📍 Domain: {escape_html(domain)}\n")
 
     # HTTP Status
     if headers_result:
@@ -99,7 +99,7 @@ async def cmd_urlscan(update: Update, context: ContextTypes.DEFAULT_TYPE) -> Non
 
         redirect = headers_result.get("redirect")
         if redirect:
-            lines.append(f"↪️ Redirects to: <code>{escape_html(redirect)}</code>")
+            lines.append(f"↪️ Redirects to: {escape_html(redirect)}")
 
         # Security Headers
         lines.append(f"\n<b>🛡️ Security Headers</b> ({headers_result.get('secure_count', 0)}/"
@@ -107,7 +107,7 @@ async def cmd_urlscan(update: Update, context: ContextTypes.DEFAULT_TYPE) -> Non
         for hdr_name, (display, emoji) in SECURITY_HEADERS.items():
             present = headers_result.get("headers", {}).get(hdr_name)
             if present:
-                lines.append(f"  {emoji} {display}: ✅ <code>{escape_html(str(present)[:60])}</code>")
+                lines.append(f"  {emoji} {display}: ✅ {escape_html(str(present)[:60])}")
             else:
                 lines.append(f"  {emoji} {display}: ❌ Missing")
     else:

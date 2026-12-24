@@ -365,7 +365,7 @@ async def cmd_darkweb(update: Update, context: ContextTypes.DEFAULT_TYPE) -> Non
             f"  {code('/darkweb breach linkedin')}    — Info about a known breach\n"
             f"  {code('/darkweb breach list')}        — List all tracked breaches\n\n"
             f"{italic('Educational tool — uses publicly documented breach data.')}",
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
         )
         return
 
@@ -373,7 +373,7 @@ async def cmd_darkweb(update: Update, context: ContextTypes.DEFAULT_TYPE) -> Non
     if not check_rate_limit(user_id, "darkweb"):
         await update.message.reply_text(
             "⏳ Rate limit reached. Please wait before making another request.",
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
         )
         return
 
@@ -391,7 +391,7 @@ async def cmd_darkweb(update: Update, context: ContextTypes.DEFAULT_TYPE) -> Non
             await update.message.reply_text(
                 "Please specify a breach name.\n"
                 f"Use {code('/darkweb breach list')} to see available breaches.",
-                parse_mode=ParseMode.HTML,
+                parse_mode=None,
             )
             return
 
@@ -407,7 +407,7 @@ async def cmd_darkweb(update: Update, context: ContextTypes.DEFAULT_TYPE) -> Non
             ])
             await update.message.reply_text(
                 message,
-                parse_mode=ParseMode.HTML,
+                parse_mode=None,
                 disable_web_page_preview=True,
                 reply_markup=keyboard,
             )
@@ -423,7 +423,7 @@ async def cmd_darkweb(update: Update, context: ContextTypes.DEFAULT_TYPE) -> Non
                 ])
                 await update.message.reply_text(
                     f"{italic('Closest match found:')}\n\n{message}",
-                    parse_mode=ParseMode.HTML,
+                    parse_mode=None,
                     disable_web_page_preview=True,
                     reply_markup=keyboard,
                 )
@@ -432,7 +432,7 @@ async def cmd_darkweb(update: Update, context: ContextTypes.DEFAULT_TYPE) -> Non
                     f"{bold('❌ Breach not found')}\n\n"
                     f"No known breach matching {code(breach_query)}.\n"
                     f"Use {code('/darkweb breach list')} to see available breaches.",
-                    parse_mode=ParseMode.HTML,
+                    parse_mode=None,
                 )
         return
 
@@ -444,7 +444,7 @@ async def cmd_darkweb(update: Update, context: ContextTypes.DEFAULT_TYPE) -> Non
             f"{bold('❌ Invalid email address')}\n\n"
             "Please provide a valid email address.\n"
             f"Example: {code('/darkweb user@example.com')}",
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
         )
         return
 
@@ -454,7 +454,7 @@ async def cmd_darkweb(update: Update, context: ContextTypes.DEFAULT_TYPE) -> Non
     await update.message.reply_text(
         f"🌑 Checking breach databases for {code(email)}…\n"
         f"{italic('This may take a moment.')}",
-        parse_mode=ParseMode.HTML,
+        parse_mode=None,
     )
 
     # Try HIBP first if API key is available
@@ -480,7 +480,7 @@ async def cmd_darkweb(update: Update, context: ContextTypes.DEFAULT_TYPE) -> Non
             ]
             await update.message.reply_text(
                 "\n".join(lines),
-                parse_mode=ParseMode.HTML,
+                parse_mode=None,
                 disable_web_page_preview=True,
                 reply_markup=InlineKeyboardMarkup(buttons),
             )
@@ -490,7 +490,7 @@ async def cmd_darkweb(update: Update, context: ContextTypes.DEFAULT_TYPE) -> Non
                 f"{code(email)} was {bold('not found')} in any known breaches.\n\n"
                 f"Note: This only checks publicly disclosed breaches. "
                 f"Always practice good security hygiene.",
-                parse_mode=ParseMode.HTML,
+                parse_mode=None,
                 reply_markup=InlineKeyboardMarkup([
                     [InlineKeyboardButton("🔗 Check on HIBP", url=f"https://haveibeenpwned.com/account/{email}")],
                 ]),
@@ -531,7 +531,7 @@ async def cmd_darkweb(update: Update, context: ContextTypes.DEFAULT_TYPE) -> Non
         ]
         await update.message.reply_text(
             "\n".join(lines),
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
             disable_web_page_preview=True,
             reply_markup=InlineKeyboardMarkup(buttons),
         )
@@ -576,7 +576,7 @@ async def _show_breach_list(update: Update) -> None:
 
     await update.message.reply_text(
         "\n".join(lines),
-        parse_mode=ParseMode.HTML,
+        parse_mode=None,
         disable_web_page_preview=True,
         reply_markup=InlineKeyboardMarkup(buttons),
     )
@@ -622,7 +622,7 @@ async def handle_darkweb_callback(update: Update, context: ContextTypes.DEFAULT_
             ])
             await query.edit_message_text(
                 message,
-                parse_mode=ParseMode.HTML,
+                parse_mode=None,
                 disable_web_page_preview=True,
                 reply_markup=keyboard,
             )

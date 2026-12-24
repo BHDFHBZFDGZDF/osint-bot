@@ -41,7 +41,7 @@ async def cmd_start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     await update.message.reply_text(
         text=welcome_text,
         reply_markup=keyboard,
-        parse_mode=ParseMode.HTML,
+        parse_mode=None,
         disable_web_page_preview=True,
     )
 
@@ -67,8 +67,8 @@ async def cmd_help(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         f"  {code('/email <addr>')} — Email OSINT & validation\n"
         f"  {code('/emailrecon <addr>')} — Deep email reconnaissance\n"
         f"  {code('/breach <addr>')} — Data breach checker (HIBP)\n"
-        f"  {code('/phone <num>')} — Phone number reconnaissance\n"
-        f"  {code('/number <num>')} — Advanced number analysis\n"
+        f"  {code('/phone ')} — Phone number reconnaissance\n"
+        f"  {code('/number ')} — Advanced number analysis\n"
         f"  {code('/dork <query>')} — Google dork generator\n\n"
 
         f"{bold('🖼️ Image & Photo Intelligence')}\n"
@@ -85,7 +85,7 @@ async def cmd_help(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
 
         f"{bold('🧩 CTF & Developer Tools')}\n"
         f"  {code('/password [len]')} — Secure password generator\n"
-        f"  {code('/run <code>')} — Execute Python code safely\n"
+        f"  {code('/run ')} — Execute Python code safely\n"
         f"  {code('/encode <text>')} — Base64 encode / decode\n\n"
 
         f"{bold('🌐 Network Reconnaissance')}\n"
@@ -105,7 +105,7 @@ async def cmd_help(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
 
     await update.message.reply_text(
         text=help_text,
-        parse_mode=ParseMode.HTML,
+        parse_mode=None,
         disable_web_page_preview=True,
     )
 
@@ -160,7 +160,7 @@ async def cmd_stats(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     await update.message.reply_text(
         text=text,
         reply_markup=keyboard,
-        parse_mode=ParseMode.HTML,
+        parse_mode=None,
     )
 
 
@@ -270,12 +270,12 @@ async def cmd_menu_callback(update: Update, context: ContextTypes.DEFAULT_TYPE) 
             "cmd_social": "/social <name> — Detailed social media profile lookup with bio, stats, and linked accounts across 25 platforms.",
             "cmd_emailrecon": "/emailrecon <addr> — Deep email reconnaissance: Gravatar profile, MX records, social profile discovery, ClearBit enrichment.",
             "cmd_breach": "/breach <addr> — Check if an email appeared in data breaches via HaveIBeenPwned API.",
-            "cmd_number": "/number <num> — Advanced phone number analysis: carrier, region, spam risk, and OSINT links.",
+            "cmd_number": "/number  — Advanced phone number analysis: carrier, region, spam risk, and OSINT links.",
             "cmd_reverse": "/reverse — Send a photo and get reverse image search links (Google Lens, Yandex, TinEye, Bing, SauceNAO).",
             "cmd_face": "/face — Send a photo for face detection, image analysis, and links to face search engines.",
             "cmd_malware": "/malware <hash> — Search VirusTotal for a file hash (MD5, SHA-1, SHA-256).",
             "cmd_email": "/email <addr> — Gather OSINT data and breach history for an email address.",
-            "cmd_phone": "/phone <num> — Perform phone number reconnaissance.",
+            "cmd_phone": "/phone  — Perform phone number reconnaissance.",
             "cmd_dork": "/dork <query> — Generate Google dork search strings for advanced OSINT.",
             "cmd_meta": "/meta <url> — Extract metadata from a webpage or file URL.",
             "cmd_nuclei": "/nuclei — Open Nuclei scanner menu. Use /nuclei scan <url> to run a template-based vulnerability scan (ProjectDiscovery). /nuclei templates <keyword> to search templates. /nuclei status <id> to check scan results.",
@@ -284,7 +284,7 @@ async def cmd_menu_callback(update: Update, context: ContextTypes.DEFAULT_TYPE) 
             "cmd_news": "/news [topic] — Get the latest cybersecurity news feed.",
             "cmd_github": "/github <repo> — View repo info or track GitHub repositories.",
             "cmd_password": "/password [len] — Generate a cryptographically secure random password.",
-            "cmd_run": "/run <code> — Execute Python code in a sandboxed environment.",
+            "cmd_run": "/run  — Execute Python code in a sandboxed environment.",
             "cmd_encode": "/encode <text> — Encode or decode Base64, URL-encoded, and hex strings.",
             "cmd_subdomain": "/subdomain <domain> — Enumerate subdomains for a target domain.",
             "cmd_dns": "/dns <domain> — Full DNS record lookup (A, AAAA, MX, NS, TXT, CNAME).",
@@ -315,7 +315,7 @@ async def cmd_menu_callback(update: Update, context: ContextTypes.DEFAULT_TYPE) 
     await query.edit_message_text(
         text=text,
         reply_markup=keyboard,
-        parse_mode=ParseMode.HTML,
+        parse_mode=None,
     )
 
 

@@ -55,7 +55,7 @@ async def cmd_emailrecon(update: Update, context: ContextTypes.DEFAULT_TYPE) -> 
             f"  🔥 Breach history awareness\n"
             f"  📡 Email server fingerprinting\n\n"
             f"Example: {code('/emailrecon user@example.com')}",
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
         )
         return
 
@@ -65,14 +65,14 @@ async def cmd_emailrecon(update: Update, context: ContextTypes.DEFAULT_TYPE) -> 
         await update.message.reply_text(
             f"❌ {bold('Invalid email format.')}\n\n"
             f"Please provide a valid email address.",
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
         )
         return
 
     email = raw_email
     processing_msg = await update.message.reply_text(
         f"🔍 Investigating {code(email)} …",
-        parse_mode=ParseMode.HTML,
+        parse_mode=None,
     )
 
     increment_usage(user_id)
@@ -117,7 +117,7 @@ async def cmd_emailrecon(update: Update, context: ContextTypes.DEFAULT_TYPE) -> 
         await processing_msg.edit_text(
             text=result_text,
             reply_markup=keyboard,
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
             disable_web_page_preview=True,
         )
 
@@ -128,7 +128,7 @@ async def cmd_emailrecon(update: Update, context: ContextTypes.DEFAULT_TYPE) -> 
         await processing_msg.edit_text(
             f"❌ Email recon failed for {code(email)}.\n\n"
             f"Error: {escape_html(str(exc))}",
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
         )
         log_query(user_id, "email_recon", email, f"error: {exc}")
 
@@ -213,18 +213,18 @@ async def handle_emailrecon_callback(update: Update, context: ContextTypes.DEFAU
             f"  🔥 Breach history awareness\n"
             f"  📡 Email server fingerprinting\n\n"
             f"Example: {code('/emailrecon user@example.com')}",
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
         )
 
     elif action == "back_osint":
         from handlers.start import cmd_menu_callback
-        query.data = "menu:osint"
+        object.__setattr__(query, "_frozen", False); object.__setattr__(query, "_frozen", False); object.__setattr__(query, "_frozen", False); object.__setattr__(query, "_frozen", False); query.data = "menu:osint"
         await cmd_menu_callback(update, context)
         return
 
     elif action == "back_main":
         from handlers.start import cmd_menu_callback
-        query.data = "menu:main"
+        object.__setattr__(query, "_frozen", False); object.__setattr__(query, "_frozen", False); object.__setattr__(query, "_frozen", False); object.__setattr__(query, "_frozen", False); query.data = "menu:main"
         await cmd_menu_callback(update, context)
         return
 
@@ -401,7 +401,7 @@ def _format_email_recon_report(email: str, results: dict) -> str:
         "",
         f"📌 {bold('Target:')} {code(email)}",
         f"🌐 {bold('Domain:')} {code(domain)}",
-        f"🔑 {bold('MD5:')} <code>{email_hash}</code>",
+        f"🔑 {bold('MD5:')} {email_hash}",
     ]
 
     # Gravatar section

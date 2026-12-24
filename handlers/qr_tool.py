@@ -31,9 +31,9 @@ async def cmd_qr(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         await update.message.reply_text(
             "📱 <b>QR Code Tool</b>\n\n"
             "Usage:\n"
-            "  <code>/qr generate Hello World</code> — Create QR code\n"
-            "  <code>/qr gen https://example.com</code> — Short form\n"
-            "  <code>/qr size 300 gen Hello</code> — Custom size\n\n"
+            "  /qr generate Hello World — Create QR code\n"
+            "  /qr gen https://example.com — Short form\n"
+            "  /qr size 300 gen Hello — Custom size\n\n"
             "📥 Send me an image with QR code to decode it!\n\n"
             "Powered by qrserver.com (free API)",
             reply_markup=InlineKeyboardMarkup(buttons)
@@ -99,7 +99,7 @@ async def _generate_qr(update: Update, text: str, size: int = 300,
 
                     caption = (
                         f"📱 <b>QR Code Generated</b>\n\n"
-                        f"📝 Content: <code>{escape_html(text[:200])}</code>\n"
+                        f"📝 Content: {escape_html(text[:200])}\n"
                         f"📐 Size: {size}x{size}px\n"
                         f"🔢 Chars: {len(text)}"
                     )
@@ -142,7 +142,7 @@ async def _decode_qr(update: Update, photo) -> None:
                         decoded = results[0]["Symbol"][0]["Data"]
                         text = (
                             f"📱 <b>QR Code Decoded</b>\n\n"
-                            f"📝 Content:\n<code>{escape_html(decoded)}</code>\n\n"
+                            f"📝 Content:\n{escape_html(decoded)}\n\n"
                             f"📏 Length: {len(decoded)} characters"
                         )
                         # Check if it's a URL
@@ -173,12 +173,12 @@ async def handle_qr_callback(update: Update, context: ContextTypes.DEFAULT_TYPE)
         await query.edit_message_text(
             "📤 <b>Generate QR Code</b>\n\n"
             "Usage:\n"
-            "  <code>/qr Hello World</code>\n"
-            "  <code>/qr gen https://example.com</code>\n\n"
+            "  /qr Hello World\n"
+            "  /qr gen https://example.com\n\n"
             "Options:\n"
-            "  <code>/qr size 400 gen Text</code> — Custom size\n"
-            "  <code>/qr color FF0000 gen Text</code> — Red QR\n"
-            "  <code>/qr bg FFFFFF color 000000 gen Text</code>"
+            "  /qr size 400 gen Text — Custom size\n"
+            "  /qr color FF0000 gen Text — Red QR\n"
+            "  /qr bg FFFFFF color 000000 gen Text"
         )
     elif action == "dec":
         await query.edit_message_text(

@@ -59,7 +59,7 @@ async def handle_photo_router(update: Update, context: ContextTypes.DEFAULT_TYPE
         text = (
             f"📷 <b>Photo Received</b>\n\n"
             f"📊 Size: {img_size_kb:.1f} KB\n"
-            f"🔑 Hash: <code>{img_hash}</code>\n\n"
+            f"🔑 Hash: {img_hash}\n\n"
             f"{bold('Choose an analysis:')}\n"
             f"  📋 EXIF Metadata — Extract camera, GPS, date info\n"
             f"  🔍 Reverse Search — Find where this image appears online\n"
@@ -137,7 +137,7 @@ async def handle_photo_callback(update: Update, context: ContextTypes.DEFAULT_TY
 
         result = (
             f"🧪 <b>All Analyses</b>\n"
-            f"🔑 Hash: <code>{photo_hash}</code>\n\n"
+            f"🔑 Hash: {photo_hash}\n\n"
             f"{exif_text}\n"
             f"{face_text}\n"
             f"{reverse_text}"
@@ -170,7 +170,7 @@ async def _run_exif_analysis(update, context, photo_bytes, photo_hash):
             )
             return
 
-        result_lines = [f"📋 <b>EXIF Metadata</b>  🔑 <code>{photo_hash}</code>\n"]
+        result_lines = [f"📋 <b>EXIF Metadata</b>  🔑 {photo_hash}\n"]
 
         interesting_tags = {
             "Image Make": "📷 Make",
@@ -271,7 +271,7 @@ async def _run_reverse_search(update, context, photo_hash):
 
     text = (
         f"🔍 <b>Reverse Image Search</b>\n"
-        f"🔑 Hash: <code>{photo_hash}</code>\n\n"
+        f"🔑 Hash: {photo_hash}\n\n"
         f"{bold('Tap a button below to search:')}\n\n"
         f"💡 {italic('Tip: Upload the image to each service to perform the search.')}"
     )
@@ -289,7 +289,7 @@ async def _run_face_detection(update, context, photo_bytes, photo_hash):
         img_width, img_height = image.size
 
         result_lines = [
-            f"👤 <b>Face Detection</b>  🔑 <code>{photo_hash}</code>\n",
+            f"👤 <b>Face Detection</b>  🔑 {photo_hash}\n",
             f"📐 Dimensions: {img_width} x {img_height} px",
             f"📏 Aspect Ratio: {_get_aspect_ratio(img_width, img_height)}",
         ]

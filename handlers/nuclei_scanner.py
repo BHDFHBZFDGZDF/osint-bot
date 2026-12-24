@@ -53,7 +53,7 @@ def _format_finding(finding: Dict[str, Any], index: int) -> str:
 
     template_id = finding.get("template-id", finding.get("template_id", ""))
     if template_id:
-        lines.append(f"  Template: <code>{escape_html(template_id)}</code>")
+        lines.append(f"  Template: {escape_html(template_id)}")
 
     name = finding.get("name", finding.get("info", {}).get("name", ""))
     if name:
@@ -67,12 +67,12 @@ def _format_finding(finding: Dict[str, Any], index: int) -> str:
         or finding.get("host", "")
     )
     if matched:
-        lines.append(f"  Matched: <code>{escape_html(matched)}</code>")
+        lines.append(f"  Matched: {escape_html(matched)}")
 
     # Extract type
     ftype = finding.get("type", finding.get("info", {}).get("classification", {}).get("cwe-type", ""))
     if ftype:
-        lines.append(f"  Type: <code>{escape_html(ftype)}</code>")
+        lines.append(f"  Type: {escape_html(ftype)}")
 
     # CVE reference
     cve = finding.get("cve", "")
@@ -84,7 +84,7 @@ def _format_finding(finding: Dict[str, Any], index: int) -> str:
                 cve = f"CVE-{cve}"
                 break
     if cve:
-        lines.append(f"  CVE: <code>{escape_html(cve)}</code>")
+        lines.append(f"  CVE: {escape_html(cve)}")
 
     # Extract and show extract lines
     extracted = finding.get("extracted-results", finding.get("extracted_results", []))
@@ -93,12 +93,12 @@ def _format_finding(finding: Dict[str, Any], index: int) -> str:
             ext_str = str(ext).replace("<", "&lt;").replace(">", "&gt;")
             if len(ext_str) > 200:
                 ext_str = ext_str[:200] + "..."
-            lines.append(f"  Extract: <code>{ext_str}</code>")
+            lines.append(f"  Extract: {ext_str}")
 
     # CURL command if present
     curl = finding.get("curl-command", "")
     if curl and len(curl) < 300:
-        lines.append(f"  CURL: <code>{escape_html(curl[:200])}</code>")
+        lines.append(f"  CURL: {escape_html(curl[:200])}")
 
     # Description
     desc = finding.get("description", finding.get("info", {}).get("description", ""))
@@ -193,7 +193,7 @@ async def cmd_nuclei(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None
         status_badge = "✅ API Key Configured" if has_key else "⚠️ No API Key"
         key_hint = (
             "\n\n<b>Setup:</b>\n"
-            f"  <code>NUCLEI_API_KEY=your_key</code>\n\n"
+            f"  NUCLEI_API_KEY=your_key\n\n"
             "Get your key at: https://cloud.projectdiscovery.io"
             if not has_key else ""
         )
@@ -203,7 +203,7 @@ async def cmd_nuclei(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None
             f"Template-based vulnerability scanning powered by ProjectDiscovery.\n\n"
             f"{status_badge}{key_hint}\n\n"
             f"Select an action:",
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
             disable_web_page_preview=True,
             reply_markup=keyboard,
         )
@@ -238,9 +238,9 @@ async def cmd_nuclei(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None
 
     # Unknown subcommand
     await update.message.reply_text(
-        f"<b>Unknown subcommand:</b> <code>{escape_html(subcommand)}</code>\n\n"
-        f"Use <code>/nuclei</code> to see available actions.",
-        parse_mode=ParseMode.HTML,
+        f"<b>Unknown subcommand:</b> {escape_html(subcommand)}\n\n"
+        f"Use /nuclei to see available actions.",
+        parse_mode=None,
     )
 
 
@@ -258,7 +258,7 @@ async def _handle_scan_command(update: Update, context: ContextTypes.DEFAULT_TYP
             f"Severity filters: {code('critical')}, {code('high')}, "
             f"{code('medium')}, {code('low')}, {code('info')}\n\n"
             f"⚠️ Only scan targets you have authorization to test!",
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
         )
         return
 
@@ -267,9 +267,9 @@ async def _handle_scan_command(update: Update, context: ContextTypes.DEFAULT_TYP
     if not api_key:
         await update.message.reply_text(
             "⚠️ <b>Nuclei API key not configured.</b>\n\n"
-            "Set the <code>NUCLEI_API_KEY</code> environment variable.\n"
+            "Set the NUCLEI_API_KEY environment variable.\n"
             "Get your key: https://cloud.projectdiscovery.io",
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
         )
         return
 
@@ -295,10 +295,10 @@ async def _handle_scan_command(update: Update, context: ContextTypes.DEFAULT_TYP
 
     status_msg = await update.message.reply_text(
         f"☢️ <b>Starting Nuclei scan…</b>\n\n"
-        f"Target: <code>{escape_html(target)}</code>\n"
-        f"Severity: <code>{severity or 'all'}</code>\n\n"
+        f"Target: {escape_html(target)}\n"
+        f"Severity: {severity or 'all'}\n\n"
         f"⏳ Scanning (this may take 30-120 seconds)…",
-        parse_mode=ParseMode.HTML,
+        parse_mode=None,
     )
 
     client = NucleiClient(api_key)
@@ -314,9 +314,9 @@ async def _handle_scan_command(update: Update, context: ContextTypes.DEFAULT_TYP
         error = result.get("error", "Unknown error")
         await status_msg.edit_text(
             f"❌ <b>Scan failed</b>\n\n"
-            f"<code>{escape_html(str(error))}</code>\n\n"
+            f"{escape_html(str(error))}\n\n"
             f"Check your API key and try again.",
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
         )
         return
 
@@ -329,7 +329,7 @@ async def _handle_scan_command(update: Update, context: ContextTypes.DEFAULT_TYP
             formatted, kb = _format_scan_results(result)
             await status_msg.edit_text(
                 formatted,
-                parse_mode=ParseMode.HTML,
+                parse_mode=None,
                 disable_web_page_preview=True,
                 reply_markup=kb,
             )
@@ -341,10 +341,10 @@ async def _handle_scan_command(update: Update, context: ContextTypes.DEFAULT_TYP
     # Poll for results
     await status_msg.edit_text(
         f"☢️ <b>Scanning…</b>\n\n"
-        f"Scan ID: <code>{escape_html(scan_id)}</code>\n"
-        f"Target: <code>{escape_html(target)}</code>\n\n"
+        f"Scan ID: {escape_html(scan_id)}\n"
+        f"Target: {escape_html(target)}\n\n"
         f"⏳ Waiting for results (may take up to 120s)…",
-        parse_mode=ParseMode.HTML,
+        parse_mode=None,
     )
 
     completed = False
@@ -362,8 +362,8 @@ async def _handle_scan_command(update: Update, context: ContextTypes.DEFAULT_TYP
         scanned = poll_data.get("templates_scanned", "")
         update_text = (
             f"☢️ <b>Scanning…</b>\n\n"
-            f"Scan ID: <code>{escape_html(scan_id)}</code>\n"
-            f"Status: <code>{escape_html(state)}</code>"
+            f"Scan ID: {escape_html(scan_id)}\n"
+            f"Status: {escape_html(state)}"
         )
         if progress:
             update_text += f"\nProgress: {escape_html(str(progress))}"
@@ -372,7 +372,7 @@ async def _handle_scan_command(update: Update, context: ContextTypes.DEFAULT_TYP
         update_text += f"\n⏱️ {(attempt + 1) * 5}s elapsed"
 
         try:
-            await status_msg.edit_text(update_text, parse_mode=ParseMode.HTML)
+            await status_msg.edit_text(update_text, parse_mode=None)
         except Exception:
             pass  # Ignore edit conflicts
 
@@ -383,8 +383,8 @@ async def _handle_scan_command(update: Update, context: ContextTypes.DEFAULT_TYP
             error_msg = poll_data.get("error", state)
             await status_msg.edit_text(
                 f"❌ <b>Scan {state}</b>\n\n"
-                f"<code>{escape_html(str(error_msg))}</code>",
-                parse_mode=ParseMode.HTML,
+                f"{escape_html(str(error_msg))}",
+                parse_mode=None,
             )
             return
 
@@ -392,11 +392,11 @@ async def _handle_scan_command(update: Update, context: ContextTypes.DEFAULT_TYP
         # Timeout — give user the scan ID to check later
         await status_msg.edit_text(
             f"⏳ <b>Scan still running</b>\n\n"
-            f"Scan ID: <code>{escape_html(scan_id)}</code>\n"
-            f"Target: <code>{escape_html(target)}</code>\n\n"
+            f"Scan ID: {escape_html(scan_id)}\n"
+            f"Target: {escape_html(target)}\n\n"
             f"The scan is taking longer than expected.\n"
             f"Use the buttons below to check results later:",
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
             reply_markup=InlineKeyboardMarkup([
                 [
                     InlineKeyboardButton("📊 Check Status", callback_data=f"nuclei:status:{scan_id}"),
@@ -419,7 +419,7 @@ async def _handle_scan_command(update: Update, context: ContextTypes.DEFAULT_TYP
 
     await status_msg.edit_text(
         formatted,
-        parse_mode=ParseMode.HTML,
+        parse_mode=None,
         disable_web_page_preview=True,
         reply_markup=InlineKeyboardMarkup(kb_rows),
     )
@@ -438,14 +438,14 @@ async def _handle_templates_command(update: Update, context: ContextTypes.DEFAUL
     if not args:
         # List default templates
         msg = await update.message.reply_text(
-            "🔍 <b>Fetching Nuclei templates…</b>", parse_mode=ParseMode.HTML
+            "🔍 <b>Fetching Nuclei templates…</b>", parse_mode=None
         )
         result = await client.list_templates(limit=25)
 
         if not result.get("ok"):
             await msg.edit_text(
-                f"❌ <code>{escape_html(result.get('error', 'Failed to fetch templates'))}</code>",
-                parse_mode=ParseMode.HTML,
+                f"❌ {escape_html(result.get('error', 'Failed to fetch templates'))}",
+                parse_mode=None,
             )
             return
 
@@ -455,8 +455,8 @@ async def _handle_templates_command(update: Update, context: ContextTypes.DEFAUL
         if not templates:
             await msg.edit_text(
                 "No templates found. Try searching with a keyword:\n"
-                f"  <code>/nuclei templates xss</code>",
-                parse_mode=ParseMode.HTML,
+                f"  /nuclei templates xss",
+                parse_mode=None,
             )
             return
 
@@ -477,27 +477,27 @@ async def _handle_templates_command(update: Update, context: ContextTypes.DEFAUL
                 for tpl in tpls:
                     tpl_id = tpl.get("id", tpl.get("template-id", "?"))
                     tpl_name = tpl.get("name", tpl.get("info", {}).get("name", "Unknown"))
-                    lines.append(f"  • <code>{escape_html(str(tpl_id))}</code> — {escape_html(str(tpl_name)[:60])}")
+                    lines.append(f"  • {escape_html(str(tpl_id))} — {escape_html(str(tpl_name)[:60])}")
 
         lines.append(f"\n{italic('Search: /nuclei templates <keyword>')}")
         lines.append(link("https://templates.nuclei.sh", "Browse all templates online"))
 
-        await msg.edit_text("\n".join(lines), parse_mode=ParseMode.HTML, disable_web_page_preview=True)
+        await msg.edit_text("\n".join(lines), parse_mode=None, disable_web_page_preview=True)
         return
 
     # Search templates
     query = sanitize_input(" ".join(args))
     msg = await update.message.reply_text(
-        f"🔍 <b>Searching templates for:</b> <code>{escape_html(query)}</code>",
-        parse_mode=ParseMode.HTML,
+        f"🔍 <b>Searching templates for:</b> {escape_html(query)}",
+        parse_mode=None,
     )
 
     result = await client.search_templates(query, limit=15)
 
     if not result.get("ok"):
         await msg.edit_text(
-            f"❌ <code>{escape_html(result.get('error', 'Search failed'))}</code>",
-            parse_mode=ParseMode.HTML,
+            f"❌ {escape_html(result.get('error', 'Search failed'))}",
+            parse_mode=None,
         )
         return
 
@@ -506,14 +506,14 @@ async def _handle_templates_command(update: Update, context: ContextTypes.DEFAUL
 
     if not templates:
         await msg.edit_text(
-            f"❌ No templates found for <code>{escape_html(query)}</code>\n\n"
+            f"❌ No templates found for {escape_html(query)}\n\n"
             f"Try: xss, sqli, rce, lfi, ssrf, wordpress, apache, nginx",
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
         )
         return
 
     lines: list[str] = [
-        f"<b>🔍 Template Search:</b> <code>{escape_html(query)}</code>",
+        f"<b>🔍 Template Search:</b> {escape_html(query)}",
         f"Found <b>{len(templates)}</b> template(s)\n",
     ]
 
@@ -525,13 +525,13 @@ async def _handle_templates_command(update: Update, context: ContextTypes.DEFAUL
         tag_str = ", ".join(str(t) for t in tags[:3]) if tags else ""
 
         lines.append(f"<b>#{i+1}</b> {_sev_tag(sev)}")
-        lines.append(f"  <code>{escape_html(str(tpl_id))}</code>")
+        lines.append(f"  {escape_html(str(tpl_id))}")
         lines.append(f"  {escape_html(str(tpl_name)[:80])}")
         if tag_str:
             lines.append(f"  Tags: {escape_html(tag_str)}")
         lines.append("")
 
-    await msg.edit_text("\n".join(lines), parse_mode=ParseMode.HTML, disable_web_page_preview=True)
+    await msg.edit_text("\n".join(lines), parse_mode=None, disable_web_page_preview=True)
 
     log_query(user_id, "nuclei_templates", query)
     increment_usage(user_id)
@@ -547,7 +547,7 @@ async def _handle_status_command(update: Update, context: ContextTypes.DEFAULT_T
             f"{bold('📊 Scan Status')}\n\n"
             f"Usage: {code('/nuclei status <scan_id>')}\n\n"
             f"Use {code('/nuclei list')} to see your recent scans.",
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
         )
         return
 
@@ -556,7 +556,7 @@ async def _handle_status_command(update: Update, context: ContextTypes.DEFAULT_T
     scan_id = sanitize_input(args[0])
 
     msg = await update.message.reply_text(
-        f"📊 <b>Fetching scan status…</b>", parse_mode=ParseMode.HTML
+        f"📊 <b>Fetching scan status…</b>", parse_mode=None
     )
 
     client = NucleiClient(api_key)
@@ -564,8 +564,8 @@ async def _handle_status_command(update: Update, context: ContextTypes.DEFAULT_T
 
     if not result.get("ok"):
         await msg.edit_text(
-            f"❌ <code>{escape_html(result.get('error', 'Failed to fetch status'))}</code>",
-            parse_mode=ParseMode.HTML,
+            f"❌ {escape_html(result.get('error', 'Failed to fetch status'))}",
+            parse_mode=None,
         )
         return
 
@@ -579,11 +579,11 @@ async def _handle_status_command(update: Update, context: ContextTypes.DEFAULT_T
 
     lines: list[str] = [
         f"<b>📊 Scan Status</b>\n",
-        f"  Scan ID: <code>{escape_html(scan_id)}</code>",
-        f"  Target: <code>{escape_html(target)}</code>",
-        f"  Status: <code>{escape_html(str(state))}</code>",
-        f"  Templates Scanned: <code>{escape_html(str(templates_scanned))}</code>",
-        f"  Findings: <code>{escape_html(str(findings_count))}</code>",
+        f"  Scan ID: {escape_html(scan_id)}",
+        f"  Target: {escape_html(target)}",
+        f"  Status: {escape_html(str(state))}",
+        f"  Templates Scanned: {escape_html(str(templates_scanned))}",
+        f"  Findings: {escape_html(str(findings_count))}",
     ]
     if progress:
         lines.append(f"  Progress: {escape_html(str(progress))}")
@@ -599,7 +599,7 @@ async def _handle_status_command(update: Update, context: ContextTypes.DEFAULT_T
 
     await msg.edit_text(
         "\n".join(lines),
-        parse_mode=ParseMode.HTML,
+        parse_mode=None,
         reply_markup=InlineKeyboardMarkup(buttons),
     )
 
@@ -615,7 +615,7 @@ async def _handle_list_command(update: Update, context: ContextTypes.DEFAULT_TYP
     api_key = getattr(config, "NUCLEI_API_KEY", None)
 
     msg = await update.message.reply_text(
-        "📋 <b>Fetching recent scans…</b>", parse_mode=ParseMode.HTML
+        "📋 <b>Fetching recent scans…</b>", parse_mode=None
     )
 
     client = NucleiClient(api_key)
@@ -623,8 +623,8 @@ async def _handle_list_command(update: Update, context: ContextTypes.DEFAULT_TYP
 
     if not result.get("ok"):
         await msg.edit_text(
-            f"❌ <code>{escape_html(result.get('error', 'Failed to list scans'))}</code>",
-            parse_mode=ParseMode.HTML,
+            f"❌ {escape_html(result.get('error', 'Failed to list scans'))}",
+            parse_mode=None,
         )
         return
 
@@ -635,7 +635,7 @@ async def _handle_list_command(update: Update, context: ContextTypes.DEFAULT_TYP
         await msg.edit_text(
             "📋 <b>No recent scans found.</b>\n\n"
             f"Start a scan: {code('/nuclei scan https://example.com')}",
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
         )
         return
 
@@ -650,7 +650,7 @@ async def _handle_list_command(update: Update, context: ContextTypes.DEFAULT_TYP
 
         state_emoji = "✅" if state in ("completed", "done") else "⏳" if state == "running" else "❌"
         lines.append(
-            f"{state_emoji} <code>{escape_html(str(scan_id))}</code> — {escape_html(str(target)[:40])}"
+            f"{state_emoji} {escape_html(str(scan_id))} — {escape_html(str(target)[:40])}"
         )
         lines.append(f"   Status: {state} | Findings: {findings}\n")
 
@@ -666,7 +666,7 @@ async def _handle_list_command(update: Update, context: ContextTypes.DEFAULT_TYP
 
     await msg.edit_text(
         "\n".join(lines),
-        parse_mode=ParseMode.HTML,
+        parse_mode=None,
         reply_markup=InlineKeyboardMarkup(buttons),
     )
 
@@ -684,7 +684,7 @@ async def _handle_cancel_command(update: Update, context: ContextTypes.DEFAULT_T
             f"{bold('🛑 Cancel Scan')}\n\n"
             f"Usage: {code('/nuclei cancel <scan_id>')}\n\n"
             f"Use {code('/nuclei list')} to find scan IDs.",
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
         )
         return
 
@@ -698,13 +698,13 @@ async def _handle_cancel_command(update: Update, context: ContextTypes.DEFAULT_T
     if result.get("ok"):
         await update.message.reply_text(
             f"🛑 <b>Scan cancelled</b>\n\n"
-            f"Scan ID: <code>{escape_html(scan_id)}</code>",
-            parse_mode=ParseMode.HTML,
+            f"Scan ID: {escape_html(scan_id)}",
+            parse_mode=None,
         )
     else:
         await update.message.reply_text(
-            f"❌ <code>{escape_html(result.get('error', 'Failed to cancel'))}</code>",
-            parse_mode=ParseMode.HTML,
+            f"❌ {escape_html(result.get('error', 'Failed to cancel'))}",
+            parse_mode=None,
         )
 
     log_query(user_id, "nuclei_cancel", scan_id)
@@ -741,7 +741,7 @@ async def handle_nuclei_callback(update: Update, context: ContextTypes.DEFAULT_T
         ])
         await query.edit_message_text(
             "<b>☢️ Nuclei Scanner</b>\n\nSelect an action:",
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
             reply_markup=keyboard,
         )
         return
@@ -755,7 +755,7 @@ async def handle_nuclei_callback(update: Update, context: ContextTypes.DEFAULT_T
             f"  {code('/nuclei scan example.com critical')}\n\n"
             f"Severity filters: critical, high, medium, low, info\n\n"
             f"⚠️ Only scan authorized targets!",
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
             reply_markup=InlineKeyboardMarkup([
                 [InlineKeyboardButton("↩️ Back", callback_data="nuclei:menu")],
             ]),
@@ -771,7 +771,7 @@ async def handle_nuclei_callback(update: Update, context: ContextTypes.DEFAULT_T
             f"  {code('/nuclei templates xss')} — Search by keyword\n\n"
             f"Popular searches: xss, sqli, rce, lfi, ssrf, exposed-panels,\n"
             f"misconfiguration, token, wordpress, apache, nginx",
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
             reply_markup=InlineKeyboardMarkup([
                 [
                     InlineKeyboardButton("🔥 XSS", callback_data="nuclei:tpl:xss"),
@@ -795,16 +795,16 @@ async def handle_nuclei_callback(update: Update, context: ContextTypes.DEFAULT_T
         client = NucleiClient(api_key)
 
         await query.edit_message_text(
-            f"🔍 <b>Searching templates for:</b> <code>{escape_html(param)}</code>",
-            parse_mode=ParseMode.HTML,
+            f"🔍 <b>Searching templates for:</b> {escape_html(param)}",
+            parse_mode=None,
         )
         result = await client.search_templates(param, limit=10)
 
         if not result.get("ok"):
             await query.edit_message_text(
-                f"❌ <code>{escape_html(result.get('error', 'Search failed'))}</code>\n\n"
+                f"❌ {escape_html(result.get('error', 'Search failed'))}\n\n"
                 f"Ensure your NUCLEI_API_KEY is configured.",
-                parse_mode=ParseMode.HTML,
+                parse_mode=None,
             )
             return
 
@@ -813,23 +813,23 @@ async def handle_nuclei_callback(update: Update, context: ContextTypes.DEFAULT_T
 
         if not templates:
             await query.edit_message_text(
-                f"❌ No templates found for <code>{escape_html(param)}</code>",
-                parse_mode=ParseMode.HTML,
+                f"❌ No templates found for {escape_html(param)}",
+                parse_mode=None,
             )
             return
 
-        lines: list[str] = [f"<b>🔍 Templates:</b> <code>{escape_html(param)}</code> ({len(templates)} found)\n"]
+        lines: list[str] = [f"<b>🔍 Templates:</b> {escape_html(param)} ({len(templates)} found)\n"]
 
         for i, tpl in enumerate(templates[:8]):
             tpl_id = tpl.get("id", tpl.get("template-id", "?"))
             tpl_name = tpl.get("name", tpl.get("info", {}).get("name", "Unknown"))
             sev = tpl.get("severity", "info").lower()
-            lines.append(f"{_sev_tag(sev)} — <code>{escape_html(str(tpl_id))}</code>")
+            lines.append(f"{_sev_tag(sev)} — {escape_html(str(tpl_id))}")
             lines.append(f"  {escape_html(str(tpl_name)[:80])}\n")
 
         await query.edit_message_text(
             "\n".join(lines),
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
             disable_web_page_preview=True,
             reply_markup=InlineKeyboardMarkup([
                 [InlineKeyboardButton("↩️ Back", callback_data="nuclei:template_prompt")],
@@ -844,7 +844,7 @@ async def handle_nuclei_callback(update: Update, context: ContextTypes.DEFAULT_T
             f"Send the command:\n"
             f"  {code('/nuclei status <scan_id>')}\n\n"
             f"Or use {code('/nuclei list')} to find your scan IDs.",
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
             reply_markup=InlineKeyboardMarkup([
                 [InlineKeyboardButton("📋 List Scans", callback_data="nuclei:list_scans")],
                 [InlineKeyboardButton("↩️ Back", callback_data="nuclei:menu")],
@@ -858,13 +858,13 @@ async def handle_nuclei_callback(update: Update, context: ContextTypes.DEFAULT_T
         api_key = getattr(config, "NUCLEI_API_KEY", None)
         client = NucleiClient(api_key)
 
-        await query.edit_message_text("📊 <b>Fetching status…</b>", parse_mode=ParseMode.HTML)
+        await query.edit_message_text("📊 <b>Fetching status…</b>", parse_mode=None)
         result = await client.get_scan_status(param)
 
         if not result.get("ok"):
             await query.edit_message_text(
-                f"❌ <code>{escape_html(result.get('error', 'Failed'))}</code>",
-                parse_mode=ParseMode.HTML,
+                f"❌ {escape_html(result.get('error', 'Failed'))}",
+                parse_mode=None,
             )
             return
 
@@ -875,10 +875,10 @@ async def handle_nuclei_callback(update: Update, context: ContextTypes.DEFAULT_T
 
         lines: list[str] = [
             f"<b>📊 Scan Status</b>\n",
-            f"  ID: <code>{escape_html(param)}</code>",
-            f"  Target: <code>{escape_html(target)}</code>",
-            f"  Status: <code>{escape_html(str(state))}</code>",
-            f"  Findings: <code>{escape_html(str(findings_count))}</code>",
+            f"  ID: {escape_html(param)}",
+            f"  Target: {escape_html(target)}",
+            f"  Status: {escape_html(str(state))}",
+            f"  Findings: {escape_html(str(findings_count))}",
         ]
 
         buttons = [[InlineKeyboardButton("↩️ Nuclei Menu", callback_data="nuclei:menu")]]
@@ -887,7 +887,7 @@ async def handle_nuclei_callback(update: Update, context: ContextTypes.DEFAULT_T
 
         await query.edit_message_text(
             "\n".join(lines),
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
             reply_markup=InlineKeyboardMarkup(buttons),
         )
         return
@@ -898,7 +898,7 @@ async def handle_nuclei_callback(update: Update, context: ContextTypes.DEFAULT_T
         api_key = getattr(config, "NUCLEI_API_KEY", None)
         client = NucleiClient(api_key)
 
-        await query.edit_message_text("📋 <b>Fetching results…</b>", parse_mode=ParseMode.HTML)
+        await query.edit_message_text("📋 <b>Fetching results…</b>", parse_mode=None)
         results = await client.get_scan_results(param)
 
         formatted, kb = _format_scan_results(results)
@@ -910,7 +910,7 @@ async def handle_nuclei_callback(update: Update, context: ContextTypes.DEFAULT_T
 
         await query.edit_message_text(
             formatted,
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
             disable_web_page_preview=True,
             reply_markup=InlineKeyboardMarkup(kb_rows),
         )
@@ -923,7 +923,7 @@ async def handle_nuclei_callback(update: Update, context: ContextTypes.DEFAULT_T
             f"Send the command:\n"
             f"  {code('/nuclei cancel <scan_id>')}\n\n"
             f"Use {code('/nuclei list')} to find scan IDs.",
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
             reply_markup=InlineKeyboardMarkup([
                 [InlineKeyboardButton("📋 List Scans", callback_data="nuclei:list_scans")],
                 [InlineKeyboardButton("↩️ Back", callback_data="nuclei:menu")],
@@ -946,7 +946,7 @@ async def handle_nuclei_callback(update: Update, context: ContextTypes.DEFAULT_T
             f"  • {link('PDCP Cloud API', 'https://cloud.projectdiscovery.io')}\n"
             f"  • {link('Nuclei Templates', 'https://templates.nuclei.sh')}\n\n"
             f"{italic('⚠️ For authorized security testing only.')}",
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
             disable_web_page_preview=True,
             reply_markup=InlineKeyboardMarkup([
                 [InlineKeyboardButton("⚡ Start Scan", callback_data="nuclei:scan_prompt")],
@@ -961,13 +961,13 @@ async def handle_nuclei_callback(update: Update, context: ContextTypes.DEFAULT_T
         api_key = getattr(config, "NUCLEI_API_KEY", None)
         client = NucleiClient(api_key)
 
-        await query.edit_message_text("📋 <b>Fetching scans…</b>", parse_mode=ParseMode.HTML)
+        await query.edit_message_text("📋 <b>Fetching scans…</b>", parse_mode=None)
         result = await client.list_scans(limit=10)
 
         if not result.get("ok"):
             await query.edit_message_text(
-                f"❌ <code>{escape_html(result.get('error', 'Failed'))}</code>",
-                parse_mode=ParseMode.HTML,
+                f"❌ {escape_html(result.get('error', 'Failed'))}",
+                parse_mode=None,
             )
             return
 
@@ -978,7 +978,7 @@ async def handle_nuclei_callback(update: Update, context: ContextTypes.DEFAULT_T
             await query.edit_message_text(
                 "📋 <b>No recent scans.</b>\n\n"
                 f"Start one: {code('/nuclei scan https://example.com')}",
-                parse_mode=ParseMode.HTML,
+                parse_mode=None,
             )
             return
 
@@ -992,7 +992,7 @@ async def handle_nuclei_callback(update: Update, context: ContextTypes.DEFAULT_T
             findings = scan.get("findings_count", scan.get("vulnerabilities_count", "?"))
             emoji = "✅" if state in ("completed", "done") else "⏳" if state == "running" else "❌"
 
-            lines.append(f"{emoji} <code>{escape_html(str(scan_id))}</code> — {escape_html(str(target))}")
+            lines.append(f"{emoji} {escape_html(str(scan_id))} — {escape_html(str(target))}")
             buttons.append([
                 InlineKeyboardButton(f"{emoji} {escape_html(str(target))}", callback_data=f"nuclei:status:{scan_id}"),
             ])
@@ -1001,7 +1001,7 @@ async def handle_nuclei_callback(update: Update, context: ContextTypes.DEFAULT_T
 
         await query.edit_message_text(
             "\n".join(lines),
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
             reply_markup=InlineKeyboardMarkup(buttons),
         )
         return
@@ -1009,5 +1009,5 @@ async def handle_nuclei_callback(update: Update, context: ContextTypes.DEFAULT_T
     # Fallback
     await query.edit_message_text(
         "Unknown action. Use /nuclei to start.",
-        parse_mode=ParseMode.HTML,
+        parse_mode=None,
     )

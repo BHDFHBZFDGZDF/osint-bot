@@ -588,7 +588,7 @@ async def cmd_encode(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None
         await update.message.reply_text(
             text=text,
             reply_markup=keyboard,
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
         )
         log_query(user_id, "encode", query="usage_help")
         return
@@ -600,7 +600,7 @@ async def cmd_encode(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None
             f"Usage: {code(f'/encode {algo_label.lower()} <text>')}\n\n"
             f"Example: {code(f'/encode {algo_label.lower()} Hello World')}"
         )
-        await update.message.reply_text(text=text, parse_mode=ParseMode.HTML)
+        await update.message.reply_text(text=text, parse_mode=None)
         return
 
     if action in ("b64_decode_help", "hex_decode_help", "url_decode_help"):
@@ -610,7 +610,7 @@ async def cmd_encode(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None
             f"Usage: {code(f'/encode {algo_label.lower()} decode <text>')}\n\n"
             f"Example: {code(f'/encode {algo_label.lower()} decode SGVsbG8=')}"
         )
-        await update.message.reply_text(text=text, parse_mode=ParseMode.HTML)
+        await update.message.reply_text(text=text, parse_mode=None)
         return
 
     # Sanitize input value
@@ -625,7 +625,7 @@ async def cmd_encode(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None
         await update.message.reply_text(
             text=text,
             reply_markup=keyboard,
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
         )
         log_query(user_id, "encode_all", query=f"input_len={len(value)}")
         return
@@ -639,7 +639,7 @@ async def cmd_encode(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None
         await update.message.reply_text(
             text=text,
             reply_markup=keyboard,
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
         )
         log_query(user_id, f"encode_{action}", query=f"input_len={len(value)}")
         return
@@ -653,7 +653,7 @@ async def cmd_encode(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None
         await update.message.reply_text(
             text=text,
             reply_markup=keyboard,
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
         )
         log_query(user_id, "encode_b64_enc", query=f"input_len={len(value)}")
         return
@@ -670,7 +670,7 @@ async def cmd_encode(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None
         await update.message.reply_text(
             text=text,
             reply_markup=keyboard,
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
         )
         log_query(
             user_id,
@@ -689,7 +689,7 @@ async def cmd_encode(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None
         await update.message.reply_text(
             text=text,
             reply_markup=keyboard,
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
         )
         log_query(user_id, "encode_hex_enc", query=f"input_len={len(value)}")
         return
@@ -706,7 +706,7 @@ async def cmd_encode(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None
         await update.message.reply_text(
             text=text,
             reply_markup=keyboard,
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
         )
         log_query(
             user_id,
@@ -725,7 +725,7 @@ async def cmd_encode(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None
         await update.message.reply_text(
             text=text,
             reply_markup=keyboard,
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
         )
         log_query(user_id, "encode_url_enc", query=f"input_len={len(value)}")
         return
@@ -739,7 +739,7 @@ async def cmd_encode(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None
         await update.message.reply_text(
             text=text,
             reply_markup=keyboard,
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
         )
         log_query(user_id, "encode_url_dec", query=f"input_len={len(value)}")
         return
@@ -753,7 +753,7 @@ async def cmd_encode(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None
         await update.message.reply_text(
             text=text,
             reply_markup=keyboard,
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
         )
         log_query(
             user_id,
@@ -769,7 +769,7 @@ async def cmd_encode(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None
     await update.message.reply_text(
         text=text,
         reply_markup=keyboard,
-        parse_mode=ParseMode.HTML,
+        parse_mode=None,
     )
 
 
@@ -901,7 +901,7 @@ async def handle_hash_callback(update: Update, context: ContextTypes.DEFAULT_TYP
         await query.edit_message_text(
             text=text,
             reply_markup=keyboard,
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
         )
     except Exception as exc:
         logger.warning("Failed to update hash callback message: %s", exc)

@@ -111,7 +111,7 @@ async def handle_reverse_photo(update: Update, context: ContextTypes.DEFAULT_TYP
             "🔍 <b>Reverse Image Search</b>\n",
             f"📊 <b>Image Info:</b>",
             f"  • Size: {img_size_kb:.1f} KB",
-            f"  • Hash: <code>{img_hash}</code>",
+            f"  • Hash: {img_hash}",
             "",
             f"{'━' * 30}",
             "",
@@ -363,13 +363,13 @@ async def handle_reverse_callback(update: Update, context: ContextTypes.DEFAULT_
 
     elif action == "back_osint":
         from handlers.start import cmd_menu_callback
-        query.data = "menu:osint"
+        object.__setattr__(query, "_frozen", False); object.__setattr__(query, "_frozen", False); object.__setattr__(query, "_frozen", False); object.__setattr__(query, "_frozen", False); query.data = "menu:osint"
         await cmd_menu_callback(update, context)
         return
 
     elif action == "back_main":
         from handlers.start import cmd_menu_callback
-        query.data = "menu:main"
+        object.__setattr__(query, "_frozen", False); object.__setattr__(query, "_frozen", False); object.__setattr__(query, "_frozen", False); object.__setattr__(query, "_frozen", False); query.data = "menu:main"
         await cmd_menu_callback(update, context)
         return
 

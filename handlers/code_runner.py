@@ -451,7 +451,7 @@ def _format_blocked_response(threats: list[str]) -> str:
 def _format_usage_help() -> str:
     """Format the usage help text for the /run command."""
     lang_lines = "\n".join(
-        f"  • {lc['label']} — {code(f'/run {key} <code>')}"
+        f"  • {lc['label']} — {code(f'/run {key} ')}"
         for key, lc in SUPPORTED_LANGUAGES.items()
     )
     alias_lines = "\n".join(
@@ -513,7 +513,7 @@ def _build_run_keyboard(current_lang: str = DEFAULT_LANGUAGE) -> InlineKeyboardM
 
 async def cmd_run(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     """
-    Handle /run [language] <code>.
+    Handle /run [language] .
     Execute code in a sandboxed subprocess environment.
     """
     user_id = update.effective_user.id
@@ -529,7 +529,7 @@ async def cmd_run(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         await update.message.reply_text(
             f"🔒 {bold('Feature Disabled')}\n\n"
             "The code runner is currently disabled by the administrator.",
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
         )
         return
 
@@ -545,7 +545,7 @@ async def cmd_run(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         await update.message.reply_text(
             text=text,
             reply_markup=keyboard,
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
         )
         log_query(user_id, "run", query="usage_help")
         return
@@ -555,7 +555,7 @@ async def cmd_run(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         await update.message.reply_text(
             f"❌ {bold('Unsupported language')}: {code(escape_html(str(language)))}\n\n"
             f"Supported: Python, JavaScript, Bash",
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
         )
         return
 
@@ -568,7 +568,7 @@ async def cmd_run(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         text = _format_blocked_response(threats)
         await update.message.reply_text(
             text=text,
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
         )
         log_query(
             user_id,
@@ -582,7 +582,7 @@ async def cmd_run(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     lang_label = SUPPORTED_LANGUAGES[language]["label"]
     processing_msg = await update.message.reply_text(
         f"⏳ {bold('Executing')} {lang_label} code…",
-        parse_mode=ParseMode.HTML,
+        parse_mode=None,
     )
 
     # Execute the code
@@ -598,7 +598,7 @@ async def cmd_run(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         await processing_msg.edit_text(
             text=result_text,
             reply_markup=keyboard,
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
         )
     except Exception:
         # Message too long — truncate and retry
@@ -617,7 +617,7 @@ async def cmd_run(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
             await processing_msg.edit_text(
                 text=short_text,
                 reply_markup=keyboard,
-                parse_mode=ParseMode.HTML,
+                parse_mode=None,
             )
         except Exception as exc:
             logger.warning("Failed to send code runner result: %s", exc)
@@ -689,7 +689,7 @@ async def handle_run_callback(update: Update, context: ContextTypes.DEFAULT_TYPE
             await query.edit_message_text(
                 text=text,
                 reply_markup=keyboard,
-                parse_mode=ParseMode.HTML,
+                parse_mode=None,
             )
         except Exception as exc:
             logger.warning("Failed to update run callback message: %s", exc)

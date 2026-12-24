@@ -47,7 +47,7 @@ async def cmd_ip(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         await update.message.reply_text(
             f"{bold('ℹ️ Usage:')} {code('/ip <address>')}\n\n"
             f"Example: {code('/ip 8.8.8.8')}",
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
         )
         return
 
@@ -57,14 +57,14 @@ async def cmd_ip(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
             f"❌ {bold('Invalid IP address.')}\n\n"
             f"Please provide a valid IPv4 or IPv6 address.\n"
             f"Example: {code('/ip 8.8.8.8')}",
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
         )
         return
 
     # Send initial "searching" message
     processing_msg = await update.message.reply_text(
         f"🔍 Looking up {code(raw_ip)} …",
-        parse_mode=ParseMode.HTML,
+        parse_mode=None,
     )
 
     ip = raw_ip
@@ -90,7 +90,7 @@ async def cmd_ip(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         await processing_msg.edit_text(
             text=result_text,
             reply_markup=keyboard,
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
             disable_web_page_preview=True,
         )
 
@@ -101,7 +101,7 @@ async def cmd_ip(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         await processing_msg.edit_text(
             f"❌ Lookup failed for {code(ip)}.\n\n"
             f"Error: {escape_html(str(exc))}",
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
         )
         log_query(user_id, "ip", query=ip, result=f"error: {exc}")
 
@@ -122,7 +122,7 @@ async def handle_ip_callback(update: Update, context: ContextTypes.DEFAULT_TYPE)
     if action == "back":
         # Return to OSINT menu
         from handlers.start import cmd_menu_callback
-        query.data = "menu:osint"
+        object.__setattr__(query, "_frozen", False); object.__setattr__(query, "_frozen", False); object.__setattr__(query, "_frozen", False); object.__setattr__(query, "_frozen", False); query.data = "menu:osint"
         await cmd_menu_callback(update, context)
         return
 

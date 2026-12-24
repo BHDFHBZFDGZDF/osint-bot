@@ -370,14 +370,14 @@ async def cmd_news(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
                 f"  {code('/news privacy')}  — Privacy, surveillance, encryption\n"
                 f"  {code('/news vulns')}    — Vulnerabilities, CVEs, exploits\n\n"
                 f"Sources: Hacker News, The Hacker News, Krebs on Security",
-                parse_mode=ParseMode.HTML,
+                parse_mode=None,
             )
             return
         else:
             await update.message.reply_text(
                 f"Unknown category: {code(raw_cat)}\n"
                 f"Valid categories: {', '.join(code(c) for c in VALID_CATEGORIES)}",
-                parse_mode=ParseMode.HTML,
+                parse_mode=None,
             )
             return
 
@@ -385,7 +385,7 @@ async def cmd_news(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     if not check_rate_limit(user_id, "news"):
         await update.message.reply_text(
             "⏳ Rate limit reached. Please wait before making another request.",
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
         )
         return
 
@@ -394,7 +394,7 @@ async def cmd_news(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
 
     await update.message.reply_text(
         f"📰 Fetching latest {category.upper()} headlines…",
-        parse_mode=ParseMode.HTML,
+        parse_mode=None,
     )
 
     items = await _fetch_all_feeds(category)
@@ -404,7 +404,7 @@ async def cmd_news(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
             f"{bold('❌ No headlines found')}\n\n"
             f"Could not fetch news at this time. The feeds may be temporarily unavailable.\n"
             f"Please try again in a moment.",
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
         )
         return
 
@@ -416,7 +416,7 @@ async def cmd_news(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
 
     await update.message.reply_text(
         message,
-        parse_mode=ParseMode.HTML,
+        parse_mode=None,
         disable_web_page_preview=True,
         reply_markup=keyboard,
     )
@@ -460,7 +460,7 @@ async def handle_news_callback(update: Update, context: ContextTypes.DEFAULT_TYP
             message = f"{bold('❌ No headlines found')}\n\nNo items match the '{category}' category."
             await query.edit_message_text(
                 message,
-                parse_mode=ParseMode.HTML,
+                parse_mode=None,
                 reply_markup=_build_category_keyboard(category),
             )
             return
@@ -470,7 +470,7 @@ async def handle_news_callback(update: Update, context: ContextTypes.DEFAULT_TYP
 
         await query.edit_message_text(
             message,
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
             disable_web_page_preview=True,
             reply_markup=keyboard,
         )
@@ -492,7 +492,7 @@ async def handle_news_callback(update: Update, context: ContextTypes.DEFAULT_TYP
             message = f"{bold('❌ No headlines found')}\n\nFeeds may be temporarily unavailable."
             await query.edit_message_text(
                 message,
-                parse_mode=ParseMode.HTML,
+                parse_mode=None,
                 reply_markup=_build_category_keyboard(category),
             )
             return
@@ -502,7 +502,7 @@ async def handle_news_callback(update: Update, context: ContextTypes.DEFAULT_TYP
 
         await query.edit_message_text(
             message,
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
             disable_web_page_preview=True,
             reply_markup=keyboard,
         )
@@ -540,6 +540,6 @@ async def handle_news_callback(update: Update, context: ContextTypes.DEFAULT_TYP
 
         await query.edit_message_text(
             "\n".join(cat_lines),
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
             reply_markup=InlineKeyboardMarkup(buttons),
         )

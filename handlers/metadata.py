@@ -279,9 +279,9 @@ async def handle_metadata_callback(update: Update, context: ContextTypes.DEFAULT
         strip_text = (
             "🛠️ <b>How to Strip Metadata</b>\n\n"
             "<b>On Desktop:</b>\n"
-            "• <b>ExifTool</b> (CLI): <code>exiftool -all= photo.jpg</code>\n"
-            "• <b>ImageMagick</b>: <code>mogrify -strip photo.jpg</code>\n"
-            "• <b>mat2</b>: <code>mat2 photo.jpg</code>\n"
+            "• <b>ExifTool</b> (CLI): exiftool -all= photo.jpg\n"
+            "• <b>ImageMagick</b>: mogrify -strip photo.jpg\n"
+            "• <b>mat2</b>: mat2 photo.jpg\n"
             "• <b>Photoshop/GIMP</b>: Export for Web (strips EXIF)\n\n"
             "<b>On Mobile:</b>\n"
             "• <b>Android</b>: Use \"Scrambled Exif\" or \"Photo Metadata\"\n"
@@ -395,13 +395,13 @@ async def handle_metadata_callback(update: Update, context: ContextTypes.DEFAULT
 
     elif action == "back_osint":
         from handlers.start import cmd_menu_callback
-        query.data = "menu:osint"
+        object.__setattr__(query, "_frozen", False); object.__setattr__(query, "_frozen", False); object.__setattr__(query, "_frozen", False); object.__setattr__(query, "_frozen", False); query.data = "menu:osint"
         await cmd_menu_callback(update, context)
         return
 
     elif action == "back_main":
         from handlers.start import cmd_menu_callback
-        query.data = "menu:main"
+        object.__setattr__(query, "_frozen", False); object.__setattr__(query, "_frozen", False); object.__setattr__(query, "_frozen", False); object.__setattr__(query, "_frozen", False); query.data = "menu:main"
         await cmd_menu_callback(update, context)
         return
 

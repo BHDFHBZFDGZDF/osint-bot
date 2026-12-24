@@ -14,7 +14,7 @@ def italic(text: str) -> str:
 
 
 def code(text: str) -> str:
-    return f"<code>{text}</code>"
+    return f"{text}"
 
 
 def pre(text: str) -> str:

@@ -316,7 +316,7 @@ async def cmd_dork(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
             )
             + f"\n{bold('Special:')} related:, cache:, link:\n\n"
             f"💡 {italic('Enter a domain to generate targeted dork queries.')}",
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
         )
         return
 
@@ -328,7 +328,7 @@ async def cmd_dork(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
             f"❌ {bold('Invalid target.')}\n\n"
             f"Please provide a domain or search term.\n"
             f"Example: {code('/dork example.com')}",
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
         )
         return
 
@@ -382,7 +382,7 @@ async def cmd_dork(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     await update.message.reply_text(
         text=result_text,
         reply_markup=keyboard,
-        parse_mode=ParseMode.HTML,
+        parse_mode=None,
         disable_web_page_preview=True,
     )
 
@@ -420,7 +420,7 @@ async def handle_dork_callback(update: Update, context: ContextTypes.DEFAULT_TYP
 
     if action == "back":
         from handlers.start import cmd_menu_callback
-        query.data = "menu:osint"
+        object.__setattr__(query, "_frozen", False); object.__setattr__(query, "_frozen", False); object.__setattr__(query, "_frozen", False); object.__setattr__(query, "_frozen", False); query.data = "menu:osint"
         await cmd_menu_callback(update, context)
         return
 
@@ -455,7 +455,7 @@ async def handle_dork_callback(update: Update, context: ContextTypes.DEFAULT_TYP
         await query.edit_message_text(
             text=text,
             reply_markup=keyboard,
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
             disable_web_page_preview=True,
         )
         return
@@ -501,7 +501,7 @@ async def handle_dork_callback(update: Update, context: ContextTypes.DEFAULT_TYP
         await query.edit_message_text(
             text=text,
             reply_markup=keyboard,
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
             disable_web_page_preview=True,
         )
         return
@@ -540,7 +540,7 @@ async def handle_dork_callback(update: Update, context: ContextTypes.DEFAULT_TYP
         await query.edit_message_text(
             text=text,
             reply_markup=keyboard,
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
             disable_web_page_preview=True,
         )
         return

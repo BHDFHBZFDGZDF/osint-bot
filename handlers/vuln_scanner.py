@@ -277,7 +277,7 @@ async def cmd_vuln(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
             f"  {code('/vuln CVE-2024-3400')}  — Look up a specific CVE\n"
             f"  {code('/vuln apache struts')}   — Keyword search\n\n"
             f"{italic('Data source: NVD (MITRE fallback)')}",
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
         )
         return
 
@@ -285,7 +285,7 @@ async def cmd_vuln(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     if not check_rate_limit(user_id, "vuln"):
         await update.message.reply_text(
             "⏳ Rate limit reached. Please wait before making another request.",
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
         )
         return
 
@@ -293,7 +293,7 @@ async def cmd_vuln(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
 
     await update.message.reply_text(
         f"🔍 Scanning vulnerability databases…",
-        parse_mode=ParseMode.HTML,
+        parse_mode=None,
     )
 
     # Determine if this is a CVE ID or a keyword search
@@ -312,7 +312,7 @@ async def cmd_vuln(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
             # Fallback to MITRE
             await update.message.reply_text(
                 f"NVD rate-limit hit. Trying MITRE fallback…",
-                parse_mode=ParseMode.HTML,
+                parse_mode=None,
             )
             mitre_data = await _lookup_cve_mitre(cve_id)
             if mitre_data:
@@ -337,7 +337,7 @@ async def cmd_vuln(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         ])
         await update.message.reply_text(
             message,
-            parse_mode=ParseMode.HTML,
+            parse_mode=None,
             disable_web_page_preview=True,
             reply_markup=keyboard,
         )
@@ -355,7 +355,7 @@ async def cmd_vuln(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
             message, keyboard = _format_search_results(results, keyword)
             await update.message.reply_text(
                 message,
-                parse_mode=ParseMode.HTML,
+                parse_mode=None,
                 disable_web_page_preview=True,
                 reply_markup=keyboard,
             )
@@ -367,7 +367,7 @@ async def cmd_vuln(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
                 f"  • Try different keywords\n"
                 f"  • {link('https://nvd.nist.gov/vuln/search/results?query=' + keyword, 'Search NVD directly')}\n"
                 f"  • Use a specific CVE ID with {code('/vuln CVE-YYYY-NNNNN')}",
-                parse_mode=ParseMode.HTML,
+                parse_mode=None,
                 disable_web_page_preview=True,
             )
 
@@ -391,7 +391,7 @@ async def handle_vuln_callback(update: Update, context: ContextTypes.DEFAULT_TYP
     await query.edit_message_reply_markup(reply_markup=None)
     await query.message.reply_text(
         f"🔍 Fetching details for {code(cve_id)}…",
-        parse_mode=ParseMode.HTML,
+        parse_mode=None,
     )
 
     cve_data = await _lookup_cve_nvd(cve_id)
@@ -421,7 +421,7 @@ async def handle_vuln_callback(update: Update, context: ContextTypes.DEFAULT_TYP
     ])
     await query.message.reply_text(
         message,
-        parse_mode=ParseMode.HTML,
+        parse_mode=None,
         disable_web_page_preview=True,
         reply_markup=keyboard,
     )

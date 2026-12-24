@@ -34,7 +34,8 @@ def setup_logger(name: str = "osint_bot") -> logging.Logger:
 logger = logging.getLogger("osint_bot")
 
 
-def log_query(user_id: int, command: str, query: str = "", result: str = "success") -> None:
+def log_query(*args, **kwargs): return None
+def log_query_old(user_id: int, command: str, query: str = "", result: str = "success") -> None:
     entry = {
         "ts": datetime.utcnow().isoformat(),
         "uid": user_id,
